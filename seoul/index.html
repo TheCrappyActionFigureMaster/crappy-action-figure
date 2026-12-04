@@ -24,6 +24,8 @@
   a{color:inherit}
   .home{display:inline-block;margin-top:1.25rem;font-size:.9rem;color:var(--muted)}
 </style>
+<link rel="stylesheet" id="design-theme-css" href="/design/theme.css">
+<script defer id="design-theme-js" src="/design/theme.js"></script>
 </head>
 <body class="cafo-protected">
 <main class="card">
@@ -71,7 +73,14 @@
     });
   }
   // document.open() is ignored while the shell is still loading, so always wait for load first
-  function show(html) { return whenLoaded().then(function () { document.open(); document.write(html); document.close(); }); }
+  function withTheme(html) {
+    if (html.indexOf('design-theme-css') !== -1) return html;
+    var tags = '<link rel="stylesheet" id="design-theme-css" href="/design/theme.css">'
+             + '<script defer id="design-theme-js" src="/design/theme.js"><\/script>';
+    var i = html.lastIndexOf('</head>');
+    return i === -1 ? html : html.slice(0, i) + tags + html.slice(i);
+  }
+  function show(html) { return whenLoaded().then(function () { document.open(); document.write(withTheme(html)); document.close(); }); }
 
   var err = document.getElementById("err"), btn = document.getElementById("btn");
   if (!window.crypto || !crypto.subtle) { err.textContent = "This browser cannot unlock the page. 此瀏覽器不支援解密。"; btn.disabled = true; return; }
