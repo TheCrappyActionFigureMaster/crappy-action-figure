@@ -27,24 +27,25 @@
   /* Two stacks, one face. Big type takes any Helvetica it can get. Small type skips plain "Helvetica":
      on Windows that name is usually a stray, unhinted download that turns to mush at 13px, and Arial is
      the honest stand-in there. On a Mac both resolve to Helvetica Neue. */
-  --cjk: rb-kana, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC";
-  --display: "Helvetica Neue", Helvetica, Arial, var(--cjk), sans-serif;
-  --sans: "Helvetica Neue", Arial, var(--cjk), sans-serif;
+  /* Retro: the default type of an old web page. Times for Latin, 新細明體 (or any Ming/Song serif) for Chinese. */
+  --cjk: rb-kana, PMingLiU, "新細明體", MingLiU, "LiSong Pro", "Songti TC", "Noto Serif TC", "Noto Serif CJK TC";
+  --display: "Times New Roman", Times, var(--cjk), serif;
+  --sans: "Times New Roman", Times, var(--cjk), serif;
   --mono: Consolas, "SF Mono", Menlo, "Courier New", "Microsoft JhengHei", monospace;
-  --wd: 700;                                      /* weight of display type */
-  --ws: 700;                                      /* weight of small print */
+  --wd: 400;                                      /* weight of display type */
+  --ws: 400;                                      /* weight of small print */
 
   --m: clamp(14px, 1.25vw, 22px);                 /* the one page margin: everything hugs it */
   --small: clamp(0.8125rem, 1.02vw, 1rem);        /* small print */
-  --list: clamp(1.15rem, 1.62vw, 1.8rem);         /* link lists */
+  --list: clamp(1rem, 1.25vw, 1.35rem);          /* link lists */
   --axis: 0px;                                    /* where the masthead index starts (wide screens: 26vw) */
   --mast: 2.75rem;                                /* the line at the top */
   --bar: 2.75rem;                                 /* the line at the bottom */
 
   /* Amounts some rules multiply by (0 = off). Left from an earlier version in which a seek bar
      animated them through the history of the web; kept as switches. */
-  --e-size: 1;                                    /* display type, as a fraction of its present size */
-  --e-track: -0.045em;                            /* tracking of display type */
+  --e-size: 0.62;                                 /* display type, as a fraction of its present size */
+  --e-track: 0em;                                 /* tracking of display type */
   --e-ul: 0;                                      /* 0..1: links are underlined */
   --e-gloss: 0;                                   /* 0..1: glossy bars (2008) */
   --e-bevel: 0;                                   /* 0..1: grey bevelled bars and buttons (1996-2000) */
@@ -244,7 +245,7 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
 .rb-ix td:not(.n) { font: var(--ws) var(--small)/1.22 var(--sans); }
 .rb-ix td.n { width: 99%; letter-spacing: -0.02em; }
 .rb-ix .m, .rb-ix .s { text-align: right; font-variant-numeric: tabular-nums; }
-.rb-ix small { font: var(--ws) 0.56em var(--sans); letter-spacing: 0; vertical-align: 0.12em; margin-left: 0.3em; }
+.rb-ix small { font: var(--ws) 0.7em var(--sans); letter-spacing: 0; vertical-align: 0.12em; margin-left: 0.3em; }
 .rb-ix tr { break-inside: avoid; }
 
 /* Sort controls must look like what they are: buttons. Red, underlined, a double arrow that says
@@ -270,7 +271,7 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
   .rb-say { font-size: calc(clamp(1.9rem, 8.6vw, 3.4rem) * var(--e-size)) !important; }
   .rb-portrait { margin-top: 3rem !important; }
   .rb-main { margin-top: 3rem !important; }
-  .rb-ix { font-size: 1.1rem; }
+  .rb-ix { font-size: 0.95rem; }
   .rb-ix th, .rb-ix td { padding-left: 0.5em; }
   .rb-ix th, .rb-ix td:not(.n) { font-size: 0.75rem !important; }
   .rb-ix th button { margin: 0 -0.2em; padding: 0.1em 0.2em; }
@@ -287,9 +288,17 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
   html.rb-js .rb-portrait img { width: 100%; }
   /* the index runs the full width: names against the left edge, category, date and size against the right,
      and the portrait stands in the empty middle of the rows */
-  html.rb-js .rb-main { left: var(--m); right: var(--m); bottom: 0.6em; }
-  html.rb-js .rb-ix { font-size: min(var(--list), 2.6vh, 1.75vw); }
+  /* centred on the screen, like the portrait. Equal padding above and below keeps it clear of the statement
+     (four lines: change 3.8 if it gets more or fewer); on a short screen it slides down instead of under it. */
+  html.rb-js .rb-main {
+    --say: calc(var(--m) + min(4.2vw, 7.6vh) * var(--e-size) * 3.8 + 1rem);
+    left: var(--m); right: var(--m); top: 0; bottom: 0; padding: var(--say) 0;
+    display: flex; flex-direction: column; justify-content: safe center; pointer-events: none;
+  }
+  html.rb-js .rb-main > * { pointer-events: auto; }
+  html.rb-js .rb-ix { font-size: min(0.95rem, 2vh, 1.2vw); }
   html.rb-js .rb-ix th, html.rb-js .rb-ix td:not(.n), html.rb-js .rb-portrait, html.rb-js .rb-colophon { font-size: min(var(--small), 1.9vh) !important; }
+  html.rb-js .rb-ix th, html.rb-js .rb-ix td:not(.n) { font-size: min(0.8125rem, 1.7vh) !important; }
   /* right down at the bottom: in the bar itself, one line, dead centre (the bar's own messages move right) */
   html.rb-js .rb-colophon {
     position: fixed; z-index: 31; left: 50%; bottom: 0; height: var(--bar); transform: translateX(-50%);
@@ -381,7 +390,7 @@ body:not(.rb-home) {
 .wp-site-blocks .has-background { background-color: transparent !important; }
 .wp-site-blocks :is(h1, h2, h3, h4, h5, h6) {
   background: none !important; color: var(--ink) !important;
-  font-weight: var(--wd); letter-spacing: -0.025em; line-height: 1.05;
+  font-weight: var(--wd); letter-spacing: 0; line-height: 1.1;
   break-after: avoid; break-inside: avoid;
 }
 /* One typeface. The theme, a fonts plugin and inline styles name half a dozen (most of them from a CDN). */
@@ -427,11 +436,11 @@ html body .entry-content {
 .entry-content p, .entry-content li { line-height: 1.5; }
 .entry-content strong { font-weight: 700; }
 .entry-content mark { background: none !important; color: inherit !important; }       /* one accent only */
-.entry-content :is(h1, h2) { margin: 1.6em 0 0.5em !important; font-size: clamp(1.6rem, 2.3vw, 2.1rem) !important; }
-.entry-content h3 { margin: 1.5em 0 0.4em !important; font-size: clamp(1.3rem, 1.7vw, 1.55rem) !important; }
+.entry-content :is(h1, h2) { margin: 1.6em 0 0.5em !important; font-size: clamp(1.3rem, 1.7vw, 1.6rem) !important; }
+.entry-content h3 { margin: 1.5em 0 0.4em !important; font-size: clamp(1.125rem, 1.35vw, 1.3rem) !important; }
 .entry-content h4 { margin: 1.4em 0 0.3em !important; font-size: 1.125rem !important; }
 .entry-content > :first-child, .entry-content > .rb-dup + * { margin-top: 0 !important; }
-.entry-content blockquote { margin: 1.2em 0; padding: 0 0 0 1.5em; border: 0; font-weight: 700; }
+.entry-content blockquote { margin: 1.2em 0; padding: 0 0 0 1.5em; border: 0; font-style: italic; }
 .entry-content ul, .entry-content ol { padding-left: 1.3em; }
 .entry-content table { border-collapse: collapse; font-size: 0.875rem; }
 .entry-content th, .entry-content td { border: 0; padding: 0.3em 1.2em 0.3em 0; text-align: left; vertical-align: top; }
@@ -470,11 +479,11 @@ html.rb-gallery .entry-content figcaption { font-size: 0.6875rem !important; }
 
 /* long captions on project pages are <details>: a small bold line with a red +, text-only */
 .entry-content details { margin: 0.4rem 0 0.9rem !important; font-size: 0.8125rem !important; line-height: 1.4; break-before: avoid; break-inside: avoid; }
-.entry-content details summary { cursor: pointer; list-style: none; font-weight: 700; }
+.entry-content details summary { cursor: pointer; list-style: none; font-weight: 400; }
 .entry-content details summary::-webkit-details-marker { display: none; }
 .entry-content details summary::before { content: "+ "; color: var(--red); font-style: normal; }
 .entry-content details[open] summary::before { content: "\2212  "; }
-.entry-content details summary :is(em, strong) { font-style: normal; font-weight: 700; }
+.entry-content details summary :is(em, strong) { font-style: normal; font-weight: 400; }
 .entry-content details p { margin: 0.5em 0 0 !important; font-size: inherit !important; }
 
 /* image-with-title "cover" blocks become what they are: a bold line and a picture */
@@ -482,7 +491,8 @@ html.rb-gallery .entry-content figcaption { font-size: 0.6875rem !important; }
 .wp-site-blocks .wp-block-cover .wp-block-cover__background { display: none; }
 .wp-site-blocks .wp-block-cover img.wp-block-cover__image-background { position: static; width: auto !important; max-width: 100%; height: auto !important; max-height: calc(var(--rb-ph, 80vh) - 4rem); object-fit: contain; object-position: left top; }
 .wp-site-blocks .wp-block-cover .wp-block-cover__inner-container { width: auto; color: var(--ink); }
-.wp-site-blocks .wp-block-cover .wp-block-cover__inner-container p { margin: 1.4em 0 0.5em; text-align: left; color: var(--ink) !important; font-size: clamp(1.6rem, 2.3vw, 2.1rem) !important; font-weight: var(--wd); letter-spacing: -0.025em; line-height: 1.05; }
+.wp-site-blocks .wp-block-cover .wp-block-cover__inner-container p { margin: 1.4em 0 0.5em; text-align: left; color: var(--ink) !important; font-size: clamp(1.3rem, 1.7vw, 1.6rem) !important; font-weight: var(--wd); letter-spacing: 0; line-height: 1.1; }
+.wp-site-blocks .wp-block-cover .wp-block-cover__inner-container p strong { font-weight: inherit; }
 
 /* "social" buttons on the About page: the glyphs only, in the colour of a link */
 .wp-site-blocks .wp-block-social-links { gap: 1.2rem !important; margin: 1.2rem 0 1rem !important; padding: 0 !important; justify-content: flex-start !important; break-inside: avoid; }
@@ -516,7 +526,7 @@ li.wp-block-post .wp-block-template-part > .wp-block-group { display: contents !
 li.wp-block-post .wp-block-spacer { display: none; }
 li.wp-block-post .wp-block-template-part .wp-block-group.is-layout-flex { display: block !important; grid-area: 1 / 1; margin: 0 !important; }
 li.wp-block-post .wp-block-post-terms { display: none; }                    /* the page is the category */
-li.wp-block-post h2.wp-block-post-title { grid-area: 1 / 2; margin: 0 0 0 -0.03em !important; font-size: clamp(1.3rem, 2.1vw, 2rem) !important; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+li.wp-block-post h2.wp-block-post-title { grid-area: 1 / 2; margin: 0 0 0 -0.03em !important; font-size: clamp(1.1rem, 1.5vw, 1.45rem) !important; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
 li.wp-block-post h2.wp-block-post-title a { display: inline; }             /* WordPress makes it an inline-block, whose baseline is its last line */
 li.wp-block-post .wp-block-post-excerpt { grid-area: 2 / 2; margin: 0.3rem 0 0 !important; font-size: 0.875rem !important; line-height: 1.35; }
 li.wp-block-post .wp-block-post-excerpt p { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -532,7 +542,7 @@ li.wp-block-post .wp-block-post-featured-image img { display: block; width: 100%
 
 /* without JavaScript the original menu stays: keep it quiet */
 #mega-menu-wrap-max_mega_menu_2, #mega-menu-wrap-max_mega_menu_2 #mega-menu-max_mega_menu_2 { background: none !important; }
-#mega-menu-wrap-max_mega_menu_2 #mega-menu-max_mega_menu_2 a.mega-menu-link { font-family: var(--sans) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+#mega-menu-wrap-max_mega_menu_2 #mega-menu-max_mega_menu_2 a.mega-menu-link { font-family: var(--sans) !important; font-weight: var(--ws) !important; letter-spacing: 0 !important; }
 
 /* the lightbox the site already had: square, and above the two lines */
 .lightbox { z-index: 60 !important; }
@@ -552,7 +562,7 @@ body.cafo-protected main.card > p { margin-top: clamp(1rem, 4vh, 3rem); margin-b
 body.cafo-protected form { gap: 1rem; }
 body.cafo-protected input[type=password] {
   width: 100%; padding: 0.2em 0; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; outline: 0;
-  background: none; color: var(--ink); font: var(--wd) 1.6rem/1.2 var(--display);
+  background: none; color: var(--ink); font: var(--wd) 1.25rem/1.2 var(--display);
 }
 body.cafo-protected input[type=password]:focus { border-bottom-color: var(--red); }
 body.cafo-protected input[type=password]::placeholder { color: var(--ink); opacity: 0.28; }
@@ -560,18 +570,18 @@ body.cafo-protected label.remember { color: var(--ink); font: var(--ws) var(--sm
 body.cafo-protected label.remember input { width: 1.1em; height: 1.1em; margin: 0; accent-color: var(--red); border-radius: 0; }
 body.cafo-protected form button {
   align-self: flex-start; padding: 0; border: 0; border-radius: 0; background: none; color: var(--red);
-  font: var(--wd) 1.6rem/1.2 var(--display); letter-spacing: -0.02em; cursor: pointer;
+  font: var(--wd) 1.25rem/1.2 var(--display); letter-spacing: 0; cursor: pointer;
 }
 body.cafo-protected form button:hover { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
-body.cafo-protected .err { color: var(--ink); font-weight: 700; }
+body.cafo-protected .err { color: var(--ink); font-weight: 400; }
 body.cafo-protected a.home { display: block; margin-top: clamp(1rem, 4vh, 3rem); color: var(--red); font: var(--ws) var(--small)/1.3 var(--sans); }
-body.cafo-protected noscript p { margin: 2rem var(--m); text-align: left !important; font-weight: 700; }
+body.cafo-protected noscript p { margin: 2rem var(--m); text-align: left !important; font-weight: 400; }
 
 .rb-lost p { margin: 0; font: var(--wd) var(--list)/1.14 var(--display); }
 .rb-lost .rb-lede { max-width: none; margin-top: clamp(1rem, 4vh, 3rem) !important; }
 .rb-lost .rb-back { margin-top: 1.14em; }
 .rb-lost a { color: var(--red); }
-.rb-lost ul { margin: 2rem 0 0; padding: 0; list-style: none; font: 700 var(--small)/1.5 var(--sans); }
+.rb-lost ul { margin: 2rem 0 0; padding: 0; list-style: none; font: 400 var(--small)/1.5 var(--sans); }
 
 /* ------------------------------------------------------------------ motion */
 

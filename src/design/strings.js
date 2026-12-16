@@ -75,10 +75,14 @@
     off2.width = w + 2 * pad; off2.height = h + 2 * pad;
     g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily;
     g.textBaseline = 'alphabetic';
-    g.fillStyle = '#000';
+    g.fillStyle = g.strokeStyle = '#000';
+    // Light type has hairline strokes the columns below would miss: thicken the ink (not the type) first.
+    g.lineWidth = Math.max(1, size / 28); g.lineJoin = 'round';
     chars.forEach(function (c) {
       var line = Math.round((lastTop - c.top) / lineH);
-      g.fillText(c.ch, pad + c.x, pad + lastBase - line * lineH);
+      var cy = pad + lastBase - line * lineH;
+      g.fillText(c.ch, pad + c.x, cy);
+      g.strokeText(c.ch, pad + c.x, cy);
     });
 
     // read it column by column: a vertical run of ink is a string

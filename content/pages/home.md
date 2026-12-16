@@ -6,7 +6,7 @@ permalink: "/"
 eleventyExcludeFromCollections: true
 
 # The statement across the top (HTML allowed).
-statement: 'Shih Kang Chiu <span lang="zh-Hant">裘世綱</span> is a software engineer.<br>He makes tech less awkward, engineers custom-made interactive devices, and collects crappy action figures.'
+statement: 'Shih Kang Chiu <span lang="zh-Hant">裘世綱</span> is a software engineer.<br>He engineers custom-made interactive devices.<br>He makes tech less awkward.<br>He collects crappy action figures.'
 
 portrait:
   src: /media/portrait.jpg
