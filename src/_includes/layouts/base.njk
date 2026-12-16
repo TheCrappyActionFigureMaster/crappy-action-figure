@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set kind = "post" if pageType == "post" else "page" %}
+<meta name="robots" content="{{ 'noindex, nofollow' if protected else (robots or site.robots[kind]) }}">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ description or site.description[kind] }}">
+<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+<meta property="og:type" content="{{ 'article' if kind == 'post' else 'website' }}">
+{%- if image %}
+<meta property="og:image" content="{{ image | absoluteUrl(site.url) }}">{% endif %}
+<link rel="icon" href="/assets/images/icon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+<meta name="msapplication-TileImage" content="/assets/images/icon-270.png">
+<link rel="stylesheet" href="/assets/css/wordpress.css">
+<link rel="stylesheet" href="/assets/css/custom.css">
+<link rel="stylesheet" href="/assets/css/megamenu.css">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+{%- if protected %}
+<meta name="x-protected" content="1">{% endif %}
+</head>
+<body class="layout-{{ pageType }} wp-embed-responsive{% if bodyClass %} {{ bodyClass }}{% endif %}">
+<a class="skip-link screen-reader-text" href="#wp--skip-link--target">Skip to content</a>
+<div class="wp-site-blocks">
+{% include "partials/header.njk" %}
+{{ content | safe }}
+{% include "partials/footer.njk" %}
+</div>
+<script src="/assets/js/menu.js" defer></script>
+<script src="/assets/js/lightbox.js" defer></script>
+{%- if model or "<model-viewer" in content %}
+<script type="module" src="/assets/vendor/model-viewer.min.js"></script>{% endif %}
+</body>
+</html>

@@ -1,0 +1,99 @@
+[
+  {
+    "label": "Project",
+    "items": [
+      {
+        "label": "GazeNoter",
+        "url": "/gazenoter/"
+      },
+      {
+        "label": "transPAF",
+        "url": "/transpaf/"
+      },
+      {
+        "label": "Haptic Revolver",
+        "url": "/haptic-revolver/"
+      },
+      {
+        "label": "Free Person",
+        "url": "/free-person/"
+      },
+      {
+        "label": "Linux ricing",
+        "url": "/linux-ricing/"
+      }
+    ]
+  },
+  {
+    "label": "Game",
+    "items": [
+      {
+        "label": "Eyes Wide Shut",
+        "url": "/eyeswideshut/"
+      },
+      {
+        "label": "MidJournalist",
+        "url": "/midjournalist/"
+      }
+    ]
+  },
+  {
+    "label": "Blog",
+    "items": [
+      {
+        "label": "crappy action figures",
+        "url": "/category/crappy-action-figure/"
+      },
+      {
+        "label": "random",
+        "url": "/random/"
+      },
+      {
+        "label": "techy",
+        "url": "/category/tech/"
+      },
+      {
+        "label": "weird games",
+        "url": "/category/weird-game/"
+      },
+      {
+        "label": "virtual settlements",
+        "url": "/category/virtual-settlement/"
+      }
+    ]
+  },
+  {
+    "label": "Publication",
+    "items": [
+      {
+        "label": "GazeNoter CHI’ 25",
+        "url": "https://dl.acm.org/doi/10.1145/3706598.3714294",
+        "newTab": true
+      },
+      {
+        "label": "transPAF CHI’23",
+        "url": "https://dl.acm.org/doi/abs/10.1145/3544548.3581092",
+        "newTab": true
+      }
+    ]
+  },
+  {
+    "label": "About",
+    "items": [
+      {
+        "label": "About",
+        "url": "/about/"
+      },
+      {
+        "label": "CV (English)",
+        "url": "/media/2026/02/General_CV-1.pdf",
+        "newTab": true
+      },
+      {
+        "label": "CV (Chinese)",
+        "url": "/media/2026/02/General_CV__Chinese_-1.pdf",
+        "newTab": true
+      }
+    ]
+  }
+]

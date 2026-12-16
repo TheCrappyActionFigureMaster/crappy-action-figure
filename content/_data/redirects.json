@@ -1,0 +1,12 @@
+[
+  { "from": "/author/nknlswmy/", "to": "/about/" },
+  { "from": "/author/nknlswmy/page/2/", "to": "/about/" },
+  { "from": "/author/nknlswmy/page/3/", "to": "/about/" },
+  { "from": "/author/nknlswmy/page/4/", "to": "/about/" },
+  { "from": "/2024/page/2/", "to": "/" },
+  { "from": "/page/2/", "to": "/" },
+  { "from": "/page/3/", "to": "/" },
+  { "from": "/page/4/", "to": "/" },
+  { "from": "/wp-content/uploads/2026/02/General_CV-1.pdf", "to": "/media/2026/02/General_CV-1.pdf", "copy": true },
+  { "from": "/wp-content/uploads/2026/02/General_CV__Chinese_-1.pdf", "to": "/media/2026/02/General_CV__Chinese_-1.pdf", "copy": true }
+]

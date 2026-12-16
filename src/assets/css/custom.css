@@ -1,0 +1,87 @@
+/* Site-specific styles (was "Additional CSS" in WordPress). */
+
+a:link, a:visited, a:active {
+  text-decoration: none;
+  position: relative; 
+  display: inline-block; 
+}
+
+a:hover {
+  text-decoration: none;
+  animation: buzz-out 0.5s;
+ 
+}
+@keyframes buzz-out {
+  10% {
+    transform: translateX(-1px) rotate(-0.5deg);
+  }
+  30% {
+    transform: translateX(-2px) rotate(-0.5deg);
+  }
+  60% {
+    transform: translateX(2px) rotate(-0.5deg);
+  }
+  70% {
+    transform: translateX(-2px) rotate(0.5deg);
+  }
+  80% {
+    transform: translateX(2px) rotate(-0.5deg);
+  }
+  90% {
+    transform: translateX(-2px) rotate(0.5deg);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+
+/* Navigation in page */
+.wp-block-navigation-submenu > .wp-block-navigation-submenu {
+   width: 130%;
+   border: none !important; 
+   outline: none !important; 
+   box-shadow: none !important;
+   font-size: 1.4rem!important;   
+}
+
+
+
+
+/* Page background color */
+body.layout-project {
+background-color: #ffffff;
+}
+
+
+/* Dot 
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  position: relative;
+}
+
+@media (min-width: 769px) {
+li:before {
+  content: "•"; 
+  color: black;
+  visibility: hidden;
+}
+
+li:hover:before {
+  visibility: visible;
+}
+
+ul ul li:before {
+  content: "    •"; 
+  margin-left: 0px; 
+}
+
+ul ul li:hover:before {
+  visibility: visible;
+}
+}*/

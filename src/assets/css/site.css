@@ -1,0 +1,24 @@
+/* Styles for the small pieces that replaced WordPress plugins. */
+
+/* Skip link (WordPress injected this with JavaScript) */
+.skip-link.screen-reader-text { position: absolute; left: -9999rem; top: 0; }
+.skip-link.screen-reader-text:focus { left: 6px; top: 7px; z-index: 100000; padding: 15px 23px 14px; background: #f1f1f1; color: #21759b; font-size: 14px; font-weight: 600; line-height: normal; clip: auto; height: auto; width: auto; text-decoration: none; }
+
+/* Image lightbox (src/assets/js/lightbox.js) */
+html.lightbox-open { overflow: hidden; }
+.lightbox { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .9); }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 92vw; max-height: 90vh; object-fit: contain; box-shadow: 0 0 30px rgba(0, 0, 0, .6); }
+.lightbox button { position: absolute; border: 0; background: none; color: #fff; font: 300 48px/1 system-ui, sans-serif; cursor: pointer; padding: 12px 18px; opacity: .8; }
+.lightbox button:hover, .lightbox button:focus-visible { opacity: 1; }
+.lightbox-close { top: 8px; right: 8px; }
+.lightbox-prev { left: 8px; }
+.lightbox-next { right: 8px; }
+.lightbox-single .lightbox-prev, .lightbox-single .lightbox-next { display: none; }
+
+/* 3D models (were rendered by the "3D Viewer" plugin) */
+.model-viewer-block { width: 100%; }
+.model-viewer-block model-viewer { display: block; --progress-bar-color: #000; }
+
+/* Home page p5.js sketch */
+.home-sketch { width: 100%; height: 32vh; border: 0; overflow: hidden; display: block; }

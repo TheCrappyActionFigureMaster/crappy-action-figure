@@ -1,0 +1,24 @@
+{#- Grid of post cards + page links. Expects `items`, `aspectRatio`, `showExcerpt` and `pager` (see eleventy.config.js paginate()). -#}
+<div class="wp-block-query alignwide is-layout-flow wp-block-query-is-layout-flow">
+<div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-right:0;padding-bottom:var(--wp--preset--spacing--50);padding-left:0"><ul class="columns-3 alignfull wp-block-post-template is-layout-grid wp-container-core-post-template-is-layout-4764eb0f wp-block-post-template-is-layout-grid">
+{%- for post in items %}{% include "partials/post-card.njk" %}{% endfor -%}
+</ul>
+<div style="margin-top:0;margin-bottom:0;height:var(--wp--preset--spacing--40)" aria-hidden="true" class="wp-block-spacer"></div>
+{%- if pager.totalPages > 1 %}
+<nav class="wp-block-query-pagination is-content-justification-space-between is-layout-flex wp-container-core-query-pagination-is-layout-b2891da8 wp-block-query-pagination-is-layout-flex" aria-label="Pagination">
+{%- if pager.pageNumber > 1 %}
+<a href="{{ pager.baseUrl if pager.pageNumber == 2 else pager.baseUrl + 'page/' + (pager.pageNumber - 1) + '/' }}" class="wp-block-query-pagination-previous"><span class="wp-block-query-pagination-previous-arrow is-arrow-arrow" aria-hidden="true">←</span>Previous Page</a>
+{%- endif %}
+<div class="wp-block-query-pagination-numbers">
+{%- for n in range(1, pager.totalPages + 1) %}
+{%- if n == pager.pageNumber %}<span aria-current="page" class="page-numbers current">{{ n }}</span>
+{%- else %}<a class="page-numbers" href="{{ pager.baseUrl if n == 1 else pager.baseUrl + 'page/' + n + '/' }}">{{ n }}</a>{% endif %}
+{% endfor -%}
+</div>
+{%- if pager.pageNumber < pager.totalPages %}
+<a href="{{ pager.baseUrl }}page/{{ pager.pageNumber + 1 }}/" class="wp-block-query-pagination-next">Next Page<span class="wp-block-query-pagination-next-arrow is-arrow-arrow" aria-hidden="true">→</span></a>
+{%- endif %}
+</nav>
+{%- endif %}
+</div>
+</div>

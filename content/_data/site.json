@@ -1,0 +1,23 @@
+{
+  "title": "裘世綱（Shih Kang Chiu）",
+  "url": "https://crappy-action-figure.org",
+  "lang": "en-US",
+  "author": {
+    "name": "裘 世綱",
+    "url": "/about/"
+  },
+  "copyright": "Copyright © Shih Kang Chiu",
+  "description": {
+    "page": "This website contains my portfolio, works, as well as very insightful gibberish. 裘世綱（Shih Kang Chiu）的個人網站：履歷、研究，以及品質不一的廢話。",
+    "post": "裘世綱（Shih Kang Chiu）的個人網站，創作、研究與廢話 。"
+  },
+  "robots": {
+    "page": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "post": "noindex, follow"
+  },
+  "postsPerPage": 9,
+  "protected": {
+    "salt": "MXUod5iDjUv9ZmATj+2cAQ==",
+    "iterations": 600000
+  }
+}

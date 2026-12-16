@@ -1,0 +1,17 @@
+/* Password prompt shown before a protected page is decrypted (src/_includes/lock-screen.njk). */
+:root{--bg:#fff;--fg:#111;--muted:#666;--line:#ccc;--accent:#111;--accent-fg:#fff;--err:#b00020}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--muted:#aaa;--line:#444;--accent:#eee;--accent-fg:#111;--err:#ff6b81}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;
+     background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+.card{width:100%;max-width:380px}
+h1{font-size:1.25rem;margin:0 0 .5rem}
+p{margin:0 0 1rem;color:var(--muted);line-height:1.6}
+form{display:flex;flex-direction:column;gap:.75rem}
+input[type=password]{font:inherit;padding:.65rem .75rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg)}
+button{font:inherit;padding:.65rem;border:0;border-radius:6px;background:var(--accent);color:var(--accent-fg);cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}
+label.remember{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:var(--muted)}
+.err{color:var(--err);min-height:1.4em;font-size:.9rem;margin:0}
+a{color:inherit}
+.home{display:inline-block;margin-top:1.25rem;font-size:.9rem;color:var(--muted)}

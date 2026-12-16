@@ -1,0 +1,13 @@
+{#- One post in a listing grid. Expects `post`, `aspectRatio` and `showExcerpt` (false hides excerpts of protected posts). -#}
+<li class="wp-block-post post type-post{% if post.data.image %} has-post-thumbnail{% endif %}{% for c in post.data.categories %} category-{{ c }}{% endfor %}{% for t in post.data.tags %} tag-{{ t }}{% endfor %}">
+{%- if post.data.image %}
+<figure style="aspect-ratio:{{ aspectRatio or '3/4' }}; padding-bottom:0;padding-top:0;margin-bottom:0;margin-top:0;" class="wp-block-post-featured-image"><a href="{{ post.url }}" target="_self"><img src="{{ post.data.image }}" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="{{ post.data.title }}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" decoding="async"></a></figure>
+{%- endif %}
+<div class="wp-block-group is-vertical is-nowrap is-layout-flex wp-container-core-group-is-layout-97ba36a5 wp-block-group-is-layout-flex" style="margin-top:var(--wp--preset--spacing--20);padding-top:0"><h2 style="padding-left:0;" class="wp-block-post-title has-large-font-size wp-container-content-32e3a40d"><a href="{{ post.url }}" target="_self">{{ post.data.title }}</a></h2>
+{% set metaPost = post %}{% set showDate = true %}{% include "partials/post-meta.njk" %}
+<div class="wp-block-post-excerpt has-text-color has-contrast-color has-small-font-size wp-container-content-32e3a40d"><p class="wp-block-post-excerpt__excerpt">
+{%- if post.data.protected and not showExcerpt %}There is no excerpt because this is a protected post.
+{%- else %}{{ post | excerpt }}{% if post | excerptIsCut %}…{% endif %}{% endif %} </p></div>
+<div style="height:0px" aria-hidden="true" class="wp-block-spacer wp-container-content-32e3a40d"></div>
+</div>
+</li>

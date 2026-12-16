@@ -1,4 +1,15 @@
+# OS junk
 Thumbs.db
 desktop.ini
 .DS_Store
 *.zip
+
+# Dependencies & build output
+node_modules/
+_site/
+
+# Decrypted private posts: only the encrypted *.md.enc files are committed.
+# `npm run unlock` writes the plaintext here for editing; `npm run lock` encrypts it back.
+content/private/*.md
+!content/private/README.md
+.env
