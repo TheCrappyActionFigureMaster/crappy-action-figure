@@ -5,85 +5,87 @@ updated: 2026-02-24T15:15:53+00:00
 categories: [tech]
 tags: [tech]
 image: "/media/2025/01/THE_BEAR_207_1399R.0.jpg"
-excerpt: "Async and Await 實現非同步編程的原因之一經常被誤解為可以改善“性能”。這通常被理解為“它讓我的代碼運行得更快”。我在此告訴你，這個說法完全是錯誤的；非"
+excerpt: "Why async/await in .NET raises throughput rather than speed, told with a restaurant kitchen, plus I/O-bound work, return types and refactoring tips."
 ---
 
 ## Async and Await
 
 <figure class="wp-block-image size-large"><img width="1024" height="683" src="/media/2025/01/THE_BEAR_207_1399R.0-1024x683.jpg" alt=""></figure>
 
-實現非同步編程的原因之一經常被誤解為可以改善“性能”。這通常被理解為“它讓我的代碼運行得更快”。我在此告訴你，這個說法完全是錯誤的；非同步編程不會讓你的代碼執行得更快。
+One of the most common misunderstandings about asynchronous programming is that it improves "performance", usually taken to mean "it makes my code run faster". It doesn't. Async code does not execute any faster than synchronous code.
 
-非同步編程真正做到的是增加可以同時處理的請求數量，使用同樣的資源。與同步系統相比，同樣數量的執行緒可以在非同步系統中處理更多同步請求。簡而言之，非同步編程改善的不是性能而是吞吐量。
+What async actually does is let the same resources handle more requests at the same time. With the same number of threads, an asynchronous system can serve more concurrent requests than a synchronous one. In short, async improves throughput, not performance.
 
-（從更高層面看，非同步代碼的結果看起來像是代碼運行得更快，這導致了前面提到的誤解。但實際上系統只是同時做更多事情，允許更多吞吐量）。
+(Seen from far enough away, the result can look like the code got faster, which is where the misunderstanding comes from. In reality the system is simply doing more things at once, which lets more work through.)
 
-讓我們用一個類比來說明這一點，這絕對是說明一個複雜概念的萬全之策。:)
+Let's explain it with an analogy, which is of course a foolproof way to explain a complicated idea. :)
 
-假設我們有一家餐廳。在這家餐廳裡，下單後，訂單被送到廚房做烹飪。廚房裡有一群廚師，他們的工作是製作每個訂單所需的食物。我們可以使用兩種廚房：同步廚房和非同步廚房。
+### Two kitchens
 
-在同步廚房中，每位廚師在任何給定時間只能接到一個訂單。他們必須完全依靠自己完成該訂單的所有工作。這意味著如果項目需要進烤箱，他們將全神貫注地等在那裡，耐心地等待物品烹飪完成，而不做其他任何事情。因此這間廚房只能同時處理 X 個訂單，X 是廚房中廚師的數量。
+Picture a restaurant. Once an order is placed, it goes to the kitchen, where a team of cooks prepares the food for each order. There are two kinds of kitchen we could run: a synchronous one and an asynchronous one.
 
-在非同步廚房中，廚師不會有閒置時間。他們可能會接到一個訂單並開始製作它，但如果需要等待某件事完成（如在烤箱中烹飪），他們必須去做其他事情。這間廚房可以處理比廚師數量多得多的訂單，因為沒有一個廚師會站著等著發生什麼事。因此，廚房完成的訂單數量（即吞吐量）增加了，儘管每位廚師其實工作速度並沒有比平時快。
+In the synchronous kitchen, each cook works on exactly one order at a time and does all of it alone. If a dish has to go in the oven, the cook stands by the oven, patiently waiting for it to finish, and does nothing else in the meantime. So this kitchen can only work on X orders at once, where X is the number of cooks.
 
-說到這，你猜哪種廚房更準確地代表了現實世界…
+In the asynchronous kitchen, nobody is ever idle. A cook takes an order and starts on it, but whenever they have to wait for something (the oven, say), they go and work on something else. This kitchen can handle far more orders than it has cooks, because no one is standing around waiting for something to happen. The number of orders the kitchen completes, its throughput, goes up, even though no individual cook works any faster than before.
 
-非同步編程的基礎
+Now, guess which kitchen looks more like the real world…
 
-當我們記住非同步編程在 ASP.NET 中的目標是提高吞吐量，我們可以開始討論一些在實施它時必須記住的基本事項。以下是需要記住的幾點：
+## The basics of asynchronous programming
 
-非同步不是多執行緒
+Keeping in mind that the goal of async in ASP.NET is higher throughput, here are a few fundamentals to remember when implementing it.
 
-記住這一點至關重要，非同步代碼與使用多執行緒的代碼不同。
+### Async is not multithreading
 
-在多執行緒中，工作是在完全獨立的執行緒上進行的，個別執行緒之間沒有交互。在非同步編程中，我們定義了執行緒可以在未來某個時間點離開並返回的點。
+This one matters most: asynchronous code is not the same thing as multithreaded code.
 
-在執行非同步任務的過程中，.NET 會創建一個名為 SynchronizationContext 的東西，它存儲執行緒可在該點重新執行的上下文。注意，執行此操作的執行緒可能與執行該點之前代碼的執行緒相同或不同。
+In multithreading, work runs on separate threads, each doing its own job independently of the others. In asynchronous programming, we define points where a thread can step away and come back at some later time.
 
-Eric Lippert 在 StackOverflow 上有一篇很棒的解釋文章，如果你想要更詳細地了解非同步與多執行緒的區別。他描述的最重要的一點是：
+While an async task runs, .NET captures something called a `SynchronizationContext`, which stores the context in which execution should resume at that point. Note that the thread that resumes the work may or may not be the same thread that ran the code before that point.
 
-“執行緒是關於工人；非同步是關於任務。”
+If you want a more detailed explanation of async versus multithreading, Eric Lippert has an excellent answer on Stack Overflow. His key point:
 
-非同步作用於 I/O 綁定任務，而不是 CPU 綁定任務
+> "Threading is about workers; asynchrony is about tasks." (Eric Lippert)
 
-由於非同步編程是關於任務的，我們需要具體說明哪些任務受益於使用它。這些任務被認為是 I/O 綁定的，以區分於 CPU 綁定的任務。
+### Async helps I/O-bound work, not CPU-bound work
 
-CPU 綁定任務是依賴於機器的計算速度快速執行的任務，比如複雜的數學計算。這些計算會佔用處理器時間，在執行時處理器不需要等待任何其他輸入。這種類型的任務無法從非同步編程中獲益。
+Since async is about tasks, it's worth being specific about which tasks actually benefit from it. Those are I/O-bound tasks, as opposed to CPU-bound tasks.
 
-I/O 綁定任務則需要來自外部來源的響應。這些外部來源可能包括數據庫、服務、REST API 等。在調用這些來源時，處理器通常需要“等待”它們回應。
+CPU-bound tasks depend on how fast the machine can compute, such as heavy mathematical calculations. They keep the processor busy, and while they run the processor doesn't have to wait on any outside input. These tasks gain nothing from async.
 
-在“正常”環境中（即同步環境），執行代碼的執行緒在調用外部來源後會一直等到其回复。而非同步編程允許執行緒在需要等待的點“放置”一個標記，讓執行緒可以稍後在外部來源響應時返回該點（這個標記包括先前提到的 SynchronizationContext）。
+I/O-bound tasks need a response from somewhere external: a database, a service, a REST API and so on. When calling these, the processor usually has to "wait" for an answer.
 
-非同步編程對 CPU 綁定任務沒有任何好處；因為不涉及“等待”。
+In a "normal" (synchronous) environment, the thread that made the call simply waits until the response comes back. Async lets the thread leave a marker at the point where it would otherwise wait, so that it can return to that point later, once the external source responds. (That marker includes the `SynchronizationContext` mentioned above.) In the meantime the thread is free to do other work.
 
-非同步像病毒一樣傳播
+For CPU-bound work, async brings no benefit, because there's no waiting involved.
 
-在.NET代碼庫中實施非同步編程時，會快速地向鄰近代碼傳播。它很像病毒；喜歡感染接觸到的事物。
+### Async spreads like a virus
 
-這意味著在不知道會產生什麼後果的情況下，不要混合使用同步和非同步代碼。實際上，我們將在一次同步應用轉換為非同步應用的示範中（作為單獨文章發佈）看到混合同步和非同步代碼會引發哪些問題。
+Once you introduce async into a .NET codebase, it quickly spreads to the code around it: a method that awaits something has to be async itself, and so do its callers. Like a virus, it tends to infect everything it touches.
 
-返回類型
+This means you shouldn't mix synchronous and asynchronous code unless you know what the consequences will be. Mixing the two carelessly is a common source of problems when converting a synchronous application to async.
 
-.NET中的非同步代碼僅使用三個返回類型：
+### Return types
 
-– Task：代表正在進行的工作，最終會將控制權返回給調用者。
+Async methods in .NET use one of three return types:
 
-<p class="has-medium-font-size">– Task&lt;T&gt;：代表正在進行的工作，最終會將類型為T的對象返回給調用者。</p>
+– `Task`: represents work in progress that will eventually return control to the caller.
 
-– void：使方法成為真正的即開即忘方法。
+<p class="has-medium-font-size">– Task&lt;T&gt;: represents work in progress that will eventually return an object of type T to the caller.</p>
 
-然而，返回 void 的有效用例數量極少。這主要是因為，當返回 void 時，系統無法知道方法何時（甚至是否）完成。此外，當返回 void 時異常處理變得非常麻煩。因此，最好不要從非同步任務中返回 void（儘管有一個值得注意的例外，即事件處理器）。
+– `void`: makes the method truly fire-and-forget.
 
-重構指南
+There are, however, very few valid reasons to return `void`. When an async method returns `void`, nothing can tell when (or even whether) it has finished, and exception handling becomes very awkward. So it's best not to return `void` from async methods, with one notable exception: event handlers.
 
-以上所有基本知識適用於從頭開始編寫新的非同步 ASP.NET 應用程序或將同步應用程序重構為非同步應用程序時。但當將同步應用程序重構為非同步應用程序時，還有一條額外的指導原則需要遵守。
+## Refactoring guidelines
 
-自底向上重構以減少依賴項
+Everything above applies whether you're writing a new asynchronous ASP.NET application from scratch or refactoring a synchronous one into async. When refactoring, though, there's one more guideline to follow.
 
-由於非同步編程像病毒一樣傳播，重構時最好從數據架構的最底層開始，向上進行。
+### Refactor from the bottom up to minimise dependencies
 
-這是我在 CodeMash 演講上的一張幻燈片，我們將用來說明這個指導原則的含義。
+Because async spreads like a virus, it's best to start refactoring at the lowest level of your data architecture and work your way up.
 
-在此數據模型中，“根”對象是 User。User 具有 Albums 和 Posts，而 Albums 進一步包含 Photos。
+Take a simple data model as an example. The "root" object is `User`. A `User` has `Albums` and `Posts`, and each `Album` contains `Photos`.
 
-指導方針指出，我們應該從架構中最低的數據級別開始重構，在本例中是 Photo（儘管可以說從 Post 開始）。這是因為 Photo 沒有依賴於其他數據對象的依賴項。由於不存在此類依賴項，當我們重構 Photo 時，尚不必太擔心“病毒”問題。
+The guideline says to start with the lowest level of data in the architecture, which here is `Photo` (though you could make a case for starting with `Post`). That's because `Photo` doesn't depend on any other data object. With no such dependencies, we don't yet need to worry much about the "virus" when we refactor it.
+
+From there, you work upwards one level at a time, so that each layer you convert only calls code that is already async.

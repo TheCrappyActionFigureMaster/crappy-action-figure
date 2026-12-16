@@ -87,7 +87,7 @@
   function plain(node) {
     if (!node) return '';
     const copy = node.cloneNode(true);
-    copy.querySelectorAll('.rl, small').forEach(n => n.remove());
+    copy.querySelectorAll('.rl, small, .rb-meta').forEach(n => n.remove());
     return copy.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
   }
   const COLUMNS = {
@@ -111,7 +111,8 @@
   const MARKS = ['rb-cmp', 'rb-held-row', 'rb-pivot', 'rb-out'];
 
   function unmark(list, cls) {
-    (cls ? [cls] : MARKS).forEach(c => list.box.querySelectorAll('.' + c).forEach(n => n.classList.remove(c)));
+    // only this list's own rows: a folder of the tree is a row of the list above it, and has a list of its own
+    (cls ? [cls] : MARKS).forEach(c => Array.from(list.box.children).forEach(n => n.classList.remove(c)));
   }
 
   // FLIP. `first` is read while older animations may still be running, so a row that is
@@ -263,6 +264,37 @@
         Object.keys(heads).forEach(c => { if (c === col) heads[c].setAttribute('aria-sort', dir === 'A' ? 'ascending' : 'descending'); else heads[c].removeAttribute('aria-sort'); });
       }
     };
+  });
+
+  // The home page's tree: "sort  name  modified  size" above it. One press sorts every folder at the same time
+  // (each one its own run of the algorithm, so they finish at different moments) and the folders themselves:
+  // a folder is as recent as its newest page and as big as all of them together.
+  doc.querySelectorAll('nav.rb-tree').forEach(tree => {
+    const head = tree.querySelector('.rb-tree-sort'), top = tree.querySelector(':scope > ul');
+    if (!head || !top) return;
+    top.querySelectorAll(':scope > li').forEach(folder => {
+      const items = Array.from(folder.querySelectorAll('li[data-m]'));
+      const newest = items.map(li => li.getAttribute('data-m') || '').sort().pop() || '';
+      const bytes = items.reduce((n, li) => n + (+li.getAttribute('data-b') || 0), 0);
+      folder.setAttribute('data-m', newest);
+      folder.setAttribute('data-b', bytes);
+      const summary = folder.querySelector('summary');
+      if (!summary) return;
+      const m = doc.createElement('span'), b = doc.createElement('span');
+      m.className = 'rb-meta m'; m.textContent = newest ? newest.slice(0, 10) : '—';
+      b.className = 'rb-meta s'; b.textContent = bytes ? Math.round(bytes / 1024) + 'K' : '—';
+      summary.append(m, b);                                 // inside the summary: on the folder's own line
+    });
+    const buttons = Array.from(head.querySelectorAll('button[data-col]')), labels = {};
+    buttons.forEach(b => { labels[b.dataset.col] = plain(b).replace(/^./, c => c.toUpperCase()); });
+    const mark = (col, dir) => {
+      tree.dataset.col = col;
+      buttons.forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.col === col)); b.dataset.dir = dir; });
+    };
+    const lists = [top].concat(Array.from(top.querySelectorAll('details > ul'))).map(box => ({
+      box, labels, mark, status: makeStatus(doc.createElement('span'), '')
+    }));
+    buttons.forEach(b => b.addEventListener('click', () => lists.forEach(list => sortList(list, b.dataset.col))));
   });
 
   // Archives: theme.js put "Sort by  Date  Title" above the ledger.

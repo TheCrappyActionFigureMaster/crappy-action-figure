@@ -43,6 +43,42 @@
     grabbing: function () { return !!(press && press.drag); }
   };
 
+  /* -------------------------------------------------------------- 0. VARIANTS
+     Design alternatives under review. ?read=… chooses the layout of inner pages, ?ix=… the home index;
+     the choice is kept for this tab. On localhost a small switcher shows them all. Once one is chosen,
+     the others (and this section) go. */
+
+  var VARIANTS = {
+    read: [['side', 'current: side column'], ['a', 'A · one column'], ['b', 'B · narrow margin'], ['c', 'C · plain document']],
+    ix:   [['ledger', 'current: ledger'], ['path', 'paths'], ['tree', 'tree'], ['cols', 'columns']]
+  };
+  function variant(key) {
+    var names = VARIANTS[key].map(function (v) { return v[0]; }), m = new RegExp('[?&]' + key + '=([a-z]+)').exec(location.search), v = null;
+    if (m && names.indexOf(m[1]) >= 0) { v = m[1]; try { sessionStorage.setItem('rb-' + key, v); } catch (e) {} }
+    if (!v) { try { v = sessionStorage.getItem('rb-' + key); } catch (e) {} }
+    return names.indexOf(v) >= 0 ? v : names[0];
+  }
+  root.setAttribute('data-read', variant('read'));
+  root.setAttribute('data-ix', variant('ix'));
+
+  function switcher() {
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || LOCK) return;
+    var box = el('div', 'rb-variants');
+    box.setAttribute('aria-label', 'Design variants (localhost only)');
+    [['read', 'page'], ['ix', 'index']].forEach(function (k) {
+      var row = el('p'), now = root.getAttribute('data-' + k[0]);
+      row.appendChild(el('b', '', k[1] + ' '));
+      VARIANTS[k[0]].forEach(function (v) {
+        var a = el('a', v[0] === now ? 'rb-on' : '', v[0]);
+        a.title = v[1];
+        a.href = location.pathname + '?' + k[0] + '=' + v[0];
+        row.appendChild(a);
+      });
+      box.appendChild(row);
+    });
+    body.appendChild(box);
+  }
+
   /* ------------------------------------------------------------------ 1. NAV */
 
   var ABOUT = '/about/';
@@ -299,7 +335,7 @@
   function lockScreen() {
     var h1 = doc.querySelector('main.card h1'), err = doc.getElementById('err');
     if (!h1) return;
-    h1.textContent = 'Locked 已上鎖';
+    h1.textContent = 'Locked';
     if (!err || !window.MutationObserver) return;
     new MutationObserver(function () {
       if (err.textContent.trim() && RB.strum) RB.strum();
@@ -880,10 +916,11 @@
 
   try {
     if (!HOME) { buildMasthead(); if (LOCK) lockScreen(); repairPage(); }
+    switcher();
     buildBar();
     var targets = doc.querySelectorAll(
       '[data-rubber], .rb-mast-id a, .rb-index button, .rb-index a, h1:not(.rb-title), h2.wp-block-post-title a, ' +
-      '.entry-content h2, .entry-content h3, .rb-lede, .rb-ix td.n a, body.cafo-protected a.home');
+      '.entry-content h2, .entry-content h3, .rb-lede, .rb-ix td.n a, .rb-tree a, .rb-cols a, body.cafo-protected a.home');
     splitAll(Array.prototype.slice.call(targets));
   } catch (err) {
     if (window.console) console.warn('theme.js', err);

@@ -15,6 +15,7 @@
  *   4. inner pages: side column and reading pane
  *   5. password lock screen, 404
  *   6. the player: see play.js and the play-*.css it loads
+ *   7. fixes, and the design variants under review (theme.js §0)
  */
 
 /* ------------------------------------------------------------------ 0. tokens */
@@ -36,15 +37,15 @@
   --ws: 400;                                      /* weight of small print */
 
   --m: clamp(14px, 1.25vw, 22px);                 /* the one page margin: everything hugs it */
-  --small: clamp(0.8125rem, 1.02vw, 1rem);        /* small print */
-  --list: clamp(1rem, 1.25vw, 1.35rem);          /* link lists */
+  --small: clamp(0.9375rem, 1.15vw, 1.125rem);    /* small print (Times reads small: a size up from Helvetica) */
+  --list: clamp(1.125rem, 1.4vw, 1.5rem);          /* link lists */
   --axis: 0px;                                    /* where the masthead index starts (wide screens: 26vw) */
   --mast: 2.75rem;                                /* the line at the top */
   --bar: 2.75rem;                                 /* the line at the bottom */
 
   /* Amounts some rules multiply by (0 = off). Left from an earlier version in which a seek bar
      animated them through the history of the web; kept as switches. */
-  --e-size: 0.62;                                 /* display type, as a fraction of its present size */
+  --e-size: 0.72;                                 /* display type, as a fraction of its present size */
   --e-track: 0em;                                 /* tracking of display type */
   --e-ul: 0;                                      /* 0..1: links are underlined */
   --e-gloss: 0;                                   /* 0..1: glossy bars (2008) */
@@ -138,7 +139,7 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
 .rb-group:hover ul, .rb-group:focus-within ul, .rb-group.rb-on ul { display: block; }
 
 @media (max-width: 899px) {
-  .rb-mast { grid-template-columns: minmax(0, 1fr) auto; font-size: 0.9375rem; }
+  .rb-mast { grid-template-columns: minmax(0, 1fr) auto; font-size: 1.0625rem; }
   .rb-mast-toggle {
     display: block; margin: 0; padding: 0 0 0 1em; border: 0; border-radius: 0; background: none;
     font: inherit; color: var(--red); cursor: pointer;
@@ -271,9 +272,9 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
   .rb-say { font-size: calc(clamp(1.9rem, 8.6vw, 3.4rem) * var(--e-size)) !important; }
   .rb-portrait { margin-top: 3rem !important; }
   .rb-main { margin-top: 3rem !important; }
-  .rb-ix { font-size: 0.95rem; }
+  .rb-ix { font-size: 1.05rem; }
   .rb-ix th, .rb-ix td { padding-left: 0.5em; }
-  .rb-ix th, .rb-ix td:not(.n) { font-size: 0.75rem !important; }
+  .rb-ix th, .rb-ix td:not(.n) { font-size: 0.85rem !important; }
   .rb-ix th button { margin: 0 -0.2em; padding: 0.1em 0.2em; }
   html.rb-js .rb-colophon { margin-top: 2rem !important; }
 }
@@ -296,9 +297,9 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
     display: flex; flex-direction: column; justify-content: safe center; pointer-events: none;
   }
   html.rb-js .rb-main > * { pointer-events: auto; }
-  html.rb-js .rb-ix { font-size: min(0.95rem, 2vh, 1.2vw); }
-  html.rb-js .rb-ix th, html.rb-js .rb-ix td:not(.n), html.rb-js .rb-portrait, html.rb-js .rb-colophon { font-size: min(var(--small), 1.9vh) !important; }
-  html.rb-js .rb-ix th, html.rb-js .rb-ix td:not(.n) { font-size: min(0.8125rem, 1.7vh) !important; }
+  html.rb-js .rb-ix { font-size: min(1.1rem, 2.3vh, 1.38vw); }
+  html.rb-js .rb-ix th, html.rb-js .rb-ix td:not(.n), html.rb-js .rb-portrait, html.rb-js .rb-colophon { font-size: min(var(--small), 2.1vh) !important; }
+  html.rb-js .rb-ix th, html.rb-js .rb-ix td:not(.n) { font-size: min(0.95rem, 1.95vh) !important; }
   /* right down at the bottom: in the bar itself, one line, dead centre (the bar's own messages move right) */
   html.rb-js .rb-colophon {
     position: fixed; z-index: 31; left: 50%; bottom: 0; height: var(--bar); transform: translateX(-50%);
@@ -316,14 +317,14 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
    page's chapters under it. Wide screens: the aside is fixed on the left, the article scrolls on the right,
    both between the two lines. Phones: the aside is simply the top of the page. */
 .rb-aside { box-sizing: border-box; padding: calc(var(--mast) + 0.5rem) var(--m) 0; overflow-x: clip; }   /* the strings may swing past the edge; the page must not get wider */
-.rb-toc { margin: 1.6rem 0 0; font: var(--wd) clamp(1rem, 1.25vw, 1.3rem)/1.2 var(--display); letter-spacing: -0.01em; }
+.rb-toc { margin: 1.6rem 0 0; font: var(--wd) clamp(1.1rem, 1.4vw, 1.45rem)/1.2 var(--display); letter-spacing: -0.01em; }
 .rb-toc ol { margin: 0; padding: 0; list-style: none; }
 .rb-toc li + li { margin-top: 0.45em; }
 .rb-toc a { display: block; color: var(--red); text-decoration: none; }
 .rb-toc a:hover, .rb-toc a:focus-visible { text-decoration: underline; text-decoration-color: currentColor; }
 .rb-toc a[aria-current] { color: var(--ink); }
 .rb-toc a[aria-current]::before { content: "\2192\2009"; }
-.rb-aside .rb-lede { margin-top: 1rem !important; max-width: 34ch; font: var(--ws) clamp(0.875rem, 1vw, 1rem)/1.4 var(--sans) !important; }   /* a category's one-liner: small print, not a second headline */
+.rb-aside .rb-lede { margin-top: 1rem !important; max-width: 34ch; font: var(--ws) clamp(0.975rem, 1.12vw, 1.125rem)/1.4 var(--sans) !important; }   /* a category's one-liner: small print, not a second headline */
 html.rb-js .wp-site-blocks { padding: 1.4rem var(--m) 3rem !important; max-width: none; }
 @media (max-width: 899px), (max-height: 539px) {
   .rb-toc { display: none; }                      /* a phone has the bar's ← 2 / 5 → for the chapters */
@@ -354,7 +355,7 @@ html.rb-js .wp-site-blocks { padding: 1.4rem var(--m) 3rem !important; max-width
 body:not(.rb-home) {
   background: var(--paper) !important;
   color: var(--ink);
-  font: 400 1.0625rem/1.5 var(--sans);
+  font: 400 1.1875rem/1.5 var(--sans);
   letter-spacing: 0;
 
   /* the levers WordPress leaves us: its own variables */
@@ -373,8 +374,8 @@ body:not(.rb-home) {
   --wp--preset--font-family--source-serif-4: var(--sans);
   --wp--preset--font-family--system-serif: var(--sans);
   --wp--preset--font-family--system-sans-serif: var(--sans);
-  --wp--preset--font-size--small: 0.9375rem;
-  --wp--preset--font-size--medium: 1.0625rem;
+  --wp--preset--font-size--small: 1.0625rem;
+  --wp--preset--font-size--medium: 1.1875rem;
   --wp--preset--font-size--large: 1.3rem;
   --wp--preset--font-size--x-large: 1.6rem;
   --wp--preset--font-size--xx-large: 2rem;
@@ -436,13 +437,13 @@ html body .entry-content {
 .entry-content p, .entry-content li { line-height: 1.5; }
 .entry-content strong { font-weight: 700; }
 .entry-content mark { background: none !important; color: inherit !important; }       /* one accent only */
-.entry-content :is(h1, h2) { margin: 1.6em 0 0.5em !important; font-size: clamp(1.3rem, 1.7vw, 1.6rem) !important; }
-.entry-content h3 { margin: 1.5em 0 0.4em !important; font-size: clamp(1.125rem, 1.35vw, 1.3rem) !important; }
-.entry-content h4 { margin: 1.4em 0 0.3em !important; font-size: 1.125rem !important; }
+.entry-content :is(h1, h2) { margin: 1.6em 0 0.5em !important; font-size: clamp(1.45rem, 1.9vw, 1.8rem) !important; }
+.entry-content h3 { margin: 1.5em 0 0.4em !important; font-size: clamp(1.25rem, 1.5vw, 1.45rem) !important; }
+.entry-content h4 { margin: 1.4em 0 0.3em !important; font-size: 1.25rem !important; }
 .entry-content > :first-child, .entry-content > .rb-dup + * { margin-top: 0 !important; }
 .entry-content blockquote { margin: 1.2em 0; padding: 0 0 0 1.5em; border: 0; font-style: italic; }
 .entry-content ul, .entry-content ol { padding-left: 1.3em; }
-.entry-content table { border-collapse: collapse; font-size: 0.875rem; }
+.entry-content table { border-collapse: collapse; font-size: 0.975rem; }
 .entry-content th, .entry-content td { border: 0; padding: 0.3em 1.2em 0.3em 0; text-align: left; vertical-align: top; }
 .entry-content pre, .entry-content code, .entry-content kbd { font-family: var(--mono); font-size: 0.86em; border-radius: 0; }
 .entry-content pre { margin: 1.2em 0; padding: 0 !important; border: 0 !important; background: none !important; color: var(--ink) !important;
@@ -467,7 +468,7 @@ html.rb-js .entry-content :is(.wp-block-column, .wp-block-gallery > figure) + :i
 .entry-content figure.wp-block-embed, .entry-content .wp-block-embed__wrapper { max-width: calc((var(--rb-ph, 80vh) - 3.4rem) * 16 / 9); }
 .entry-content iframe { max-height: calc(var(--rb-ph, 80vh) - 3.4rem); }
 .entry-content model-viewer, .entry-content [class*="3d-viewer"] { max-height: calc(var(--rb-ph, 80vh) - 1rem); break-inside: avoid; }
-.entry-content figcaption, .entry-content .wp-element-caption { margin: 0.4em 0 0 !important; text-align: left !important; font: 400 0.75rem/1.35 var(--sans) !important; color: var(--ink) !important; break-before: avoid; }
+.entry-content figcaption, .entry-content .wp-element-caption { margin: 0.4em 0 0 !important; text-align: left !important; font: 400 0.85rem/1.35 var(--sans) !important; color: var(--ink) !important; break-before: avoid; }
 
 /* contact sheet (pages.js decides): the pictures in narrow columns, many to a screen */
 html.rb-gallery .entry-content { column-width: 220px; column-gap: 10px; }
@@ -475,10 +476,10 @@ html.rb-gallery .entry-content > * { break-inside: avoid; }
 @media (max-width: 899px) { html.rb-gallery .entry-content { column-width: 150px; } }
 html.rb-gallery .entry-content figure { margin-bottom: 0.6rem !important; }
 html.rb-gallery .entry-content figure img { width: 100% !important; max-height: none; }
-html.rb-gallery .entry-content figcaption { font-size: 0.6875rem !important; }
+html.rb-gallery .entry-content figcaption { font-size: 0.78rem !important; }
 
 /* long captions on project pages are <details>: a small bold line with a red +, text-only */
-.entry-content details { margin: 0.4rem 0 0.9rem !important; font-size: 0.8125rem !important; line-height: 1.4; break-before: avoid; break-inside: avoid; }
+.entry-content details { margin: 0.4rem 0 0.9rem !important; font-size: 0.9rem !important; line-height: 1.4; break-before: avoid; break-inside: avoid; }
 .entry-content details summary { cursor: pointer; list-style: none; font-weight: 400; }
 .entry-content details summary::-webkit-details-marker { display: none; }
 .entry-content details summary::before { content: "+ "; color: var(--red); font-style: normal; }
@@ -489,9 +490,9 @@ html.rb-gallery .entry-content figcaption { font-size: 0.6875rem !important; }
 /* image-with-title "cover" blocks become what they are: a bold line and a picture */
 .wp-site-blocks .wp-block-cover { display: flex; flex-direction: column-reverse; align-items: stretch; min-height: 0 !important; padding: 0; overflow: visible; background: none; color: var(--ink); break-inside: avoid; }
 .wp-site-blocks .wp-block-cover .wp-block-cover__background { display: none; }
-.wp-site-blocks .wp-block-cover img.wp-block-cover__image-background { position: static; width: auto !important; max-width: 100%; height: auto !important; max-height: calc(var(--rb-ph, 80vh) - 4rem); object-fit: contain; object-position: left top; }
+.wp-site-blocks .wp-block-cover img.wp-block-cover__image-background { position: static; width: auto !important; max-width: 100%; height: auto !important; max-height: calc(var(--rb-ph, 80vh) - 4rem); object-fit: contain !important; object-position: left top; aspect-ratio: auto !important; align-self: flex-start; }
 .wp-site-blocks .wp-block-cover .wp-block-cover__inner-container { width: auto; color: var(--ink); }
-.wp-site-blocks .wp-block-cover .wp-block-cover__inner-container p { margin: 1.4em 0 0.5em; text-align: left; color: var(--ink) !important; font-size: clamp(1.3rem, 1.7vw, 1.6rem) !important; font-weight: var(--wd); letter-spacing: 0; line-height: 1.1; }
+.wp-site-blocks .wp-block-cover .wp-block-cover__inner-container p { margin: 1.4em 0 0.5em; text-align: left; color: var(--ink) !important; font-size: clamp(1.45rem, 1.9vw, 1.8rem) !important; font-weight: var(--wd); letter-spacing: 0; line-height: 1.1; }
 .wp-site-blocks .wp-block-cover .wp-block-cover__inner-container p strong { font-weight: inherit; }
 
 /* "social" buttons on the About page: the glyphs only, in the colour of a link */
@@ -526,9 +527,9 @@ li.wp-block-post .wp-block-template-part > .wp-block-group { display: contents !
 li.wp-block-post .wp-block-spacer { display: none; }
 li.wp-block-post .wp-block-template-part .wp-block-group.is-layout-flex { display: block !important; grid-area: 1 / 1; margin: 0 !important; }
 li.wp-block-post .wp-block-post-terms { display: none; }                    /* the page is the category */
-li.wp-block-post h2.wp-block-post-title { grid-area: 1 / 2; margin: 0 0 0 -0.03em !important; font-size: clamp(1.1rem, 1.5vw, 1.45rem) !important; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+li.wp-block-post h2.wp-block-post-title { grid-area: 1 / 2; margin: 0 0 0 -0.03em !important; font-size: clamp(1.25rem, 1.7vw, 1.65rem) !important; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
 li.wp-block-post h2.wp-block-post-title a { display: inline; }             /* WordPress makes it an inline-block, whose baseline is its last line */
-li.wp-block-post .wp-block-post-excerpt { grid-area: 2 / 2; margin: 0.3rem 0 0 !important; font-size: 0.875rem !important; line-height: 1.35; }
+li.wp-block-post .wp-block-post-excerpt { grid-area: 2 / 2; margin: 0.3rem 0 0 !important; font-size: 0.975rem !important; line-height: 1.35; }
 li.wp-block-post .wp-block-post-excerpt p { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 li.wp-block-post .wp-block-post-excerpt .wp-block-post-excerpt__more-text { display: none; }
 li.wp-block-post .wp-block-post-featured-image { grid-area: 1 / 3 / span 2; align-self: start; width: 100%; aspect-ratio: auto !important; margin: 0 !important; }
@@ -562,7 +563,7 @@ body.cafo-protected main.card > p { margin-top: clamp(1rem, 4vh, 3rem); margin-b
 body.cafo-protected form { gap: 1rem; }
 body.cafo-protected input[type=password] {
   width: 100%; padding: 0.2em 0; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; outline: 0;
-  background: none; color: var(--ink); font: var(--wd) 1.25rem/1.2 var(--display);
+  background: none; color: var(--ink); font: var(--wd) 1.4rem/1.2 var(--display);
 }
 body.cafo-protected input[type=password]:focus { border-bottom-color: var(--red); }
 body.cafo-protected input[type=password]::placeholder { color: var(--ink); opacity: 0.28; }
@@ -570,7 +571,7 @@ body.cafo-protected label.remember { color: var(--ink); font: var(--ws) var(--sm
 body.cafo-protected label.remember input { width: 1.1em; height: 1.1em; margin: 0; accent-color: var(--red); border-radius: 0; }
 body.cafo-protected form button {
   align-self: flex-start; padding: 0; border: 0; border-radius: 0; background: none; color: var(--red);
-  font: var(--wd) 1.25rem/1.2 var(--display); letter-spacing: 0; cursor: pointer;
+  font: var(--wd) 1.4rem/1.2 var(--display); letter-spacing: 0; cursor: pointer;
 }
 body.cafo-protected form button:hover { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
 body.cafo-protected .err { color: var(--ink); font-weight: 400; }
@@ -582,6 +583,125 @@ body.cafo-protected noscript p { margin: 2rem var(--m); text-align: left !import
 .rb-lost .rb-back { margin-top: 1.14em; }
 .rb-lost a { color: var(--red); }
 .rb-lost ul { margin: 2rem 0 0; padding: 0; list-style: none; font: 400 var(--small)/1.5 var(--sans); }
+
+/* --------------------------------------------------------------- 7. fixes and variants */
+
+/* Pictures: never the shape the WordPress editor cropped them to (a portrait photo stays a portrait), and no
+   buzz when the pointer crosses a linked picture (the old site's link animation, custom.css). */
+.entry-content img:not(.emoji) { aspect-ratio: auto !important; object-fit: contain !important; width: auto !important; }   /* shrinks with its height: no empty frame beside it */
+a:has(img):hover, .wp-block-image a:hover, figure a:hover { animation: none !important; }
+
+/* The variants under review (theme.js §0): ?read=side|a|b|c for inner pages, ?ix=ledger|path|tree|cols for the
+   home index. The switcher (localhost only) sits in the top-right corner. */
+.rb-variants { position: fixed; z-index: 70; bottom: calc(var(--bar) + 6px); right: 6px; margin: 0; padding: 4px 8px;
+  background: var(--paper); outline: 1px solid var(--ink); font: 400 12px/1.6 var(--mono); }
+.rb-variants p { margin: 0; white-space: nowrap; }
+.rb-variants b { font-weight: 400; display: inline-block; width: 3.6em; }
+.rb-variants a { margin-left: 0.6em; color: var(--red); }
+.rb-variants a.rb-on { color: var(--paper); background: var(--ink); text-decoration: none; }
+
+/* ---- inner pages ------------------------------------------------------------------------------------- */
+
+/* all three new ones: quieter type */
+html:not([data-read="side"]) body:not(.rb-home) { font-size: 1.0625rem; }
+html:not([data-read="side"]) .entry-content :is(h1, h2) { font-size: 1.3rem !important; margin-top: 1.8em !important; }
+html:not([data-read="side"]) .entry-content :is(h3, h4) { font-size: 1.125rem !important; }
+html:not([data-read="side"]) .entry-content :is(figcaption, .wp-element-caption) { font-size: 0.8rem !important; }
+html:not([data-read="side"]) .entry-content details { font-size: 0.85rem !important; }
+
+/* A, one column: no side column. Headline, date and the chapters (one line) open the article, all of it in
+   one centred column; pictures at most half a screen high. */
+html:is([data-read="a"], [data-read="c"]) .rb-aside { position: static !important; width: auto !important; display: block !important;
+  padding: 0 0 1.4rem !important; overflow: visible !important; overflow-x: clip !important; }
+html[data-read="a"] .rb-toc { margin-top: 0.9rem; font: 400 0.95rem/1.5 var(--sans); overflow: visible !important; }
+html[data-read="a"] .rb-toc ol { display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+html[data-read="a"] .rb-toc li + li { margin-top: 0; }
+html[data-read="a"] .rb-toc a[aria-current]::before { content: none; }
+html[data-read="a"] .entry-content :is(img:not(.emoji), video, iframe) { max-height: 55vh; }
+html[data-read="c"] .rb-toc { display: none; }
+@media (min-width: 900px) and (min-height: 540px) {
+  html:is([data-read="a"], [data-read="c"]) .wp-site-blocks { left: 0 !important; padding: 1.4rem var(--m) 3rem !important; }
+  html[data-read="a"] .wp-site-blocks > main { max-width: 40rem; margin: 0 auto !important; }
+}
+
+/* B, narrow margin: the side column stays, small and quiet; a narrow column of text beside it. */
+@media (min-width: 900px) and (min-height: 540px) {
+  html[data-read="b"] { --side: clamp(200px, 19vw, 280px); }
+  html[data-read="b"] .wp-site-blocks > main { max-width: 34rem; }
+}
+html[data-read="b"] .rb-toc { font: 400 0.95rem/1.35 var(--sans); }
+html[data-read="b"] .entry-content :is(img:not(.emoji), video, iframe) { max-height: 50vh; }
+
+/* C, plain document: a page of a typewritten report. Flush left, narrow, no chapter list (the bar's arrows
+   still jump), pictures small (click one: full size). */
+@media (min-width: 900px) and (min-height: 540px) {
+  html[data-read="c"] .wp-site-blocks > main { max-width: 34rem; margin-left: calc(var(--m) * 3) !important; }
+}
+html[data-read="c"] .entry-content img:not(.emoji) { max-width: min(100%, 22rem) !important; max-height: 40vh; }
+html[data-read="c"] .entry-content :is(video, iframe, model-viewer) { max-width: min(100%, 28rem) !important; }
+html[data-read="c"] .rb-aside .wp-block-template-part { margin-top: 0.3rem !important; }
+
+/* ---- home index -------------------------------------------------------------------------------------- */
+
+.rb-tree, .rb-cols, .rb-dir { display: none; }
+html:is([data-ix="tree"], [data-ix="cols"]) .rb-ix { display: none; }
+
+/* paths: the folder in front of every name (sort by name and they group themselves); no category column */
+html[data-ix="path"] .rb-dir { display: inline; margin-right: 0.1em; color: var(--ink); opacity: 0.5; }
+html[data-ix="path"] .rb-ix .k { display: none; }
+
+/* tree: the site as `tree` would print it; a folder folds when you click it */
+html[data-ix="tree"] .rb-tree { display: block; font: 400 1rem/1.25 var(--sans); }
+.rb-tree-root { margin: 0 0 0.1em !important; }
+.rb-tree ul { margin: 0; padding: 0; list-style: none; }
+.rb-tree ul ul { margin-left: 0.5em; }
+.rb-tree li { position: relative; padding-left: 1.4em; }
+.rb-tree li::before { content: ""; position: absolute; left: 0; top: 0; width: 1em; height: 0.7em; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.rb-tree li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0.7em; bottom: 0; border-left: 1px solid var(--ink); }
+.rb-tree summary { display: inline; cursor: pointer; list-style: none; }
+.rb-tree summary::-webkit-details-marker { display: none; }
+.rb-tree summary:hover { color: var(--red); }
+.rb-tree details:not([open]) > summary::after { content: " \2026"; }
+.rb-tree small { font-size: 0.6em; }
+
+/* the tree sorts (sort.js): the same red controls as the ledger's headers; the value being sorted by shows,
+   faintly, after each name only once it is the thing being sorted by */
+.rb-tree-sort { display: none; margin: 0 0 0.7em !important; font: 400 var(--small)/1.6 var(--sans); }
+html.rb-js .rb-tree-sort { display: block; }
+.rb-tree-sort span { color: var(--ink); opacity: 0.55; margin-right: 0.2em; }
+.rb-tree-sort button { margin: 0 0.2em; padding: 0.05em 0.3em; border: 0; border-radius: var(--e-rad); background: none; color: var(--red); font: inherit;
+  cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.rb-tree-sort button::after { content: "\2009\21C5"; display: inline-block; text-decoration: none; }
+.rb-tree-sort button:hover, .rb-tree-sort button:focus-visible { background: var(--red); color: var(--paper); text-decoration: none; }
+.rb-tree-sort button[aria-pressed="true"] { background: var(--ink); color: var(--paper); text-decoration: none; }
+.rb-tree-sort button[aria-pressed="true"]::after { content: "\2009\2191"; }
+.rb-tree-sort button[aria-pressed="true"][data-dir="D"]::after { content: "\2009\2193"; }
+.rb-tree .rb-meta { display: none; margin-left: 0.6em; font-size: 0.7em; color: var(--ink); opacity: 0.5; font-variant-numeric: tabular-nums; }
+.rb-tree[data-col="M"] .rb-meta.m, .rb-tree[data-col="S"] .rb-meta.s { display: inline; }
+/* what the algorithm is doing, in the tree: the row it holds steps out to the right */
+.rb-tree li:is(.rb-held-row, .rb-pivot) > :is(a, details > summary) { margin-left: 0.6em; }
+.rb-tree li.rb-cmp > details > summary { color: var(--red); }
+
+/* columns: five short lists side by side, the portrait standing in the gap between the second and the third */
+html[data-ix="cols"] .rb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem var(--m); font: 400 var(--list)/1.3 var(--sans); }
+.rb-cols h2 { margin: 0 0 0.3em !important; font: 400 var(--small)/1.3 var(--sans) !important; color: var(--ink); opacity: 0.55; }
+.rb-cols ul { margin: 0; padding: 0; list-style: none; }
+.rb-cols small { font-size: 0.6em; }
+
+@media (min-width: 900px) and (min-height: 540px) {
+  html[data-ix="tree"] .rb-main { padding-bottom: 0.4rem !important; }
+  html[data-ix="tree"] .rb-tree { align-self: flex-end; font-size: min(1rem, 2vh, 1.15vw); }   /* against the right edge */
+  html[data-ix="cols"] .rb-cols {
+    grid-template-columns: repeat(2, minmax(0, 1.5fr)) calc(min(9.5vw, 18vh) + 6 * var(--m)) repeat(3, minmax(0, 1fr));   /* 3fr each side: the gap is dead centre */
+    font-size: min(var(--list), 2.4vh, 1.4vw);
+  }
+  html[data-ix="cols"] .rb-cols section:nth-child(n+3) { grid-row: 1; }
+  html[data-ix="cols"] .rb-cols section:nth-child(1) { grid-column: 1; }
+  html[data-ix="cols"] .rb-cols section:nth-child(2) { grid-column: 2; }
+  html[data-ix="cols"] .rb-cols section:nth-child(3) { grid-column: 4; }
+  html[data-ix="cols"] .rb-cols section:nth-child(4) { grid-column: 5; }
+  html[data-ix="cols"] .rb-cols section:nth-child(5) { grid-column: 6; }
+}
 
 /* ------------------------------------------------------------------ motion */
 

@@ -84,7 +84,10 @@
       toc.appendChild(ol);
       aside.appendChild(toc);
     }
-    doc.body.insertBefore(aside, flow);
+    // Variants A and C (theme.js §0) have no side column: the same aside simply opens the article.
+    var read = root.getAttribute('data-read');
+    if (read === 'a' || read === 'c') main.insertBefore(aside, main.firstChild);
+    else doc.body.insertBefore(aside, flow);
     pager.setAttribute('aria-label', 'Chapters');
     prevBtn.setAttribute('aria-label', 'Previous chapter');
     nextBtn.setAttribute('aria-label', 'Next chapter');
@@ -126,8 +129,9 @@
         ph = Math.max(200, innerHeight - top - RB.bar.offsetHeight);
     root.style.setProperty('--rb-ph', ph + 'px');
     var pad = function (el) { var cs = getComputedStyle(el); return (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0); };
-    if (wide()) sizeTitle(h1, aside.clientWidth - pad(aside), ph * (toc ? 0.4 : 0.6));
-    else sizeTitle(h1, aside.clientWidth - pad(aside), ph * 0.45);
+    var read = root.getAttribute('data-read'), share = { side: toc ? 0.4 : 0.6, a: 0.24, b: 0.2, c: 0.14 }[read] || 0.4;
+    if (wide()) sizeTitle(h1, aside.clientWidth - pad(aside), ph * share);
+    else sizeTitle(h1, aside.clientWidth - pad(aside), ph * Math.min(share, 0.3));
     follow();
     RB.emit('layout');
   }
