@@ -37,3 +37,8 @@ export function absoluteUrl(url, base) {
 export function categoryName(slug, categories) {
   return categories?.[slug]?.name || slug;
 }
+
+// 150846 → "147K" (the home ledger's Size column).
+export function kilobytes(bytes) {
+  return `${Math.round(Number(bytes) / 1024)}K`;
+}

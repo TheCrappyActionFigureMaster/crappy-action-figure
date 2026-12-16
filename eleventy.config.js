@@ -26,11 +26,12 @@ export default function (eleventyConfig) {
 
   // Private post sources are gitignored but must still be built.
   eleventyConfig.setUseGitIgnore(false);
-  for (const ignore of ['node_modules/**', '_site/**', 'README.md', '**/README.md']) eleventyConfig.ignores.add(ignore);
+  for (const ignore of ['node_modules/**', '_site/**', 'README.md', 'DESIGN.md', '**/README.md']) eleventyConfig.ignores.add(ignore);
 
   // ---- static files
   eleventyConfig.addPassthroughCopy({ 'content/media': 'media' });
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
+  eleventyConfig.addPassthroughCopy({ 'src/design': 'design' });
   eleventyConfig.addPassthroughCopy({ 'src/static/CNAME': 'CNAME', 'src/static/.nojekyll': '.nojekyll' });
   // files whose old WordPress URL must keep working (e.g. the CVs): copy them there as well
   for (const r of readJson('content/_data/redirects.json').filter(r => r.copy)) {

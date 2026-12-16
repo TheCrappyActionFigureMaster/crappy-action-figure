@@ -1,17 +1,52 @@
----
-layout: base.njk
-pageType: home
-headerStyle: home
----
-{#- Home: big name, the p5.js drawing and a 3D model. Everything here comes from content/pages/home.md. -#}
-<main id="wp--skip-link--target" class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-ec2e7a44 wp-block-columns-is-layout-flex" style="padding-top:0;padding-bottom:0">
-<div class="wp-block-column is-vertically-aligned-center has-global-padding is-layout-constrained wp-container-core-column-is-layout-ceffa0b6 wp-block-column-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--20);padding-right:0;padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--20);flex-basis:50%">
-<div class="wp-block-group is-vertical is-content-justification-stretch is-layout-flex wp-container-core-group-is-layout-401b7a8a wp-block-group-is-layout-flex" style="min-height:200%">
-<h1 class="wp-block-heading has-text-align-center is-style-default has-contrast-color has-text-color has-link-color wp-elements-74468563fc6e410ab097c32c682e990f" style="font-size:7.5vw">{{ heading }}</h1>
-<div class="wp-block-gutenbergp5-p5js gutenbergp5-align-center gutenbergp5-block-p5js"><iframe class="home-sketch" src="{{ sketch }}" title="p5.js canvas" scrolling="no" loading="lazy"></iframe></div>
-</div>
-</div>
-<div class="wp-block-column is-vertically-aligned-center is-layout-flow wp-block-column-is-layout-flow" style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20);padding-left:0;flex-basis:30%">
-<div class="model-viewer-block"><model-viewer src="{{ model }}" camera-controls shadow-intensity="1" exposure="1" loading="lazy" style="width:100%;height:{{ modelHeight }};background-color:{{ modelBackground }}"></model-viewer></div>
-</div>
+{#- Home: a one-screen ledger (design/11-brutalist-one-screen). Everything here comes from content/pages/home.md;
+    its look and behaviour come from /design/ (src/design/theme.css + theme.js). -#}
+{%- macro ext(item) %}{% if item.external %} target="_blank" rel="noopener"{% endif %}{% endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}/">
+<link rel="icon" href="/assets/images/icon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+{% include "partials/design-theme.njk" %}
+</head>
+<body class="rb-home">
+
+<main class="rb-stage">
+
+  <h1 class="rb-say" data-rubber>{{ statement | safe }}</h1>
+
+  <figure class="rb-portrait">
+    <img src="{{ portrait.src }}" width="{{ portrait.width }}" height="{{ portrait.height }}" alt="{{ portrait.alt }}">
+  </figure>
+
+  <div class="rb-main">
+    <table class="rb-ix">
+      <thead>
+        <tr><th class="n" data-col="N">Name</th><th class="k" data-col="K">Category</th><th class="m" data-col="M">Modified</th><th class="s" data-col="S">Size</th></tr>
+      </thead>
+      <tbody>
+{%- for item in ledger %}
+        <tr data-m="{{ item.modified }}" data-b="{{ item.bytes }}"><td class="n"><a href="{{ item.url }}"{{ ext(item) }}{% if item.locked %} title="Password-protected"{% endif %}>{{ item.name | safe }}</a>{% if item.locked %}<small>(locked)</small>{% endif %}</td><td class="k">{{ item.kind }}</td><td class="m">{% if item.modified %}<time datetime="{{ item.modified | truncate(10, true, '') }}">{{ item.modified | truncate(10, true, '') }}</time>{% else %}—{% endif %}</td><td class="s">{% if item.bytes %}{{ item.bytes | kilobytes }}{% else %}—{% endif %}</td></tr>
+{%- endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="rb-colophon">
+    <p class="rb-contact">
+{%- for c in contact %}
+      <a href="{{ c.url }}"{{ ext(c) }}>{{ c.label }}</a>
+{%- endfor %}
+    </p>
+    <p>{{ site.copyright }}</p>
+  </footer>
+
 </main>
+
+</body>
+</html>

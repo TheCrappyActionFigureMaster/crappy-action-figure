@@ -3,26 +3,29 @@ permalink: /404.html
 eleventyExcludeFromCollections: true
 ---
 <!DOCTYPE html>
-<html lang="{{ site.lang }}">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>404 – {{ site.title }}</title>
 <link rel="icon" href="/assets/images/icon-32.png" sizes="32x32">
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:#fff;color:#111;text-align:center;padding:16px}
-  h1{font-size:4rem;margin:0}
-  a{color:inherit}
-  @media (prefers-color-scheme:dark){body{background:#111;color:#eee}}
-</style>
+{% include "partials/design-theme.njk" %}
 </head>
-<body>
-<main>
+<body class="rb-404">
+<main class="rb-lost">
   <h1>404</h1>
-  <p>Page not found. 找不到這個頁面。</p>
-  <p><a href="/">← Back to home 回首頁</a></p>
+  <p class="rb-lede">Page not found. <span lang="zh-Hant">找不到這個頁面。</span><br>It may have been stretched too far.</p>
+  <p class="rb-back"><a href="/">Back to home <span lang="zh-Hant">回首頁</span></a></p>
+  <noscript>
+    <ul>
+      <li><a href="/gazenoter/">GazeNoter</a></li>
+      <li><a href="/transpaf/">transPAF</a></li>
+      <li><a href="/category/crappy-action-figure/">crappy action figures</a></li>
+      <li><a href="/category/tech/">techy</a></li>
+      <li><a href="/about/">About</a></li>
+    </ul>
+  </noscript>
 </main>
 </body>
 </html>

@@ -21,4 +21,3 @@ html.lightbox-open { overflow: hidden; }
 .model-viewer-block model-viewer { display: block; --progress-bar-color: #000; }
 
 /* Home page p5.js sketch */
-.home-sketch { width: 100%; height: 32vh; border: 0; overflow: hidden; display: block; }

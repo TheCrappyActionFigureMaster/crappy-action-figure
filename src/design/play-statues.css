@@ -1,0 +1,52 @@
+/* play-statues.css — Red Light, Green Light (see play-statues.js). Nothing here applies until ▶ is pressed. */
+
+/* words in the game go over their neighbours while they creep (the rubber engine's live words are z 5) */
+html.rbs-on .rw.rbs-w { z-index: 6; }
+html.rbs-on img.rbs-dog { position: relative; z-index: 9; image-rendering: pixelated; }
+html.rbs-on .rb-portrait:has(img.rbs-dog) { z-index: 9; }
+
+/* caught: a black block with the word in white, like a name on a list */
+html.rbs-on .rw.rbs-caught { z-index: 8; background: var(--ink); color: var(--paper) !important; outline: 0.12em solid var(--ink); }
+html.rbs-on .rw.rbs-caught .rg { color: var(--paper) !important; text-decoration-color: transparent !important; }
+html.rbs-on img.rbs-caught { filter: invert(1); }
+.rbs-ghost { pointer-events: none !important; }       /* things on their way somewhere cannot be clicked */
+
+/* OUT: the pile lands over the two lines */
+html.rbs-out .wp-site-blocks, html.rbs-out .rb-stage, html.rbs-out main.card, html.rbs-out .rb-lost { z-index: 31; }
+html.rbs-out .rb-portrait:has(img.rbs-dog) { z-index: 999; }   /* the dog lands last, on top */
+
+/* the clock says it in red */
+.rb-clock.rbs-hot { color: var(--red); }
+
+/* "no!" over a caught word */
+.rbs-no {
+  position: fixed; z-index: 40; pointer-events: none;
+  font: 700 var(--small)/1 var(--sans); letter-spacing: 0; color: var(--red); white-space: nowrap;
+  transform: translate(-50%, -100%);
+  animation: rbs-no 0.9s ease-out both;
+}
+@keyframes rbs-no {
+  0%   { opacity: 0; translate: 0 6px; }
+  12%  { opacity: 1; translate: 0 0; }
+  70%  { opacity: 1; translate: 0 -6px; }
+  100% { opacity: 0; translate: 0 -16px; }
+}
+
+/* one quake when they land on you (individual `translate`, so it adds to the page transform of the flow) */
+html.rbs-quake :is(.wp-site-blocks, .rb-stage, .rb-mast, .rb-bar, main.card, .rb-lost) { animation: rbs-quake 0.46s linear; }
+@keyframes rbs-quake {
+  0%   { translate: 0 0; }
+  10%  { translate: -11px 5px; }
+  22%  { translate: 9px -4px; }
+  36%  { translate: -7px 3px; }
+  50%  { translate: 5px -2px; }
+  66%  { translate: -3px 1px; }
+  82%  { translate: 1px 0; }
+  100% { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rbs-no { animation: rbs-no-calm 0.9s linear both; }
+  @keyframes rbs-no-calm { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+  html.rbs-quake :is(.wp-site-blocks, .rb-stage, .rb-mast, .rb-bar, main.card, .rb-lost) { animation: none; }
+}

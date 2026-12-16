@@ -1,0 +1,33 @@
+/* play-jumprope.css — the timeline is a jump rope (see play-jumprope.js).
+ *
+ * Idle, the bar is an ordinary player. The only tell: the knob takes a grab cursor, and when the hand
+ * arrives the line gives one small twitch, as if somebody had picked up the other end.
+ */
+
+/* the canvas the rope, the handles and the figure are drawn on: over everything, in the way of nothing */
+.rb-jr-cv { position: fixed; left: 0; top: 0; z-index: 31; pointer-events: none; }
+
+html[data-play="jumprope"] .rb-bar:not(.rb-jr-on) .rb-knob { cursor: grab; }
+html[data-play="jumprope"] .rb-bar:not(.rb-jr-on) .rb-seek:hover .rb-track,
+html[data-play="jumprope"] .rb-bar:not(.rb-jr-on) .rb-seek:hover .rb-fill { animation: rb-jr-twitch 0.7s ease-out 0.12s 1; }
+@keyframes rb-jr-twitch {
+  0%   { transform: none; }
+  16%  { transform: translateY(-1.5px); }
+  38%  { transform: translateY(1px); }
+  60%  { transform: translateY(-0.5px); }
+  100% { transform: none; }
+}
+
+/* the rope has been picked up: the line in the bar is the rope, so the line in the bar is not there */
+.rb-bar.rb-jr-on .rb-seek > i { visibility: hidden; }
+
+/* while the game runs, ▶ is a stop button */
+.rb-bar.rb-jr-run .rb-play i { border-width: 0; width: 0.8em; height: 0.8em; background: var(--ink); }
+
+/* quick taps are jumps, not a double-tap zoom */
+html.rb-jr-run, html.rb-jr-run body { touch-action: manipulation; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-play="jumprope"] .rb-bar .rb-seek:hover .rb-track,
+  html[data-play="jumprope"] .rb-bar .rb-seek:hover .rb-fill { animation: none; }
+}

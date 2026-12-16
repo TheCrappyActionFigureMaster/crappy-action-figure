@@ -1,0 +1,48 @@
+/* play-blind.css — the knob of the timeline is the pull cord of a roller blind (play-blind.js).
+ *
+ * Idle, nothing here shows except a hand over the knob and, when you point at the timeline, the knob
+ * swinging once on its hook, the way a cord toggle does when you brush past it. Everything else is
+ * created by the script while the blind is moving and removed again when it is down.
+ */
+
+html[data-play="blind"] .rb-knob { cursor: grab; }
+html[data-play="blind"] .rb-seek:hover .rb-knob {
+  transform-origin: 50% -90%;                      /* it hangs from somewhere above itself */
+  animation: rbb-dangle 1.3s cubic-bezier(.3, .6, .4, 1) 1;
+}
+@keyframes rbb-dangle {
+  0%   { transform: scale(1.35) rotate(0deg); }
+  14%  { transform: scale(1.35) rotate(11deg); }
+  38%  { transform: scale(1.35) rotate(-7deg); }
+  60%  { transform: scale(1.35) rotate(4deg); }
+  80%  { transform: scale(1.35) rotate(-1.5deg); }
+  100% { transform: scale(1.35) rotate(0deg); }
+}
+
+/* while the cord is out, the knob is drawn at the end of it (on .rbb-cord) */
+html[data-play="blind"] .rb-knob.rbb-away { visibility: hidden; animation: none; }
+/* … and when the reel has wound it back in, it lands with a little knock */
+html[data-play="blind"] .rb-knob.rbb-boing { animation: rbb-boing .38s cubic-bezier(.2, .7, .3, 1) 1; }
+@keyframes rbb-boing {
+  0%   { transform: scale(1.7, .6); }
+  35%  { transform: scale(.8, 1.35); }
+  65%  { transform: scale(1.12, .92); }
+  100% { transform: scale(1); }
+}
+html.rbb-pulling, html.rbb-pulling * { cursor: grabbing !important; }
+
+/* Behind the blind: the page's own source, on a canvas. Above the page, below the two fixed lines. */
+.rbb-src {
+  position: fixed; left: 0; right: 0; z-index: 26; margin: 0; padding: 0;
+  background: var(--paper, #fff); overflow: hidden;
+  touch-action: none; overscroll-behavior: contain; cursor: ns-resize;
+  -webkit-user-select: none; user-select: none;
+}
+.rbb-src canvas { display: block; }
+/* the roll at the bottom edge of the blind, and the cord (over the bar: it comes out of it) */
+.rbb-roll { position: fixed; left: 0; top: 0; z-index: 27; pointer-events: none; will-change: transform; }
+.rbb-cord { position: fixed; left: 0; top: 0; z-index: 31; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-play="blind"] .rb-seek:hover .rb-knob, html[data-play="blind"] .rb-knob.rbb-boing { animation: none; }
+}

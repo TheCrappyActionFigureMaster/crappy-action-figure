@@ -1,7 +1,8 @@
 # crappy-action-figure.org
 
 Personal site of 裘世綱 (Shih Kang Chiu), built with [Eleventy](https://www.11ty.dev/).
-It was migrated from a WordPress static export; the look and URLs are kept.
+It was migrated from a WordPress static export; the URLs are kept. The look is a design layer
+(`src/design/`, described in `DESIGN.md`) drawn over the old WordPress markup.
 
 ## Layout
 
@@ -9,7 +10,7 @@ It was migrated from a WordPress static export; the look and URLs are kept.
 content/                  ← the data: everything you write or upload
 ├── posts/                  blog posts, one Markdown file each: YYYY-MM-DD-slug.md
 ├── private/                password-protected posts (encrypted, see content/private/README.md)
-├── pages/                  standalone pages: about, project pages, home, random
+├── pages/                  standalone pages: about, project pages, home (its ledger is in the front matter), random
 ├── media/YYYY/MM/          images, videos, 3D models, PDFs  → served at /media/…
 └── _data/
     ├── site.json           site title, URL, author, footer, SEO defaults
@@ -21,7 +22,8 @@ src/                      ← the code: how the data is turned into pages
 ├── _includes/layouts/      page templates (post, page, project, home, random, base)
 ├── _includes/partials/     header, menu, footer, post cards, pagination, …
 ├── pages/                  generated pages: category & tag listings, redirects, sitemap, 404
-├── assets/                 css/, js/, fonts/, images/, sketches/, vendor/  → served at /assets/…
+├── assets/                 css/, js/, fonts/, images/, vendor/  → served at /assets/…
+├── design/                 the design layer: theme.css + theme.js and the scripts they load  → served at /design/
 ├── lib/                    build helpers (filters, page encryption)
 └── static/                 CNAME, .nojekyll
 
