@@ -734,5 +734,13 @@ html[data-ix="cols"] .rb-cols { display: grid; grid-template-columns: repeat(2, 
 .rb-guest-off { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim, #767676); }
 @media (max-width: 899px) { .rb-guest { margin: 3rem auto 0 !important; } }
 @media (min-width: 900px) and (min-height: 540px) {
-  html.rb-js .rb-guest { left: var(--m); bottom: var(--m); top: auto; width: min(21rem, 26vw); height: min(16rem, 34vh); z-index: 2; }
+  html.rb-js .rb-guest { left: var(--m); bottom: calc(var(--m) + 0.9rem); top: auto; width: min(21rem, 26vw); height: min(16rem, 34vh); z-index: 2; }
 }
+
+/* the colophon (contact, copyright): lifted off the bottom edge, not pressed into it */
+@media (min-width: 900px) and (min-height: 540px) {
+  html.rb-js .rb-colophon { bottom: calc(var(--m) + 0.4rem); height: auto; }
+  /* the player rides at the copyright line's height: the bar's middle on that line's middle */
+  .rb-home .rb-bar { bottom: calc(var(--m) + 0.4rem + min(var(--small), 2.1vh) * 0.65 - var(--bar) / 2); background: none; box-shadow: none; }
+}
+@media (max-width: 899px) { .rb-colophon { padding-bottom: 1.6rem; } }

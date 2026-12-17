@@ -1,22 +1,22 @@
 /* PAGE 1 · TAG — boxed, and every frame carries a tag on its top line: fig. 1, 2, 3 for the pictures, § 1, 2, 3 for the words. */
 .pg-tag { --w: min(40rem, 100%); padding: var(--m); }
-.pg-tag .col, .pg-tag footer { width: var(--w); margin: 0 auto; }
+.pg-tag .col { width: var(--w); margin: 0 auto 5rem; }
 .pg-tag .col { margin-top: 9vh; }
 .pg-tag .head { margin-bottom: 2.4rem; }
 .pg-tag h1 { font-size: 2rem; line-height: 1.1; }
 .pg-tag .meta { margin-top: 0.4em; font-size: var(--small); color: var(--dim); }
 .pg-tag .head .lede { margin-top: 1rem; }
 .pg-tag figure { margin: 0; }
-.pg-tag .frame { display: grid; place-items: center; aspect-ratio: var(--frame, 4 / 3); overflow: hidden; }
-.pg-tag .frame > a { display: grid; place-items: center; width: 100%; height: 100%; cursor: zoom-in; }
-.pg-tag .frame :is(img, video, iframe, model-viewer) { width: 100%; height: 100%; max-height: 100%; object-fit: contain; aspect-ratio: auto !important; }
+.pg-tag .frame { position: relative; aspect-ratio: var(--frame, 4 / 3); overflow: hidden; }
+/* the picture is laid over the whole frame and shrunk into it, whole and centred: never cut, whatever its shape */
+.pg-tag .frame > a { position: absolute; inset: 0; cursor: zoom-in; }
+.pg-tag .frame :is(img, video, iframe, model-viewer) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; max-height: none;
+  object-fit: contain !important; object-position: 50% 50% !important; aspect-ratio: auto !important; }
 .pg-tag figcaption { font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
 .pg-tag .run h2 { font-size: 1.1875rem; line-height: 1.25; }
 .pg-tag .run > * + * { margin-top: 0.9em; }
 .pg-tag .run h3 { font-size: 1.05em; }
 .pg-tag .run ul { list-style: "– "; padding-left: 1em; } .pg-tag .run ol { list-style: decimal; padding-left: 1.4em; }
-.pg-tag footer { margin-top: 5rem; margin-bottom: 2rem; font-size: var(--small); }
-.pg-tag footer .pg-on { margin-top: 0.4em; }
 .pg-tag .col { counter-reset: fig sec; }
 .pg-tag .col > * + * { margin-top: 22px; }
 .pg-tag figure, .pg-tag .run { position: relative; border: 1px solid var(--ink); }

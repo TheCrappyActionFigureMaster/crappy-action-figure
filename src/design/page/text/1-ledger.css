@@ -6,8 +6,6 @@
 .pg-ledger h1 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
 .pg-ledger .pg-head .lede { flex-basis: 100%; order: 3; font-size: 0.875rem; }
 .pg-ledger :is(.pg-path, .pg-foot) { font-size: 0.8125rem; }
-.pg-ledger .all { margin-left: auto; font-size: 0.8125rem; color: var(--dim); }
-.pg-ledger .all:hover { color: var(--ink); }
 .pg-ledger .list { border: 1px solid var(--ink); }
 .pg-ledger .year { padding: 0.8rem 0.9em 0.35rem; border-top: 1px solid var(--ink); font: 0.6875rem/1 var(--mono); color: var(--dim); }
 .pg-ledger .year:first-child { border-top: 0; }

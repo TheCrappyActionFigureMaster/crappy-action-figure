@@ -37,10 +37,14 @@ ledger:
   - { name: 'CV (<span lang="zh-Hant">中文</span>)', url: /media/2026/02/General_CV__Chinese_-1.pdf, kind: About, modified: "2026-02", bytes: 222690, external: true }
 
 # The guestbook in the bottom-left corner: a Chatango chat box (https://chatango.com, a free "group").
-# Make a group there and put its name here; until then the box is not shown.
+# Make a group there and put its name (handle) here; until then the box is not shown.
 guestbook:
   title: guestbook
-  chatango: ""
+  chatango: caforg
+  # from Chatango's embed code: the box's id, and its colours (a: title bar, c/d: title text, k/l/m/q: messages and
+  # input, n: message text …). Paste a new embed's "styles" here to restyle it.
+  cid: cid0020000458493933605
+  styles: { a: "000000", b: 100, c: "FFFFFF", d: "FFFFFF", k: "000000", l: "000000", m: "000000", n: "FFFFFF", p: "10", q: "000000", r: 100, fwtickm: 1 }
 
 contact:
   - { label: Mail, url: "mailto:thecrappyactionfiguremaster@gmail.com" }

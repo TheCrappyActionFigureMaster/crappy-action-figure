@@ -14,7 +14,7 @@
   var doc = document, root = doc.documentElement;
   var CAT = doc.querySelector('main.cat'), LISTING = !!CAT, KEY = 'v', DIR = LISTING ? CAT.getAttribute('data-kind') : 'page';
   var LAYOUTS = {
-    page: ['tag', 'boxed', 'window', 'crop'],
+    page: ['tag'],
     gallery: ['polaroid'],
     photo: ['big', 'mat', 'label'],
     text: ['ledger']
@@ -295,7 +295,7 @@
     return h;
   }
   function foot(m, stage) {
-    var f = el('footer', 'pg-foot', [pager(m), onward(m)]);
+    var f = el('footer', 'pg-foot', [pager(m)]);   // a listing's foot: its pages only, no links to the other collections
     stage.appendChild(f);
     return f;
   }

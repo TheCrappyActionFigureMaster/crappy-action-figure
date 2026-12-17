@@ -1,11 +1,11 @@
 /* PAGE · blocks (every page layout shares this script; only the CSS differs, in how it draws the frames): one column of equal blocks. Every picture
    stands in a frame of the same size, whole; the words between two pictures are one block, framed, as wide as a
-   picture, a chapter's name at its head. At the end, the next page. */
+   picture, a chapter's name at its head. */
 PG.layout(function (m, stage) {
   'use strict';
-  var el = PG.el, col = el('article', 'col'), nx = PG.next(m);
+  var el = PG.el, col = el('article', 'col');
   stage.appendChild(PG.path(m));
-  var head = el('header', 'head', [el('h1', '', m.title), el('p', 'meta', [m.words + ' words', m.figs ? m.figs + (m.figs === 1 ? ' picture' : ' pictures') : ''].filter(Boolean).join(' · '))]);
+  var head = el('header', 'head', [el('h1', '', m.title), el('p', 'meta', [m.words + (m.words === 1 ? ' word' : ' words'), m.figs ? m.figs + (m.figs === 1 ? ' picture' : ' pictures') : ''].filter(Boolean).join(' · '))]);
   if (m.lede) head.appendChild(m.lede);
   col.appendChild(head);
   PG.runs(m).forEach(function (r) {
@@ -27,5 +27,4 @@ PG.layout(function (m, stage) {
   ars.sort(function (a, b) { return a - b; });
   if (ars.length) col.style.setProperty('--frame', Math.max(0.8, Math.min(2, ars[Math.floor(ars.length / 2)])));
   stage.appendChild(col);
-  stage.appendChild(el('footer', '', [el('p', 'next', ['next ', PG.link(nx.name, nx.href)]), PG.onward(m)]));
 });

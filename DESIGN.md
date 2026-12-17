@@ -68,23 +68,20 @@ tab; on localhost a row of numbers and the `[` `]` keys switch.
     photo/     1 big        large squares, nothing written       } centred, four across at most;
                2 mat        each square in a white mat in a frame } still to choose
                3 label      framed, with number, name, day        }
-    page/      1 tag        in use: every block framed alike, pictures too, a caption inside its frame, and a tag on
-                            the top line: fig. 1, 2… for pictures, § 1, 2… for words. Other frame styles (same
-                            script, CSS only), still to compare:
-               2 boxed      the same frames, no tags
-               3 window     an old window: striped title bar with a close box, a hard shadow
-               4 crop       no box: crop marks at the corners, as on a printer's proof
+    page/      1 tag        chosen. Every block framed alike, pictures too, a caption inside its frame, and a tag
+                            on the top line: fig. 1, 2… for pictures, § 1, 2… for words
 
 A click on a picture in a gallery or photo layout opens the viewer (page.js `viewer`): white, grown out of the
 picture, walking through the post's (or the page's) pictures. The posts in `photo` and `note` whose file names start
 with `sample-` (`placeholder: true`) are stand-ins: replace them with real ones.
 
-Once chosen, delete the other layouts and trim `LAYOUTS` in `page.js`.
-
-The home page has a guestbook in the bottom-left corner (`guestbook` in `content/pages/home.md`): a Chatango chat box,
-as on littlewren.neocities.org. Until a Chatango group name is filled in, it is not shown. Earlier rounds are in `drafts/`
+Once chosen, delete the other layouts and trim `LAYOUTS` in `page.js`. Earlier rounds are in `drafts/`
 (`page-layouts/`, `page-layouts-2/`, `category-layouts/`, `category-layouts-2/`; not built). The older side column
 (`pages.js`, the `?read=` variants, the WordPress stylesheets) now only serves the lock screen, or nothing.
+
+The home page has a guestbook in the bottom-left corner (`guestbook` in `content/pages/home.md`): a Chatango chat box,
+as on littlewren.neocities.org. The group is `caforg`; its id and colours come from Chatango's embed code and are
+kept in `home.md` too. With no group name the box is not shown.
 
 ## Files
 
