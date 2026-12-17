@@ -27,6 +27,8 @@ ledger:
   - { name: crappy action figures, url: /crappy-action-figure/, kind: Blog, modified: "2025-01-05T11:38", bytes: 161463 }
   - { name: virtual settlements, url: /virtual-settlement/, kind: Blog, modified: "2024-09-20T12:51", bytes: 163639 }
   - { name: weird games, url: /weird-game/, kind: Blog, modified: "2025-01-05T11:08", bytes: 156268 }
+  - { name: photos, url: /photo/, kind: Blog, modified: "2026-12-02T12:00" }
+  - { name: notes, url: /note/, kind: Blog, modified: "2026-11-30T21:10" }
   - { name: random, url: /random/, kind: Blog, locked: true, bytes: 230609 }
   - { name: "GazeNoter, CHI ’25", url: "https://dl.acm.org/doi/10.1145/3706598.3714294", kind: Paper, modified: "2025-04", external: true }
   - { name: "transPAF, CHI ’23", url: "https://dl.acm.org/doi/abs/10.1145/3544548.3581092", kind: Paper, modified: "2023-04", external: true }

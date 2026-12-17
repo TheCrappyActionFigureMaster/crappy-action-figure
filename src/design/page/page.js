@@ -14,7 +14,7 @@
   var doc = document, root = doc.documentElement;
   var CAT = doc.querySelector('main.cat'), LISTING = !!CAT, KEY = 'v', DIR = LISTING ? CAT.getAttribute('data-kind') : 'page';
   var LAYOUTS = {
-    page: ['boxed', 'window', 'crop', 'tag'],
+    page: ['tag', 'boxed', 'window', 'crop'],
     gallery: ['polaroid'],
     photo: ['big', 'mat', 'label'],
     text: ['ledger']

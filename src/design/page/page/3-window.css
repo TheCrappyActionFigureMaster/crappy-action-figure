@@ -1,4 +1,4 @@
-/* PAGE 2 · WINDOW — every block an old window: a striped title bar with a close box, a hard shadow under it. */
+/* PAGE 3 · WINDOW — every block an old window: a striped title bar with a close box, a hard shadow under it. */
 .pg-window { --w: min(40rem, 100%); padding: var(--m); }
 .pg-window .col, .pg-window footer { width: var(--w); margin: 0 auto; }
 .pg-window .col { margin-top: 9vh; }

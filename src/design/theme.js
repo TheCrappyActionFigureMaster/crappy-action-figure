@@ -90,7 +90,7 @@
       ['Eyes Wide Shut', '/eyeswideshut/'], ['MidJournalist', '/midjournalist/']]],
     ['Blog', [
       ['crappy action figures', '/crappy-action-figure/'], ['virtual settlements', '/virtual-settlement/'],
-      ['weird games', '/weird-game/'],
+      ['weird games', '/weird-game/'], ['photos', '/photo/'], ['notes', '/note/'],
       ['random', '/random/']]],
     ['Publication', [
       ['GazeNoter, CHI ’25', 'https://dl.acm.org/doi/10.1145/3706598.3714294'],

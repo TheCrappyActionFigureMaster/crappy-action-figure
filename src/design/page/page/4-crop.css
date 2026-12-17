@@ -1,4 +1,4 @@
-/* PAGE 3 · CROP — no box at all: only the crop marks at the corners, as on a printer's proof. */
+/* PAGE 4 · CROP — no box at all: only the crop marks at the corners, as on a printer's proof. */
 .pg-crop { --w: min(40rem, 100%); padding: var(--m); }
 .pg-crop .col, .pg-crop footer { width: var(--w); margin: 0 auto; }
 .pg-crop .col { margin-top: 9vh; }

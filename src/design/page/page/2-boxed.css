@@ -1,4 +1,4 @@
-/* PAGE 1 · BOXED — every block framed alike, the pictures too; a caption sits inside its picture's frame, under a hairline. */
+/* PAGE 2 · BOXED — every block framed alike, the pictures too; a caption sits inside its picture's frame, under a hairline. */
 .pg-boxed { --w: min(40rem, 100%); padding: var(--m); }
 .pg-boxed .col, .pg-boxed footer { width: var(--w); margin: 0 auto; }
 .pg-boxed .col { margin-top: 9vh; }

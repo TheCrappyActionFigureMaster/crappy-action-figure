@@ -53,6 +53,14 @@
         "url": "/weird-game/"
       },
       {
+        "label": "photos",
+        "url": "/photo/"
+      },
+      {
+        "label": "notes",
+        "url": "/note/"
+      },
+      {
         "label": "random",
         "url": "/random/"
       }

@@ -1,4 +1,4 @@
-/* PAGE 4 · TAG — boxed, and every frame carries a tag on its top line: fig. 1, 2, 3 for the pictures, § 1, 2, 3 for the words. */
+/* PAGE 1 · TAG — boxed, and every frame carries a tag on its top line: fig. 1, 2, 3 for the pictures, § 1, 2, 3 for the words. */
 .pg-tag { --w: min(40rem, 100%); padding: var(--m); }
 .pg-tag .col, .pg-tag footer { width: var(--w); margin: 0 auto; }
 .pg-tag .col { margin-top: 9vh; }

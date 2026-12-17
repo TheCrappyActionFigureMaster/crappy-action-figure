@@ -68,15 +68,16 @@ tab; on localhost a row of numbers and the `[` `]` keys switch.
     photo/     1 big        large squares, nothing written       } centred, four across at most;
                2 mat        each square in a white mat in a frame } still to choose
                3 label      framed, with number, name, day        }
-    page/      1 boxed      chosen shape: every block framed alike, pictures too, a caption inside its frame.
-                            Frame styles still to choose (same script, CSS only):
-               2 window     an old window: striped title bar with a close box, a hard shadow
-               3 crop       no box: crop marks at the corners, as on a printer's proof
-               4 tag        boxed, with a tag on the top line: fig. 1, 2… for pictures, § 1, 2… for words
+    page/      1 tag        in use: every block framed alike, pictures too, a caption inside its frame, and a tag on
+                            the top line: fig. 1, 2… for pictures, § 1, 2… for words. Other frame styles (same
+                            script, CSS only), still to compare:
+               2 boxed      the same frames, no tags
+               3 window     an old window: striped title bar with a close box, a hard shadow
+               4 crop       no box: crop marks at the corners, as on a printer's proof
 
 A click on a picture in a gallery or photo layout opens the viewer (page.js `viewer`): white, grown out of the
-picture, walking through the post's (or the page's) pictures. `photo` and `note` have no posts yet, so nothing links to
-them: once they do, add them back to `content/_data/menu.json`, `src/design/theme.js` (NAV) and the home ledger.
+picture, walking through the post's (or the page's) pictures. The posts in `photo` and `note` whose file names start
+with `sample-` (`placeholder: true`) are stand-ins: replace them with real ones.
 
 Once chosen, delete the other layouts and trim `LAYOUTS` in `page.js`.
 
