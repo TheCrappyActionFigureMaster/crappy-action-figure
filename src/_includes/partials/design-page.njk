@@ -1,0 +1,4 @@
+{#- The design of every inner page (src/design/page/). The class keeps the raw markup from flashing; it lifts by itself if the script never comes. -#}
+<script>(function (c) { c.add('pg-wait'); setTimeout(function () { c.remove('pg-wait'); }, 4000); })(document.documentElement.classList);</script>
+<link rel="stylesheet" href="/design/page/page.css">
+<script defer id="design-page-js" src="/design/page/page.js"></script>

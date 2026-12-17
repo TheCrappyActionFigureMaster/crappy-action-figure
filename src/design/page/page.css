@@ -1,0 +1,88 @@
+/* What every inner-page layout shares: the home page's language. White, Times, one weight, 1px lines;
+   black is a statement, red is somewhere you can go. Layouts (NN-name.css) only decide where things stand. */
+:root {
+  --ink: #0a0a0a; --paper: #fff; --link: #0000ee; --dim: #767676; --rule: #d4d4d4;
+  --cjk: PMingLiU, "新細明體", MingLiU, "LiSong Pro", "Songti TC", "Noto Serif TC", "Noto Serif CJK TC";
+  --serif: "Times New Roman", Times, var(--cjk), serif;
+  --mono: "Courier New", Courier, "Liberation Mono", var(--cjk), monospace;
+  --m: clamp(14px, 1.25vw, 22px);
+  --text: 1.1875rem; --small: 0.9375rem; --big: clamp(2.2rem, 3.1vw, 3.2rem);
+}
+html.pg-wait body { visibility: hidden; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text)/1.5 var(--serif); }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+/* Blue is only for a link inside what was written; everything else you can click is black, and underlined under the pointer. */
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.pg :is(.words, .copy, .lede, .run) a:not(:has(img)) { color: var(--link); }
+img, video, iframe, model-viewer { display: block; max-width: 100%; height: auto; border: 0; }
+
+.pg :is(h1, h2, h3, p, ul, ol, figure, pre, blockquote, table, dl) { margin: 0; padding: 0; font-weight: 400; font-size: inherit; line-height: inherit; }
+.pg :is(ul, ol) { list-style: none; }
+.pg h1 { font-size: var(--big); line-height: 1.02; text-wrap: balance; }
+.pg p { text-wrap: pretty; overflow-wrap: break-word; }
+.pg :is(strong, b) { font-weight: 700; }
+model-viewer { --progress-bar-color: transparent; }
+.pg .flat :is(strong, b), .pg :is(summary, figcaption, h2, h3, a) :is(strong, b) { font-weight: 400; }
+.pg button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.pg mark { background: none; color: inherit; }
+.pg pre { font: 0.8125rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pg code { font-family: var(--mono); font-size: 0.86em; }
+.pg figcaption { margin-top: 0.4em; font-size: var(--small); line-height: 1.35; }
+.pg summary { cursor: pointer; list-style: none; }
+.pg summary::-webkit-details-marker { display: none; }
+.pg summary::after { content: " +"; color: var(--dim); }
+.pg details[open] > summary::after { content: " −"; }
+.pg details p { margin-top: 0.35em; }
+.pg .copy ul { list-style: "– "; padding-left: 1em; }
+.pg .copy ol { list-style: decimal; padding-left: 1.4em; }
+.pg .copy > * + * { margin-top: 1em; }
+.pg .copy figure { margin-top: 1.6em; margin-bottom: 1.6em; }
+.pg .copy > :first-child { margin-top: 0; }
+.pg .copy :is(video, iframe, model-viewer) { width: 100%; }
+
+.pg-path { font-size: var(--small); line-height: 1.3; }
+.pg-path button { color: var(--ink); } .pg-path button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.pg-dir { position: relative; }
+.pg-dir ul { display: none; position: absolute; z-index: 60; left: -0.5em; top: 100%; padding: 0.35em 1em 0.5em 0.5em; background: var(--paper); white-space: nowrap; line-height: 1.45; }
+.pg-dir.on ul { display: block; }
+.pg-dir a[aria-current] { color: var(--ink); }
+
+/* a listing's top and bottom (page.js top() and foot()) */
+.pg-head { margin: 2.2rem 0 2.6rem; }
+.pg-head .lede { max-width: 34rem; margin-top: 0.9rem; font-size: var(--small); line-height: 1.4; }
+.pg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; margin: 3.5rem 0 1.5rem; font-size: var(--small); }
+.pg-on a { color: var(--dim); } .pg-on a:hover { color: var(--ink); } .pg-on a + a { margin-left: 0.9em; }
+.pg-pages { display: flex; gap: 0.9em; }
+.pg-pages a { color: var(--dim); } .pg-pages [aria-current] { color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+/* the reel: frames side by side, one in sight (page.js §2) */
+.reel { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.reel::-webkit-scrollbar { display: none; }
+.reel.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.reel > .frame { flex: none; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; }
+.pg .reel figure { display: grid; place-items: center; }
+.pg .reel figure > a { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; cursor: zoom-in; }
+.pg .reel :is(img, video) { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.pg-arrows { white-space: nowrap; } .pg-arrows[hidden] { display: none; }
+.pg-arrows button { padding: 0.2em 0.45em; color: var(--link); } .pg-arrows button:first-child { margin-left: -0.45em; } .pg-arrows button:disabled { color: #c4c4c4; cursor: default; }
+.pg .words h3 { font-size: 1.15em; line-height: 1.2; } .pg .words > * + * { margin-top: 0.8em; } .pg .words > * + h3 { margin-top: 1.5em; } .pg .words h3 + * { margin-top: 0.4em; }
+.pg .words ul { list-style: "– "; padding-left: 1em; } .pg .words ol { list-style: decimal; padding-left: 1.4em; }
+
+/* the viewer (page.js viewer) */
+.pg-viewer { position: fixed; z-index: 100; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; padding: var(--m); background: rgba(255, 255, 255, 0.97); cursor: zoom-out; transition: opacity 0.25s; }
+.pg-viewer[hidden] { display: none; }
+.pg-viewer img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pg-viewer.going { opacity: 0; transition: opacity 0.26s ease-in; }
+.pg-viewer .line { display: flex; gap: 1.4em; justify-self: stretch; justify-content: center; margin: 0.7rem 0 0; font: 400 0.9375rem/1.3 var(--serif); }
+.pg-viewer .line time, .pg-viewer .line .k { color: var(--dim); }
+.pg-viewer .line .k { font: 0.75rem/1.3 var(--mono); align-self: center; }
+html.lightbox-open { overflow: hidden; }
+
+.pg-switch { position: fixed; z-index: 90; top: 0; right: 0; padding: 5px 8px; background: var(--paper); font: 11px/1.3 var(--mono); white-space: nowrap; }
+.pg-switch span { color: var(--dim); margin-right: 0.4em; }
+.pg-switch a { padding: 2px 4px; }
+.pg-switch a[aria-current] { background: var(--ink); color: var(--paper); }
+@media (max-width: 700px) { .pg-switch { top: auto; bottom: 0; left: 0; text-align: center; padding: 4px 0; } .pg-switch span { display: none; } }
+@media print { .pg-switch { display: none; } }

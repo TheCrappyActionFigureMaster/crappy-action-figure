@@ -1,0 +1,27 @@
+/* GALLERY — a post a screen (gallery.js) */
+.pg-gallery { padding: var(--m); }
+.pg-gallery .pg-head { margin-bottom: 1.4rem; }
+.pg-gallery article { max-width: 72rem; margin: 0 auto; padding: var(--m) 0 calc(2 * var(--m)); }
+.pg-gallery article + article { border-top: 1px solid var(--ink); }
+.pg-gallery h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.7rem; font-size: 1.35rem; line-height: 1.2; }
+.pg-gallery h2 time { flex: none; font-size: var(--small); font-variant-numeric: tabular-nums; }
+.pg-gallery .reel { width: 100%; aspect-ratio: var(--ar0, 4 / 3); max-height: 68svh; }   /* the first picture's shape, as on IG */
+.pg-gallery .under { display: flex; align-items: center; gap: 1rem; height: 26px; margin-top: 4px; }
+.pg-gallery .ticks { display: flex; flex: 1; gap: 3px; height: 100%; }
+.pg-gallery .ticks button { position: relative; flex: 1 1 0; max-width: 3rem; height: 100%; }
+.pg-gallery .ticks button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #c4c4c4; }
+.pg-gallery .ticks button:hover::before { background: var(--link); }
+.pg-gallery .ticks [aria-current]::before { height: 3px; margin-top: -1px; background: var(--ink); }
+.pg-gallery .count { flex: none; font: 0.75rem/1 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
+.pg-gallery .box { position: relative; margin-top: 0.8rem; padding: 0.85rem 1rem 0.9rem; border: 1px solid var(--ink); font-size: 1.0625rem; line-height: 1.45; }
+.pg-gallery .cap { font-style: italic; min-height: 1.45em; }
+.pg-gallery .cap:empty { display: none; }
+.pg-gallery .cap + .words { margin-top: 0.45em; }
+.pg-gallery .box.shut .words { max-height: 7.25em; overflow: hidden; }
+.pg-gallery .words { max-width: 44rem; }
+.pg-gallery .more { display: block; margin: 0.5em 0 -0.1em auto; color: var(--link); font-size: var(--small); }
+.pg-gallery .more[hidden] { display: none; }
+.pg-gallery article:not(:has(.reel)) .box { max-width: 46rem; }
+.pg-gallery article.arrived h2 span { box-shadow: 0 1px 0 var(--link); }
+.pg-gallery .none { color: var(--dim); }
+.pg-gallery .pg-foot { max-width: 72rem; margin-left: auto; margin-right: auto; }

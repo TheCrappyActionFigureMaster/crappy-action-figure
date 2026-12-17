@@ -1,26 +1,35 @@
 ---
 pagination:
-  data: collections.categoryPages
+  data: collections.listings
   size: 1
   alias: listing
+  addAllPagesToCollections: true
 permalink: "{{ listing.url }}"
 layout: base.njk
 pageType: archive
 headerStyle: archive
-eleventyComputed:
-  title: "{{ listing.category.name }}"
 ---
-{#- /category/<slug>/ (and /page/N/). Cover, intro and thumbnail shape come from content/_data/categoryInfo.json. -#}
-{%- set info = listing.category %}
-{%- if info.cover %}{% set cover = { image: info.cover, position: info.coverPosition, label: info.label or info.name } %}{% include "partials/cover.njk" %}{% endif %}
-{%- if info.intro %}
-<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-7df5be0c wp-block-columns-is-layout-flex" style="padding-right:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)">
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
-{{ info.intro | safe }}
-</div>
-</div>
+{#- A blog collection (eleventy.config.js `listings`): its posts printed whole, for they have no page of their own.
+    src/design/page/page.js reads this plain markup and a layout of src/design/page/<type>/ draws it. -#}
+<main id="wp--skip-link--target" class="cat" data-kind="{{ listing.kind }}" data-base="{{ listing.baseUrl }}" data-count="{{ listing.count }}">
+<h1>{{ listing.label }}</h1>
+{%- if listing.intro %}
+<div class="cat-intro">{{ listing.intro | safe }}</div>
 {%- endif %}
-<main id="wp--skip-link--target" class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained"><h1 style="line-height:1; padding-top:var(--wp--preset--spacing--50);" class="alignwide wp-elements-20b336aa01de7bfc3a3c88056c4c9ea3 wp-block-query-title has-text-color has-contrast-color">{{ info.name }}</h1>
-{%- set items = listing.items %}{% set aspectRatio = info.thumbnailAspectRatio %}{% set showExcerpt = false %}{% set pager = listing %}
-{% include "partials/post-grid.njk" %}
+{%- for item in listing.items %}
+<article id="{{ item.fileSlug }}">
+<h2>{{ item.data.title }}</h2>
+<time datetime="{{ item.date | isoDate }}">{{ item.date | displayDate }}</time>
+<div class="entry-content">
+{{ item.content | safe }}
+</div>
+</article>
+{%- endfor %}
+{%- if listing.pages.length > 1 %}
+<nav class="cat-pages" aria-label="Pages">
+{%- for url in listing.pages %}
+<a href="{{ url }}"{% if loop.index == listing.pageNumber %} aria-current="page"{% endif %}>{{ loop.index }}</a>
+{%- endfor %}
+</nav>
+{%- endif %}
 </main>

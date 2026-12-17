@@ -1,0 +1,35 @@
+/* PAGE 3 · CROP — no box at all: only the crop marks at the corners, as on a printer's proof. */
+.pg-crop { --w: min(40rem, 100%); padding: var(--m); }
+.pg-crop .col, .pg-crop footer { width: var(--w); margin: 0 auto; }
+.pg-crop .col { margin-top: 9vh; }
+.pg-crop .head { margin-bottom: 2.4rem; }
+.pg-crop h1 { font-size: 2rem; line-height: 1.1; }
+.pg-crop .meta { margin-top: 0.4em; font-size: var(--small); color: var(--dim); }
+.pg-crop .head .lede { margin-top: 1rem; }
+.pg-crop figure { margin: 0; }
+.pg-crop .frame { display: grid; place-items: center; aspect-ratio: var(--frame, 4 / 3); overflow: hidden; }
+.pg-crop .frame > a { display: grid; place-items: center; width: 100%; height: 100%; cursor: zoom-in; }
+.pg-crop .frame :is(img, video, iframe, model-viewer) { width: 100%; height: 100%; max-height: 100%; object-fit: contain; aspect-ratio: auto !important; }
+.pg-crop figcaption { font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
+.pg-crop .run h2 { font-size: 1.1875rem; line-height: 1.25; }
+.pg-crop .run > * + * { margin-top: 0.9em; }
+.pg-crop .run h3 { font-size: 1.05em; }
+.pg-crop .run ul { list-style: "– "; padding-left: 1em; } .pg-crop .run ol { list-style: decimal; padding-left: 1.4em; }
+.pg-crop footer { margin-top: 5rem; margin-bottom: 2rem; font-size: var(--small); }
+.pg-crop footer .pg-on { margin-top: 0.4em; }
+.pg-crop .col > * + * { margin-top: 18px; }
+.pg-crop figure, .pg-crop .run {
+  --c: 14px; --i: var(--ink);
+  background:
+    linear-gradient(var(--i), var(--i)) left top / var(--c) 1px no-repeat,
+    linear-gradient(var(--i), var(--i)) left top / 1px var(--c) no-repeat,
+    linear-gradient(var(--i), var(--i)) right top / var(--c) 1px no-repeat,
+    linear-gradient(var(--i), var(--i)) right top / 1px var(--c) no-repeat,
+    linear-gradient(var(--i), var(--i)) left bottom / var(--c) 1px no-repeat,
+    linear-gradient(var(--i), var(--i)) left bottom / 1px var(--c) no-repeat,
+    linear-gradient(var(--i), var(--i)) right bottom / var(--c) 1px no-repeat,
+    linear-gradient(var(--i), var(--i)) right bottom / 1px var(--c) no-repeat;
+}
+.pg-crop .frame { margin: 14px; }
+.pg-crop figcaption { padding: 0 1rem 0.9em; margin-top: -0.2em; }
+.pg-crop .run { padding: 1.2rem 1.35rem 1.3rem; }

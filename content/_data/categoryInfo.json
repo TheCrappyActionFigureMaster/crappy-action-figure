@@ -2,36 +2,39 @@
   "crappy-action-figure": {
     "name": "crappy action figure",
     "label": "crappy action figures",
+    "type": "gallery",
     "cover": "/media/2024/09/IMG_7669-1024x768.jpg",
-    "coverPosition": "54% 54%",
-    "thumbnailAspectRatio": "3/4",
-    "intro": "<p class=\"has-text-align-center has-medium-font-size\"><strong>This category—along with the name of this website—was born from my love for collecting action figures that are so poorly made that makes them gloriously terrible, comically awful and outrageously hilariously.</strong> <strong> </strong></p>"
+    "intro": "<p>This category—along with the name of this website—was born from my love for collecting action figures that are so poorly made that makes them gloriously terrible, comically awful and outrageously hilariously.</p>"
   },
   "random": {
     "name": "random",
     "label": "random",
-    "cover": "/media/2024/09/IMG_4416.heic",
-    "thumbnailAspectRatio": "3/2"
-  },
-  "tech": {
-    "name": "tech",
-    "label": "techy blogs",
-    "cover": "/media/2024/09/aK6DH.png",
-    "thumbnailAspectRatio": "3/4",
-    "intro": "<p class=\"has-text-align-center\">Yes, I <strong>DO</strong> write technical blogs.</p>"
+    "type": "gallery",
+    "url": "/random/",
+    "protected": true
   },
   "virtual-settlement": {
     "name": "virtual settlement",
     "label": "virtual settlements",
+    "type": "gallery",
     "cover": "/media/2024/09/Photo_2024-09-23-235211-1024x576.png",
-    "thumbnailAspectRatio": "3/2",
-    "intro": "<p class=\"has-text-align-center has-medium-font-size\"><strong>I enjoy open-world survival crafting games and am often soaked in building settlements.</strong></p>"
+    "intro": "<p>I enjoy open-world survival crafting games and am often soaked in building settlements.</p>"
   },
   "weird-game": {
     "name": "weird game",
     "label": "weird games",
-    "cover": "/media/2024/09/Harvester6-1024x711.png",
-    "coverPosition": "46% 76%",
-    "thumbnailAspectRatio": "2/3"
+    "type": "gallery",
+    "cover": "/media/2024/09/Harvester6-1024x711.png"
+  },
+  "photo": {
+    "name": "photo",
+    "label": "photos",
+    "type": "photo",
+    "cover": "/media/2024/09/IMG_7669-1024x768.jpg"
+  },
+  "note": {
+    "name": "note",
+    "label": "notes",
+    "type": "text"
   }
 }

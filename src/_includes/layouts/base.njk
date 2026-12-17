@@ -18,12 +18,8 @@
 <link rel="icon" href="/assets/images/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/images/icon-180.png">
 <meta name="msapplication-TileImage" content="/assets/images/icon-270.png">
-<link rel="stylesheet" href="/assets/css/wordpress.css">
-<link rel="stylesheet" href="/assets/css/custom.css">
-<link rel="stylesheet" href="/assets/css/megamenu.css">
-<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-{% include "partials/design-theme.njk" %}
+{% include "partials/design-page.njk" %}
 {%- if protected %}
 <meta name="x-protected" content="1">{% endif %}
 </head>
@@ -34,7 +30,6 @@
 {{ content | safe }}
 {% include "partials/footer.njk" %}
 </div>
-<script src="/assets/js/menu.js" defer></script>
 <script src="/assets/js/lightbox.js" defer></script>
 {%- if model or "<model-viewer" in content %}
 <script type="module" src="/assets/vendor/model-viewer.min.js"></script>{% endif %}

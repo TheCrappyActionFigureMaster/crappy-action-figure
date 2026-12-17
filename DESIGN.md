@@ -48,6 +48,43 @@ whole site as one sortable index on the right, the ways to reach him and the cop
    picked up, carried, and slip off and twang — the old CHIU sketch, for any text in any script. A wrong
    password and the 404 strum them by themselves.
 
+## Inner pages
+
+Colour: white, black, greys. Blue (`--link`, #0000ee, an old browser's) only for a link inside what was written;
+everything else that can be clicked is black, underlined under the pointer.
+
+Two kinds of inner page. A **page** (a project, a game, about) has a page of its own. A **blog collection** (a category
+of `content/_data/categoryInfo.json`, at `/<slug>/`) prints its posts whole; they have no page of their own. Its
+`type` says what its posts are: `gallery` (pictures and a few words), `photo` (one picture), `text` (words only).
+There are no listing pages for projects and games: the home page and the menu link to each one.
+
+`src/design/page/page.js` reads the markup into a small model and hands it to one layout of
+`src/design/page/<folder>/N-name.js` + `.css`. Where a folder still has more than one, `?v=N` picks one, kept for the
+tab; on localhost a row of numbers and the `[` `]` keys switch.
+
+    text/      1 ledger     chosen. One frame round the list, hairlines between, the years as bands; small type;
+                            an open post's words close inside the frame
+    gallery/   1 polaroid   chosen. One frame round the pictures and the words; centred, four across at most
+    photo/     1 big        large squares, nothing written       } centred, four across at most;
+               2 mat        each square in a white mat in a frame } still to choose
+               3 label      framed, with number, name, day        }
+    page/      1 boxed      chosen shape: every block framed alike, pictures too, a caption inside its frame.
+                            Frame styles still to choose (same script, CSS only):
+               2 window     an old window: striped title bar with a close box, a hard shadow
+               3 crop       no box: crop marks at the corners, as on a printer's proof
+               4 tag        boxed, with a tag on the top line: fig. 1, 2… for pictures, § 1, 2… for words
+
+A click on a picture in a gallery or photo layout opens the viewer (page.js `viewer`): white, grown out of the
+picture, walking through the post's (or the page's) pictures. `photo` and `note` have no posts yet, so nothing links to
+them: once they do, add them back to `content/_data/menu.json`, `src/design/theme.js` (NAV) and the home ledger.
+
+Once chosen, delete the other layouts and trim `LAYOUTS` in `page.js`.
+
+The home page has a guestbook in the bottom-left corner (`guestbook` in `content/pages/home.md`): a Chatango chat box,
+as on littlewren.neocities.org. Until a Chatango group name is filled in, it is not shown. Earlier rounds are in `drafts/`
+(`page-layouts/`, `page-layouts-2/`, `category-layouts/`, `category-layouts-2/`; not built). The older side column
+(`pages.js`, the `?read=` variants, the WordPress stylesheets) now only serves the lock screen, or nothing.
+
 ## Files
 
     content/pages/home.md               home: statement, portrait, the ledger rows, contact links (data)

@@ -1,0 +1,21 @@
+/* PAGE 3 · TEXTFILE */
+.pg-textfile { padding: var(--m); font: 0.9375rem/1.6 var(--mono); }
+.pg-textfile .pg-path { font-size: 0.8125rem; }
+.pg-textfile .copy { max-width: 68ch; margin: 7vh auto 0; }
+.pg-textfile h1, .pg-textfile h2 { font-size: inherit; line-height: inherit; letter-spacing: 0.02em; }
+.pg-textfile .rule { margin: 0 !important; overflow: hidden; white-space: nowrap; color: var(--dim); }
+.pg-textfile .copy > h2 { margin-top: 2.6em; }
+.pg-textfile .meta { margin: 1em 0 2.4em !important; color: var(--dim); }
+.pg-textfile a { text-decoration: underline; text-underline-offset: 0.2em; }
+.pg-textfile .copy > :not(figure) :is(strong, b) { font-weight: 400; text-transform: uppercase; }
+.pg-textfile .copy > :not(figure) em { font-style: normal; }
+.pg-textfile .copy > :not(figure) em::before, .pg-textfile .copy > :not(figure) em::after { content: "_"; }
+.pg-textfile .copy figcaption em { font-style: normal; }
+.pg-textfile .copy ul { list-style: "* "; padding-left: 2ch; }
+.pg-textfile .copy ol { list-style: decimal; padding-left: 3ch; }
+.pg-textfile .copy figure img, .pg-textfile .copy figure video { filter: grayscale(1); transition: filter 0.3s; }
+.pg-textfile .copy figure:hover img, .pg-textfile .copy figure:hover video { filter: none; }
+.pg-textfile .copy figcaption { font-size: 0.8125rem; color: var(--dim); }
+.pg-textfile .tag { color: var(--ink); }
+.pg-textfile .end { margin-top: 4em !important; }
+.pg-textfile footer { max-width: 68ch; margin: 2rem auto; font-size: 0.8125rem; }

@@ -1,0 +1,27 @@
+/* GALLERY · POLAROID — one frame round the pictures and the words together; the pictures sit inside its margin. */
+.pg-polaroid { padding: var(--m); }
+.pg-polaroid .grid { display: grid; gap: clamp(22px, 3vw, 44px) clamp(14px, 2vw, 30px); align-items: start; }
+.pg-polaroid .reel { aspect-ratio: 1; }
+.pg-polaroid .reel :is(img, video) { object-fit: cover; cursor: zoom-in; }
+.pg-polaroid .pic .none { aspect-ratio: 1; background: #f4f4f4; }
+.pg-polaroid .ticks { display: flex; gap: 3px; height: 12px; }
+.pg-polaroid .ticks button { position: relative; flex: 1 1 0; max-width: 2rem; height: 100%; }
+.pg-polaroid .ticks button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+.pg-polaroid .ticks [aria-current]::before { background: var(--ink); }
+.pg-polaroid h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8em; font-size: 1.0625rem; line-height: 1.25; }
+.pg-polaroid h2 time { flex: none; font-size: 0.8125rem; color: var(--dim); }
+.pg-polaroid .words { margin-top: 0.45rem; font-size: 0.9375rem; line-height: 1.45; overflow: hidden; }
+.pg-polaroid .words > * + * { margin-top: 0.5em; }
+.pg-polaroid .open .words { max-height: none !important; }
+.pg-polaroid .more { margin-top: 0.3rem; font-size: 0.8125rem; color: var(--dim); }
+.pg-polaroid .more:hover { color: var(--ink); }
+.pg-polaroid .more[hidden] { display: none; }
+.pg-polaroid article.arrived h2 span { text-decoration: underline; text-underline-offset: 0.2em; }
+.pg-polaroid .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.pg-polaroid article { padding: 14px 14px 16px; border: 1px solid var(--ink); }
+.pg-polaroid .ticks { margin: 4px 0 6px; }
+.pg-polaroid .box { padding: 0.2rem 0.1rem 0; }
+.pg-polaroid .words { max-height: 4.35em; }
+/* centred, never more than four across: five 300px columns would need more room than this */
+.pg-polaroid > * { max-width: 1320px; margin-left: auto !important; margin-right: auto !important; }
+.pg-polaroid .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }

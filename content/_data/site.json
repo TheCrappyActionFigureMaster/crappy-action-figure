@@ -15,7 +15,7 @@
     "page": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     "post": "noindex, follow"
   },
-  "postsPerPage": 9,
+  "perPage": { "gallery": 12, "photo": 24, "text": 30 },
   "protected": {
     "salt": "MXUod5iDjUv9ZmATj+2cAQ==",
     "iterations": 600000

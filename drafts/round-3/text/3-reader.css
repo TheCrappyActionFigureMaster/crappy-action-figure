@@ -1,0 +1,18 @@
+/* TEXT 3 · READER */
+.pg-reader { padding: var(--m); text-align: center; }
+.pg-reader .pg-head { margin-top: 12vh; }
+.pg-reader .pg-head .lede { margin-left: auto; margin-right: auto; }
+.pg-reader.reading .pg-head { display: none; }
+.pg-reader .index { max-width: 34rem; margin: 0 auto; line-height: 2.1; }
+.pg-reader .index time { margin-left: 0.6em; font-size: 0.75rem; color: var(--dim); }
+.pg-reader .read { max-width: 34rem; margin: 12vh auto 0; text-align: left; }
+.pg-reader .read[hidden], .pg-reader .index[hidden], .pg-reader .pg-foot[hidden] { display: none; }
+.pg-reader .back { font-size: var(--small); text-align: center; }
+.pg-reader .read h2 { margin-top: 2.4rem; font-size: 1.75rem; line-height: 1.15; text-align: center; }
+.pg-reader .read > time { display: block; margin-top: 0.4rem; font-size: var(--small); color: var(--dim); text-align: center; }
+.pg-reader .words { margin-top: 2.6rem; }
+.pg-reader .words > * + * { margin-top: 0.9em; }
+.pg-reader .words blockquote { padding-left: 1em; border-left: 1px solid var(--rule); }
+.pg-reader .turn { display: flex; justify-content: space-between; gap: 2rem; margin: 5rem 0 2rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); font-size: var(--small); }
+.pg-reader .turn a:last-child { text-align: right; }
+.pg-reader .pg-foot { justify-content: center; }

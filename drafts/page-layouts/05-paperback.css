@@ -1,0 +1,31 @@
+.pg-paperback { --h: min(76vh, 43rem); --w: calc(var(--h) * 0.545); --g: calc(var(--h) * 0.14); position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.pg-paperback > .pg-path { position: absolute; left: var(--m); top: var(--m); z-index: 9; }
+.pg-paperback .book { position: absolute; left: 50%; top: 51%; width: calc(var(--w) * 2 + var(--g)); height: var(--h); padding: calc(var(--h) * 0.1) calc(var(--g) * 0.62) calc(var(--h) * 0.1); transform: translate(-50%, -50%); border: 1px solid var(--ink); box-sizing: content-box; padding-top: calc(var(--h) * 0.075); padding-bottom: calc(var(--h) * 0.085); cursor: default; --t: calc(var(--h) * 0.84); height: var(--t); }
+.pg-paperback .book::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--ink); }
+.pg-paperback .flow { height: var(--t); columns: var(--w) auto; column-width: var(--w); column-gap: var(--g); column-fill: auto; overflow: hidden; font-size: clamp(0.875rem, calc(var(--h) * 0.0235), 1.0625rem); line-height: 1.42; text-align: justify; hyphens: auto; }
+.pg-paperback .flow > p { margin: 0; text-wrap: wrap; orphans: 2; widows: 2; }
+.pg-paperback .flow > p:not(.flat, .date, .pg-on) + p:not(.date, .pg-on) { text-indent: 1.4em; }
+.pg-paperback .flow h2 { margin: 1.9em 0 0.9em; font-size: 1.22em; line-height: 1.2; text-align: center; break-after: avoid; hyphens: none; }
+.pg-paperback .flow h3 { margin: 1.2em 0 0.4em; font-style: italic; break-after: avoid; }
+.pg-paperback .flow .date { text-align: center; margin-top: -0.7em; font-size: 0.85em; break-after: avoid; }
+.pg-paperback .flow figure { margin: 1.1em 0; break-inside: avoid; }
+.pg-paperback .flow figure :is(img, video, iframe, model-viewer) { width: min(100%, calc(var(--t) * 0.62 * var(--ar, 1.5))); max-height: calc(var(--t) * 0.62); margin: 0 auto; object-fit: contain; }
+.pg-paperback .flow figcaption { font-size: 0.82em; text-align: left; hyphens: none; }
+.pg-paperback .flow .pg-on { margin-top: 2.5em; text-align: center; hyphens: none; }
+.pg-paperback .titlepage { position: relative; box-sizing: border-box; height: calc(var(--t) - 1px); padding-top: 24%; break-after: column; text-align: center; hyphens: none; }
+.pg-paperback .titlepage h1 { margin-bottom: 0.5em; font-size: clamp(1.7rem, calc(var(--h) * 0.06), 2.7rem); }
+.pg-paperback .titlepage p { margin: 0 0 1em; text-wrap: balance; }
+.pg-paperback .titlepage .pub { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+.pg-paperback .run, .pg-paperback .folio { position: absolute; font-size: 0.8125rem; line-height: 1; }
+.pg-paperback .run { top: calc(var(--h) * 0.032); font-style: italic; max-width: var(--w); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 2px; }
+.pg-paperback .run.l, .pg-paperback .folio.l { left: calc(var(--g) * 0.62); } .pg-paperback .run.r, .pg-paperback .folio.r { right: calc(var(--g) * 0.62); }
+.pg-paperback .folio { bottom: calc(var(--h) * 0.03); min-width: 2em; } .pg-paperback .folio.r { text-align: right; } .pg-paperback .folio:disabled { cursor: default; }
+.pg-paperback .man { position: absolute; right: 6px; bottom: 5px; height: 44px; pointer-events: none; }
+.pg-paperback .folio.r { right: calc(var(--g) * 0.62 + 30px); }
+.pg-paperback .edge { position: absolute; top: 2px; bottom: -3px; border-bottom: 1px solid var(--ink); background: repeating-linear-gradient(to right, transparent 0 2px, var(--ink) 2px 3px); }
+.pg-paperback .edge.r { left: 100%; margin-left: 1px; } .pg-paperback .edge.l { right: 100%; margin-right: 1px; background: repeating-linear-gradient(to left, transparent 0 2px, var(--ink) 2px 3px); }
+@media (max-width: 899px) {
+  .pg-paperback { --h: min(80svh, 43rem); --w: calc(100vw - 5rem); --g: 3rem; }
+  .pg-paperback .book { width: var(--w); } .pg-paperback .book::before { content: none; }
+  .pg-paperback .flow { font-size: 1rem; }
+}

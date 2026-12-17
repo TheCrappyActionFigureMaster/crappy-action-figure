@@ -14,7 +14,7 @@ eleventyExcludeFromCollections: true
 <title>{{ site.title }}</title>
 <link rel="canonical" href="{{ redirect.to | absoluteUrl(site.url) }}">
 <meta http-equiv="refresh" content="0; url={{ redirect.to }}">
-<script>location.replace({{ redirect.to | dump | safe }} + location.search + location.hash);</script>
+<script>(function (to) { location.replace(to[0] + location.search + (location.hash || (to[1] ? "#" + to[1] : ""))); })({{ redirect.to | dump | safe }}.split("#"));</script>
 </head>
 <body><p>This page has moved to <a href="{{ redirect.to }}">{{ redirect.to }}</a>.</p></body>
 </html>

@@ -1,0 +1,12 @@
+.pg-tape { position: fixed; inset: 0; display: flex; flex-direction: column; padding: var(--m) 0; box-sizing: border-box; overflow: hidden; --line: clamp(58px, 7vw, 92px); }
+.pg-tape .pg-path { padding: 0 var(--m); }
+.pg-tape .gap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; } .pg-tape .gap::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--line); transform: translateY(-50%); border: solid var(--ink); border-width: 1px 0; pointer-events: none; }
+.pg-tape .strip { position: relative; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; outline: 0; } .pg-tape .strip::-webkit-scrollbar { display: none; } @media (pointer: fine) { .pg-tape .strip { cursor: grab; } }
+.pg-tape .tape { position: relative; display: inline-flex; align-items: center; height: 100%; min-width: 100%; padding: 0 45vw 0 var(--m); box-sizing: border-box; white-space: nowrap; font-size: calc(var(--line) * 0.46); line-height: var(--line); }
+.pg-tape .tape :is(h1, h2) { font-size: 1em; line-height: inherit; text-transform: uppercase; margin-right: 1em; flex: none; } .pg-tape .tape h2 { margin-left: 1.2em; } .pg-tape .tape :is(.p, .cap, .pg-on) { flex: none; white-space: pre; } .pg-tape .cap { font-style: italic; } .pg-tape .tape .pg-on { margin-left: 1.5em; }
+.pg-tape .tape code { font-size: 0.8em; } .pg-tape .tape :is(sub, sup) { line-height: 0; }
+.pg-tape .stop { flex: none; margin: 0 0.9em; font: 0.42em/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); }
+.pg-tape figure { flex: none; position: relative; margin: 0 0.6em; line-height: 1.2; padding: 0 10px; background: var(--paper); } .pg-tape figure + figure { margin-left: 0; } .pg-tape .tape figure :is(img, video, iframe, model-viewer) { max-width: none; width: auto; height: min(54vh, calc(82vw / var(--ar, 1.5))); aspect-ratio: var(--ar, 1.5); user-select: none; }
+.pg-tape .pile { position: relative; flex: none; height: 24vh; margin: 0 var(--m) 0.4rem; cursor: pointer; touch-action: none; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.pg-tape .small { column-count: 4; column-gap: 22px; column-fill: auto; height: 100%; line-height: 1.32; text-align: justify; hyphens: auto; } .pg-tape .small .t { text-transform: uppercase; } .pg-tape .marks i { position: absolute; height: 1.5px; background: var(--link); }
+@media (max-width: 700px) { .pg-tape .small { column-count: 2; } .pg-tape .pile { margin-bottom: 1.6rem; } }

@@ -1,0 +1,18 @@
+/* PAGE 2 · MARGIN */
+.pg-margin { padding: var(--m); }
+.pg-margin .room { display: grid; grid-template-columns: 13rem minmax(0, 38rem); gap: 0 clamp(2rem, 6vw, 7rem); justify-content: center; margin-top: 9vh; }
+.pg-margin .side { position: sticky; top: var(--m); align-self: start; font-size: var(--small); line-height: 1.45; }
+.pg-margin .side .name { margin-bottom: 1em; color: var(--dim); }
+.pg-margin .side a[aria-current] { color: var(--ink); }
+.pg-margin .side a[aria-current]::before { content: "— "; }
+.pg-margin .side .next { margin-top: 2em; color: var(--dim); }
+.pg-margin h1 { font-size: 2rem; line-height: 1.1; margin-bottom: 2.4rem !important; }
+.pg-margin .copy h2 { margin-top: 2.6em; font-size: 1.25rem; scroll-margin-top: var(--m); }
+.pg-margin .copy figcaption { color: var(--dim); }
+.pg-margin footer { max-width: 38rem; margin: 6rem auto 2rem; font-size: var(--small); }
+@media (max-width: 52rem) {
+  .pg-margin .room { display: block; margin-top: 2rem; }
+  .pg-margin .side { position: static; margin-bottom: 2rem; }
+  .pg-margin .side .name, .pg-margin .side .next { display: none; }
+  .pg-margin .side ol { display: flex; flex-wrap: wrap; gap: 0.2em 1em; }
+}

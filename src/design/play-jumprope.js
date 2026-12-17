@@ -184,7 +184,7 @@
   var raf = 0, last = 0, now = 0, cv = null, ctx = null, dpr = 1, vw = 0, vh = 0;
   var geo = null, rope = null, dog = null, tg = null, outro = null;
   var streak = 0, best = 0, fails = 0, total = 0, toBeat = 0, jumped = false, spaceEaten = false;
-  var clockHTML = null, sayTimer = 0, ink = '#0a0a0a', red = '#e2001a';
+  var clockHTML = null, sayTimer = 0, ink = '#0a0a0a', red = '#0000ee';
   var portrait = null;              // the mascot <img> the figure left, if it came out of one
   var coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 
@@ -238,7 +238,7 @@
       loadFrames();
       var cs = getComputedStyle(root);
       ink = cs.getPropertyValue('--ink').trim() || ink;
-      red = cs.getPropertyValue('--red').trim() || red;
+      red = cs.getPropertyValue('--link').trim() || red;
       if (!cv) {
         cv = doc.createElement('canvas');
         cv.className = 'rb-jr-cv';

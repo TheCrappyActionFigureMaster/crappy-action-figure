@@ -1,0 +1,23 @@
+/* GALLERY 3 · UNFOLD */
+.pg-unfold { padding: var(--m); }
+.pg-unfold .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 150px), 1fr)); gap: 1.4rem 10px; align-items: start; }
+.pg-unfold .card { position: relative; display: block; width: 100%; }
+.pg-unfold .sq { display: block; aspect-ratio: 1; overflow: hidden; }
+.pg-unfold .sq img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+.pg-unfold .blank { display: grid; place-items: center; height: 100%; border: 1px solid var(--rule); font-size: 2rem; color: var(--dim); }
+.pg-unfold .card:hover img { opacity: 0.85; }
+.pg-unfold .name { display: block; margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.3; color: var(--link); }
+.pg-unfold .card.on .name { color: var(--ink); }
+.pg-unfold .card.on .sq { outline: 1px solid var(--ink); outline-offset: 3px; }
+.pg-unfold .n { position: absolute; top: 5px; right: 5px; padding: 0 4px; background: var(--paper); font: 0.6875rem/1.4 var(--mono); }
+.pg-unfold .panel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.2rem clamp(1.2rem, 3vw, 3rem); padding: 1.2rem 0 1.6rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.pg-unfold .reel { width: 100%; height: min(62svh, 70vw); }
+.pg-unfold .under { display: flex; justify-content: space-between; margin-top: 0.3rem; font-size: 0.875rem; }
+.pg-unfold .cap { font-size: 0.875rem; color: var(--dim); }
+.pg-unfold .text { position: relative; font-size: 0.9375rem; line-height: 1.5; }
+.pg-unfold .text h2 { padding-right: 2rem; font-size: 1.25rem; line-height: 1.2; }
+.pg-unfold .text time { display: block; margin-top: 0.15em; font-size: 0.8125rem; color: var(--dim); }
+.pg-unfold .text .words { margin-top: 1rem; }
+.pg-unfold .text .words > * + * { margin-top: 0.6em; }
+.pg-unfold .x { position: absolute; top: -0.35rem; right: 0; font-size: 1.5rem; line-height: 1; color: var(--link); }
+@media (max-width: 40rem) { .pg-unfold .panel { grid-template-columns: minmax(0, 1fr); } }

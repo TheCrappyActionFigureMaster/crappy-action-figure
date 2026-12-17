@@ -6,6 +6,8 @@
     function (a) { return IMG.test(a.getAttribute("href")) && a.querySelector("img"); }
   );
   if (!links.length) return;
+  // a listing holds many posts: the arrows stay inside the one that was clicked
+  var homes = links.map(function (a) { return a.closest(".entry-content"); }), all = links;
 
   var box = document.createElement("div");
   box.className = "lightbox";
@@ -28,7 +30,13 @@
   }
   function hide() { box.hidden = true; img.removeAttribute("src"); document.documentElement.classList.remove("lightbox-open"); }
 
-  links.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); show(i); }); });
+  all.forEach(function (a, i) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      links = all.filter(function (b, k) { return homes[k] === homes[i]; });
+      show(links.indexOf(a));
+    });
+  });
   box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lightbox-close")) hide(); });
   box.querySelector(".lightbox-prev").addEventListener("click", function () { show(current - 1); });
   box.querySelector(".lightbox-next").addEventListener("click", function () { show(current + 1); });

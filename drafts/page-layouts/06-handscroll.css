@@ -1,0 +1,28 @@
+html.sideways { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } html.sideways::-webkit-scrollbar { display: none; }
+.pg-handscroll { --h: calc(100vh - 11.5rem); width: max-content; min-width: 100vw; height: 100vh; height: 100svh; position: relative; }
+.pg-handscroll > .pg-path { position: fixed; left: var(--m); top: var(--m); z-index: 6; }
+.pg-handscroll .sheet { position: relative; top: 4.4rem; height: var(--h); display: flex; align-items: stretch; gap: 4rem; padding: 0 22vw 0 var(--m); width: max-content; }
+.pg-handscroll header { writing-mode: vertical-rl; display: flex; flex-direction: column; justify-content: space-between; margin-right: 4vw; border: 1px solid var(--ink); padding: 1.1rem 0.7rem; box-sizing: border-box; height: 100%; }
+.pg-handscroll header h1 { font-size: clamp(2.6rem, 11vh, 6.4rem); line-height: 1; text-wrap: nowrap; }
+.pg-handscroll header.long h1 { font-size: clamp(1.6rem, 5.4vh, 3rem); text-wrap: balance; }
+.pg-handscroll header { flex-direction: row; align-items: center; } .pg-handscroll header p { font-size: var(--small); align-self: flex-end; }
+.pg-handscroll header { justify-content: flex-start; gap: 0.6rem; }
+.pg-handscroll .col { flex: none; width: max-content; max-width: min(23rem, 82vw); font-size: 1.125rem; line-height: 1.48; }
+.pg-handscroll .col.wide { max-width: min(34rem, 84vw); } .pg-handscroll .col.over { overflow-y: auto; }
+.pg-handscroll .col h2 { font-size: 1.7rem; line-height: 1.1; } .pg-handscroll .col > * + h2 { margin-top: 2.2rem; } .pg-handscroll .col .date { margin-top: 0.3rem; font-size: var(--small); }
+.pg-handscroll .sheet > figure { flex: none; display: flex; flex-direction: column; justify-content: flex-start; height: 100%; }
+.pg-handscroll .sheet > figure { width: min(calc((var(--h) - 4.6rem) * var(--ar, 1.5)), 78vw); }
+.pg-handscroll .sheet > figure:not(:has(figcaption)) { width: min(calc(var(--h) * var(--ar, 1.5)), 78vw); }
+.pg-handscroll .sheet > figure :is(img, video, iframe, model-viewer) { width: 100%; height: auto; }
+.pg-handscroll .sheet > figure figcaption { max-width: 34rem; max-height: 4.2rem; overflow: auto; }
+.pg-handscroll .sheet > figure:has(details[open]) figcaption { max-height: none; flex: 1; min-height: 9rem; } .pg-handscroll .sheet > figure:has(details[open]) :is(img, video) { min-height: 0; object-fit: contain; object-position: left top; flex: 0 1 auto; }
+.pg-handscroll footer { flex: none; width: 17rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; margin-left: 6vw; }
+.pg-handscroll footer .pg-on { display: flex; flex-direction: column; font-size: 1.125rem; line-height: 1.35; } 
+/* the seal: cut, not printed — white characters in red, right to left */
+.pg-handscroll .seal { width: 5.2rem; height: 5.2rem; padding: 0.28rem; box-sizing: border-box; display: grid; grid-template: 1fr 1fr / 1fr 1fr; grid-auto-flow: column; direction: rtl; background: var(--red); color: #fff; border-radius: 3px 2px 4px 2px; transform: rotate(-1.2deg); font: 700 2.1rem/1 var(--cjk), serif; place-items: center; user-select: none; }
+.pg-handscroll .scale { position: fixed; z-index: 6; left: var(--m); right: var(--m); bottom: 2.4rem; height: 1px; background: var(--ink); }
+.pg-handscroll .scale button { position: absolute; top: -7px; width: 13px; height: 15px; margin-left: -6px; } .pg-handscroll .scale button::after { content: ""; position: absolute; left: 6px; top: 3px; width: 1px; height: 9px; background: var(--ink); }
+.pg-handscroll .scale button:hover::after { background: var(--red); }
+.pg-handscroll .scale i { position: absolute; z-index: 2; top: -4px; width: 9px; height: 9px; margin-left: -4px; background: var(--red); pointer-events: none; }
+.pg-handscroll .scale span { position: absolute; top: 0.7rem; font-size: 0.8125rem; line-height: 1; white-space: nowrap; } .pg-handscroll .scale span.flip { transform: translateX(-100%); }
+@media (max-width: 700px) { .pg-handscroll .sheet > figure figcaption { max-height: none; } .pg-handscroll { --h: calc(100svh - 10.5rem); } .pg-handscroll .sheet { gap: 2.2rem; top: 3.6rem; } .pg-handscroll .scale { bottom: 3.6rem; } }

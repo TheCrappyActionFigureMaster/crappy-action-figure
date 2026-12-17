@@ -23,8 +23,8 @@
 :root {
   --ink: #0a0a0a;
   --paper: #fff;
-  --red: #e2001a;                                 /* a link */
-  --visited: #e2001a;                             /* a link you have been to: the same, except in the 1990s */
+  --link: #0000ee;                                 /* a link: the blue of an old browser; nothing else has a colour */
+  --visited: #0000ee;                             /* a link you have been to: the same */
   /* Two stacks, one face. Big type takes any Helvetica it can get. Small type skips plain "Helvetica":
      on Windows that name is usually a stray, unhinted download that turns to mush at 13px, and Arial is
      the honest stand-in there. On a Mac both resolve to Helvetica Neue. */
@@ -72,8 +72,8 @@ body {
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--red); color: #fff; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 
 /* One screen on a wide screen: the document itself never scrolls (the reading pane of an inner page does).
    On a phone, pages scroll between the two fixed lines. Without JavaScript: ordinary pages. */
@@ -97,7 +97,7 @@ a:visited { color: var(--visited); }
 .rg { display: inline-block; white-space: pre; transform-origin: 50% 50%; }
 .rs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }  /* the real word, for screen readers */
 .rw.rb-live { z-index: 5; }                       /* a word in motion goes over its neighbours */
-.rw.rb-held { color: var(--red); }                /* whatever you hold turns red */
+.rw.rb-held { color: var(--link); }                /* whatever you hold turns red */
 html.rb-grabbing, html.rb-grabbing * { cursor: grabbing !important; }
 
 /* underlines are not inherited by inline-blocks: draw them on the glyphs (so they stretch too) */
@@ -124,7 +124,7 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
   background-color: var(--paper);                 /* on a phone the page scrolls under it */
 }
 .rb-mast p, .rb-mast ul { margin: 0; padding: 0; list-style: none; }
-.rb-mast a, .rb-mast button { color: var(--red); font-weight: var(--ws); }
+.rb-mast a, .rb-mast button { color: var(--link); font-weight: var(--ws); }
 .rb-mast-id { display: flex; align-items: center; white-space: nowrap; }
 .rb-mast-toggle { display: none; }
 .rb-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--m); }
@@ -142,7 +142,7 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
   .rb-mast { grid-template-columns: minmax(0, 1fr) auto; font-size: 1.0625rem; }
   .rb-mast-toggle {
     display: block; margin: 0; padding: 0 0 0 1em; border: 0; border-radius: 0; background: none;
-    font: inherit; color: var(--red); cursor: pointer;
+    font: inherit; color: var(--link); cursor: pointer;
   }
   /* the index is a whole screen of its own, between the two lines */
   .rb-index {
@@ -186,17 +186,17 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
 .rb-seek i { position: absolute; top: 50%; }
 .rb-track { left: 0; right: 0; height: 3px; margin-top: -1.5px; background: var(--ink); opacity: 0.16; }
 .rb-fill { left: 0; width: var(--rb-at, 100%); height: 3px; margin-top: -1.5px; background: var(--ink); }
-.rb-knob { left: var(--rb-at, 100%); width: 0.8em; height: 0.8em; margin: -0.4em 0 0 -0.4em; background: var(--red); border-radius: var(--e-rad);
+.rb-knob { left: var(--rb-at, 100%); width: 0.8em; height: 0.8em; margin: -0.4em 0 0 -0.4em; background: var(--link); border-radius: var(--e-rad);
            box-shadow: inset calc(var(--e-bevel) * 2px) calc(var(--e-bevel) * 2px) 0 rgba(255, 255, 255, 0.7), inset calc(var(--e-bevel) * -2px) calc(var(--e-bevel) * -2px) 0 rgba(0, 0, 0, 0.35); }
 .rb-seek:hover .rb-knob, .rb-seek:focus-visible .rb-knob, .rb-seeking .rb-knob { transform: scale(1.35); }
 .rb-clock { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .rb-status { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-align: center; white-space: nowrap; text-overflow: ellipsis; line-height: var(--bar); }
-.rb-status a, .rb-status button { color: var(--red) !important; }
+.rb-status a, .rb-status button { color: var(--link) !important; }
 
 .rb-pager { flex: none; display: flex; align-items: center; margin-right: calc(-0.5 * var(--m)); }
 .rb-pager[hidden] { display: none; }
-.rb-pager button { height: var(--bar); padding: 0 0.5em; color: var(--red); font: var(--wd) var(--list)/1 var(--display); }
+.rb-pager button { height: var(--bar); padding: 0 0.5em; color: var(--link); font: var(--wd) var(--list)/1 var(--display); }
 .rb-pager button[disabled] { color: var(--ink); opacity: 0.16; cursor: default; }
 .rb-count { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rb-count b { font-weight: inherit; }
@@ -216,7 +216,7 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
 .rb-home { font: var(--wd) var(--list)/1.14 var(--display); }
 .rb-home :where(h1, h2, p, ul, figure) { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
 .rb-home ul { list-style: none; }
-.rb-home a { color: var(--red); }
+.rb-home a { color: var(--link); }
 .rb-home a:visited { color: var(--visited); }
 
 /* Without scripts (or without room): one column, in reading order. */
@@ -253,15 +253,15 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
    "either way"; the hand turns them black on red; the column in charge is a black block with its arrow. */
 .rb-ix th button, .rb-sorthead button {
   margin: 0 -0.3em; padding: 0.1em 0.3em; border: 0; border-radius: var(--e-rad); background: none;
-  color: var(--red); font: inherit; letter-spacing: inherit; cursor: pointer;
+  color: var(--link); font: inherit; letter-spacing: inherit; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em;
 }
 .rb-ix th button::after, .rb-sorthead button::after { content: "\2009\21C5"; text-decoration: none; display: inline-block; }
-.rb-ix th button:hover, .rb-sorthead button:hover, .rb-ix th button:focus-visible, .rb-sorthead button:focus-visible { background: var(--red); color: var(--paper); text-decoration: none; }
+.rb-ix th button:hover, .rb-sorthead button:hover, .rb-ix th button:focus-visible, .rb-sorthead button:focus-visible { background: var(--link); color: var(--paper); text-decoration: none; }
 .rb-ix [aria-sort] button, .rb-sorthead button[aria-pressed="true"] { background: var(--ink); color: var(--paper); text-decoration: none; }
 .rb-ix [aria-sort="ascending"] button::after, .rb-sorthead button[aria-pressed="true"]::after { content: "\2009\2191"; }
 .rb-ix [aria-sort="descending"] button::after, .rb-sorthead button[aria-pressed="true"][data-dir="D"]::after { content: "\2009\2193"; }
-.rb-snd { margin: 0 0 0 0.4em; padding: 0; border: 0; background: none; color: var(--red); font: inherit; cursor: pointer; }
+.rb-snd { margin: 0 0 0 0.4em; padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; }
 /* what the algorithm is doing: the rows it compares are black, the one it holds steps out, the rest wait */
 .rb-cmp a, .rb-cmp a .rg, .rb-held-row a, .rb-pivot a { color: var(--ink) !important; }
 .rb-ix .rb-held-row > :first-child, .rb-ix .rb-pivot > :first-child, li.rb-held-row h2, li.rb-pivot h2 { padding-left: 0.6em !important; }   /* not text-indent: every glyph is an inline-block and would inherit it */
@@ -320,7 +320,7 @@ html body .rb-title.rb-strung, html body .wp-site-blocks .rb-title.rb-strung.has
 .rb-toc { margin: 1.6rem 0 0; font: var(--wd) clamp(1.1rem, 1.4vw, 1.45rem)/1.2 var(--display); letter-spacing: -0.01em; }
 .rb-toc ol { margin: 0; padding: 0; list-style: none; }
 .rb-toc li + li { margin-top: 0.45em; }
-.rb-toc a { display: block; color: var(--red); text-decoration: none; }
+.rb-toc a { display: block; color: var(--link); text-decoration: none; }
 .rb-toc a:hover, .rb-toc a:focus-visible { text-decoration: underline; text-decoration-color: currentColor; }
 .rb-toc a[aria-current] { color: var(--ink); }
 .rb-toc a[aria-current]::before { content: "\2192\2009"; }
@@ -400,7 +400,7 @@ body:not(.rb-home) {
 .wp-site-blocks :is(.entry-content, .entry-content :is(p, li), .wp-block-post-excerpt, .wp-block-post-excerpt p) { font-weight: 400; }
 .wp-site-blocks :is(p, li, td, th, div, span, time, summary, figcaption) { color: inherit; }
 .wp-site-blocks .has-text-color:not(mark) { color: var(--ink) !important; }
-.wp-site-blocks a { color: var(--red) !important; font-family: inherit; font-weight: inherit; font-style: inherit; }
+.wp-site-blocks a { color: var(--link) !important; font-family: inherit; font-weight: inherit; font-style: inherit; }
 .wp-site-blocks a:visited { color: var(--visited) !important; }
 .wp-block-post-date a, .wp-block-query-pagination .current { color: var(--ink) !important; }
 .wp-site-blocks img, .wp-site-blocks video { border-radius: var(--e-rad) !important; box-shadow: none !important; }
@@ -482,7 +482,7 @@ html.rb-gallery .entry-content figcaption { font-size: 0.78rem !important; }
 .entry-content details { margin: 0.4rem 0 0.9rem !important; font-size: 0.9rem !important; line-height: 1.4; break-before: avoid; break-inside: avoid; }
 .entry-content details summary { cursor: pointer; list-style: none; font-weight: 400; }
 .entry-content details summary::-webkit-details-marker { display: none; }
-.entry-content details summary::before { content: "+ "; color: var(--red); font-style: normal; }
+.entry-content details summary::before { content: "+ "; color: var(--link); font-style: normal; }
 .entry-content details[open] summary::before { content: "\2212  "; }
 .entry-content details summary :is(em, strong) { font-style: normal; font-weight: 400; }
 .entry-content details p { margin: 0.5em 0 0 !important; font-size: inherit !important; }
@@ -497,7 +497,7 @@ html.rb-gallery .entry-content figcaption { font-size: 0.78rem !important; }
 
 /* "social" buttons on the About page: the glyphs only, in the colour of a link */
 .wp-site-blocks .wp-block-social-links { gap: 1.2rem !important; margin: 1.2rem 0 1rem !important; padding: 0 !important; justify-content: flex-start !important; break-inside: avoid; }
-.wp-site-blocks .wp-block-social-links .wp-social-link { margin: 0; border-radius: 0; background: none !important; color: var(--red) !important; transform: none !important; }
+.wp-site-blocks .wp-block-social-links .wp-social-link { margin: 0; border-radius: 0; background: none !important; color: var(--link) !important; transform: none !important; }
 .wp-site-blocks .wp-block-social-links .wp-social-link a { padding: 0 !important; }
 .wp-site-blocks .wp-block-social-links .wp-social-link svg { fill: currentColor; }
 
@@ -505,7 +505,7 @@ html.rb-gallery .entry-content figcaption { font-size: 0.78rem !important; }
 main > .entry-content ~ .wp-block-group { margin: 1.6rem 0 0 !important; padding: 0 !important; font: var(--ws) var(--small)/1.3 var(--sans); break-inside: avoid; break-before: avoid; }
 main > .entry-content ~ .wp-block-group * { font-size: inherit !important; text-align: left !important; }
 main > .entry-content ~ .wp-block-group .wp-block-group { align-items: flex-start !important; margin-top: 0.4em !important; }
-.wp-site-blocks .is-style-pill a { display: inline; padding: 0 !important; border-radius: 0; background: none !important; color: var(--red); }
+.wp-site-blocks .is-style-pill a { display: inline; padding: 0 !important; border-radius: 0; background: none !important; color: var(--link); }
 .wp-site-blocks .taxonomy-post_tag a::before { content: "#"; }
 
 /* archives: a ledger. Date, title, picture — a row each; no cards. The words above it sort it (sort.js). */
@@ -552,7 +552,7 @@ li.wp-block-post .wp-block-post-featured-image img { display: block; width: 100%
 
 body.cafo-protected {
   display: block !important; padding: 0 !important; min-height: 100vh;
-  --bg: var(--paper); --fg: var(--ink); --muted: var(--ink); --line: var(--ink); --accent: var(--red); --accent-fg: #fff; --err: var(--red);
+  --bg: var(--paper); --fg: var(--ink); --muted: var(--ink); --line: var(--ink); --accent: var(--link); --accent-fg: #fff; --err: var(--link);
 }
 body.cafo-protected main.card, .rb-lost { box-sizing: border-box; width: auto; max-width: none; padding: var(--m) var(--m) 4rem; overflow-x: clip; }
 html.rb-js body.cafo-protected main.card, html.rb-js .rb-lost {
@@ -565,23 +565,23 @@ body.cafo-protected input[type=password] {
   width: 100%; padding: 0.2em 0; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; outline: 0;
   background: none; color: var(--ink); font: var(--wd) 1.4rem/1.2 var(--display);
 }
-body.cafo-protected input[type=password]:focus { border-bottom-color: var(--red); }
+body.cafo-protected input[type=password]:focus { border-bottom-color: var(--link); }
 body.cafo-protected input[type=password]::placeholder { color: var(--ink); opacity: 0.28; }
 body.cafo-protected label.remember { color: var(--ink); font: var(--ws) var(--small)/1.3 var(--sans); }
-body.cafo-protected label.remember input { width: 1.1em; height: 1.1em; margin: 0; accent-color: var(--red); border-radius: 0; }
+body.cafo-protected label.remember input { width: 1.1em; height: 1.1em; margin: 0; accent-color: var(--link); border-radius: 0; }
 body.cafo-protected form button {
-  align-self: flex-start; padding: 0; border: 0; border-radius: 0; background: none; color: var(--red);
+  align-self: flex-start; padding: 0; border: 0; border-radius: 0; background: none; color: var(--link);
   font: var(--wd) 1.4rem/1.2 var(--display); letter-spacing: 0; cursor: pointer;
 }
 body.cafo-protected form button:hover { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
 body.cafo-protected .err { color: var(--ink); font-weight: 400; }
-body.cafo-protected a.home { display: block; margin-top: clamp(1rem, 4vh, 3rem); color: var(--red); font: var(--ws) var(--small)/1.3 var(--sans); }
+body.cafo-protected a.home { display: block; margin-top: clamp(1rem, 4vh, 3rem); color: var(--link); font: var(--ws) var(--small)/1.3 var(--sans); }
 body.cafo-protected noscript p { margin: 2rem var(--m); text-align: left !important; font-weight: 400; }
 
 .rb-lost p { margin: 0; font: var(--wd) var(--list)/1.14 var(--display); }
 .rb-lost .rb-lede { max-width: none; margin-top: clamp(1rem, 4vh, 3rem) !important; }
 .rb-lost .rb-back { margin-top: 1.14em; }
-.rb-lost a { color: var(--red); }
+.rb-lost a { color: var(--link); }
 .rb-lost ul { margin: 2rem 0 0; padding: 0; list-style: none; font: 400 var(--small)/1.5 var(--sans); }
 
 /* --------------------------------------------------------------- 7. fixes and variants */
@@ -597,7 +597,7 @@ a:has(img):hover, .wp-block-image a:hover, figure a:hover { animation: none !imp
   background: var(--paper); outline: 1px solid var(--ink); font: 400 12px/1.6 var(--mono); }
 .rb-variants p { margin: 0; white-space: nowrap; }
 .rb-variants b { font-weight: 400; display: inline-block; width: 3.6em; }
-.rb-variants a { margin-left: 0.6em; color: var(--red); }
+.rb-variants a { margin-left: 0.6em; color: var(--link); }
 .rb-variants a.rb-on { color: var(--paper); background: var(--ink); text-decoration: none; }
 
 /* ---- inner pages ------------------------------------------------------------------------------------- */
@@ -660,7 +660,7 @@ html[data-ix="tree"] .rb-tree { display: block; font: 400 1rem/1.25 var(--sans);
 .rb-tree li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0.7em; bottom: 0; border-left: 1px solid var(--ink); }
 .rb-tree summary { display: inline; cursor: pointer; list-style: none; }
 .rb-tree summary::-webkit-details-marker { display: none; }
-.rb-tree summary:hover { color: var(--red); }
+.rb-tree summary:hover { color: var(--link); }
 .rb-tree details:not([open]) > summary::after { content: " \2026"; }
 .rb-tree small { font-size: 0.6em; }
 
@@ -669,10 +669,10 @@ html[data-ix="tree"] .rb-tree { display: block; font: 400 1rem/1.25 var(--sans);
 .rb-tree-sort { display: none; margin: 0 0 0.7em !important; font: 400 var(--small)/1.6 var(--sans); }
 html.rb-js .rb-tree-sort { display: block; }
 .rb-tree-sort span { color: var(--ink); opacity: 0.55; margin-right: 0.2em; }
-.rb-tree-sort button { margin: 0 0.2em; padding: 0.05em 0.3em; border: 0; border-radius: var(--e-rad); background: none; color: var(--red); font: inherit;
+.rb-tree-sort button { margin: 0 0.2em; padding: 0.05em 0.3em; border: 0; border-radius: var(--e-rad); background: none; color: var(--link); font: inherit;
   cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .rb-tree-sort button::after { content: "\2009\21C5"; display: inline-block; text-decoration: none; }
-.rb-tree-sort button:hover, .rb-tree-sort button:focus-visible { background: var(--red); color: var(--paper); text-decoration: none; }
+.rb-tree-sort button:hover, .rb-tree-sort button:focus-visible { background: var(--link); color: var(--paper); text-decoration: none; }
 .rb-tree-sort button[aria-pressed="true"] { background: var(--ink); color: var(--paper); text-decoration: none; }
 .rb-tree-sort button[aria-pressed="true"]::after { content: "\2009\2191"; }
 .rb-tree-sort button[aria-pressed="true"][data-dir="D"]::after { content: "\2009\2193"; }
@@ -680,7 +680,7 @@ html.rb-js .rb-tree-sort { display: block; }
 .rb-tree[data-col="M"] .rb-meta.m, .rb-tree[data-col="S"] .rb-meta.s { display: inline; }
 /* what the algorithm is doing, in the tree: the row it holds steps out to the right */
 .rb-tree li:is(.rb-held-row, .rb-pivot) > :is(a, details > summary) { margin-left: 0.6em; }
-.rb-tree li.rb-cmp > details > summary { color: var(--red); }
+.rb-tree li.rb-cmp > details > summary { color: var(--link); }
 
 /* columns: five short lists side by side, the portrait standing in the gap between the second and the third */
 html[data-ix="cols"] .rb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem var(--m); font: 400 var(--list)/1.3 var(--sans); }
@@ -712,4 +712,27 @@ html[data-ix="cols"] .rb-cols { display: grid; grid-template-columns: repeat(2, 
   .rb-mast, .rb-bar { display: none; }
   html.rb-js, html.rb-js body { height: auto; overflow: visible; }
   html.rb-js .wp-site-blocks, html.rb-js .rb-stage, html.rb-js .rb-aside { position: static; height: auto; overflow: visible; }
+}
+
+/* ------------------------------------------------------------ less blue
+   Blue is kept for a link inside what was written (inner pages, page.css). The home page's index, its buttons and
+   the contact line are black, underlined under the pointer. */
+.rb-home a, .rb-home a:visited, .rb-tree summary:hover, .rb-tree li.rb-cmp > details > summary,
+.rb-tree-sort button, .rb-ix th button, .rb-sorthead button, .rb-snd, .rb-mast a, .rb-mast button,
+.rb-status a, .rb-status button, .rb-pager button, .rb-lost a, .rb-variants a { color: var(--ink) !important; }
+.rb-tree-sort button:hover, .rb-tree-sort button:focus-visible, .rb-ix th button:hover, .rb-sorthead button:hover { background: var(--ink); color: var(--paper) !important; }
+
+/* ------------------------------------------------------------ guestbook
+   A framed box with a title line, like the index's own black-on-white: in the bottom-left corner of a wide
+   screen (the tree keeps to the right), under the index on a phone. The Chatango box fills the frame. */
+.rb-guest { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-width: 22rem; height: 17rem;
+  border: 1px solid var(--ink); background: var(--paper); font: 400 0.8125rem/1.3 var(--mono); }
+.rb-guest-bar { flex: none; padding: 0.35em 0.6em !important; border-bottom: 1px solid var(--ink); }
+.rb-guest-bar::before { content: "\25A1\2002"; }
+.rb-guest-box { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.rb-guest-box iframe { display: block; border: 0; }
+.rb-guest-off { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim, #767676); }
+@media (max-width: 899px) { .rb-guest { margin: 3rem auto 0 !important; } }
+@media (min-width: 900px) and (min-height: 540px) {
+  html.rb-js .rb-guest { left: var(--m); bottom: var(--m); top: auto; width: min(21rem, 26vw); height: min(16rem, 34vh); z-index: 2; }
 }

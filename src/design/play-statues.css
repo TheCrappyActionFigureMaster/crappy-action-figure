@@ -16,12 +16,12 @@ html.rbs-out .wp-site-blocks, html.rbs-out .rb-stage, html.rbs-out main.card, ht
 html.rbs-out .rb-portrait:has(img.rbs-dog) { z-index: 999; }   /* the dog lands last, on top */
 
 /* the clock says it in red */
-.rb-clock.rbs-hot { color: var(--red); }
+.rb-clock.rbs-hot { color: var(--link); }
 
 /* "no!" over a caught word */
 .rbs-no {
   position: fixed; z-index: 40; pointer-events: none;
-  font: 400 var(--small)/1 var(--sans); letter-spacing: 0; color: var(--red); white-space: nowrap;
+  font: 400 var(--small)/1 var(--sans); letter-spacing: 0; color: var(--link); white-space: nowrap;
   transform: translate(-50%, -100%);
   animation: rbs-no 0.9s ease-out both;
 }

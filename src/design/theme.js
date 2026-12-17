@@ -49,8 +49,8 @@
      the others (and this section) go. */
 
   var VARIANTS = {
-    read: [['side', 'current: side column'], ['a', 'A · one column'], ['b', 'B · narrow margin'], ['c', 'C · plain document']],
-    ix:   [['ledger', 'current: ledger'], ['path', 'paths'], ['tree', 'tree'], ['cols', 'columns']]
+    read: [['side', 'side column']],
+    ix:   [['tree', 'tree'], ['ledger', 'ledger'], ['path', 'paths'], ['cols', 'columns']]
   };
   function variant(key) {
     var names = VARIANTS[key].map(function (v) { return v[0]; }), m = new RegExp('[?&]' + key + '=([a-z]+)').exec(location.search), v = null;
@@ -89,9 +89,9 @@
     ['Game', [
       ['Eyes Wide Shut', '/eyeswideshut/'], ['MidJournalist', '/midjournalist/']]],
     ['Blog', [
-      ['crappy action figures', '/category/crappy-action-figure/'], ['random', '/random/'],
-      ['techy', '/category/tech/'], ['weird games', '/category/weird-game/'],
-      ['virtual settlements', '/category/virtual-settlement/']]],
+      ['crappy action figures', '/crappy-action-figure/'], ['virtual settlements', '/virtual-settlement/'],
+      ['weird games', '/weird-game/'],
+      ['random', '/random/']]],
     ['Publication', [
       ['GazeNoter, CHI ’25', 'https://dl.acm.org/doi/10.1145/3706598.3714294'],
       ['transPAF, CHI ’23', 'https://dl.acm.org/doi/abs/10.1145/3544548.3581092']]],
@@ -916,7 +916,6 @@
 
   try {
     if (!HOME) { buildMasthead(); if (LOCK) lockScreen(); repairPage(); }
-    switcher();
     buildBar();
     var targets = doc.querySelectorAll(
       '[data-rubber], .rb-mast-id a, .rb-index button, .rb-index a, h1:not(.rb-title), h2.wp-block-post-title a, ' +

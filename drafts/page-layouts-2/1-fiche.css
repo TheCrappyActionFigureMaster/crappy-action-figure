@@ -1,0 +1,16 @@
+.pg-fiche { position: fixed; inset: 0; display: flex; flex-direction: column; padding: var(--m); box-sizing: border-box; overflow: hidden; }
+.pg-fiche header { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; margin: 1.1rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--ink); }
+.pg-fiche h1 { font-size: clamp(1.8rem, 2.6vw, 2.6rem); } .pg-fiche .meta { font-size: var(--small); white-space: nowrap; }
+.pg-fiche .wrap { position: relative; flex: 1; min-height: 0; }
+.pg-fiche .sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.pg-fiche .flow { column-width: 416px; column-gap: 44px; column-fill: auto; font-size: 17px; line-height: 1.42; }
+.pg-fiche .flow > * + * { margin-top: 0.75em; } .pg-fiche .flow h2 { margin-top: 1.5em; font-size: 24px; line-height: 1.1; break-after: avoid; } .pg-fiche .flow > h2:first-child { margin-top: 0; }
+.pg-fiche .flow .date { margin-top: 0.1em; font-size: 15px; break-after: avoid; }
+.pg-fiche .flow figure { margin: 1.1em 0; break-inside: avoid; } .pg-fiche .flow img { width: 100%; }
+.pg-fiche .flow figcaption { font-size: 14.5px; } .pg-fiche details[open] > summary::after { content: none; }
+.pg-fiche.needs .sheet { cursor: none; } .pg-fiche.needs .sheet iframe { pointer-events: none; }
+.pg-fiche .lens { display: none; position: fixed; z-index: 20; width: min(464px, 96vw); height: 252px; transform: translate(-50%, -50%); box-sizing: border-box; border: 1px solid var(--ink); background: var(--paper); overflow: hidden; pointer-events: none; }
+.pg-fiche .lens::before, .pg-fiche .lens::after { content: ""; position: absolute; z-index: 2; left: 0; width: 9px; height: 1px; top: 50%; background: var(--link); } .pg-fiche .lens::after { left: auto; right: 0; }
+.pg-fiche.needs .lens { display: block; } .pg-fiche.down .lens { pointer-events: auto; border-width: 2px; } .pg-fiche.down .sheet { cursor: crosshair; }
+.pg-fiche .inner { transform-origin: 0 0; width: max-content; } .pg-fiche .still { display: grid; place-items: center; border: 1px solid var(--ink); aspect-ratio: 16 / 9; }
+@media (max-width: 700px) { .pg-fiche header { display: block; } .pg-fiche .wrap { touch-action: none; margin-bottom: 1.5rem; } }

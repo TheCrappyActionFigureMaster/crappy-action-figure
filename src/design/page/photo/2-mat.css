@@ -1,0 +1,11 @@
+/* PHOTO 2 · MAT — two across, each square set in a white mat inside a frame. */
+.pg-mat { padding: var(--m); }
+.pg-mat .cell { margin: 0; }
+.pg-mat .sq { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; cursor: zoom-in; }
+.pg-mat .sq img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+.pg-mat .sq:hover img { opacity: 0.9; }
+.pg-mat .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: clamp(20px, 3vw, 44px); max-width: 76rem; margin: 0 auto; }
+.pg-mat .cell { padding: clamp(14px, 2.4vw, 32px); border: 1px solid var(--ink); }
+.pg-mat figcaption { display: none; }
+/* centred, never more than four across (at this size, three at most) */
+.pg-mat > * { max-width: 76rem; margin-left: auto !important; margin-right: auto !important; }

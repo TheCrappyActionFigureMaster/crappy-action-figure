@@ -1,0 +1,18 @@
+.pg-contact { padding: var(--m); }
+.pg-contact header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 2.5rem; margin: 1.1rem 0 2rem; }
+.pg-contact .lede { flex: 1 1 20rem; max-width: 46rem; font-size: var(--small); line-height: 1.35; } .pg-contact header .pg-pages { margin-left: auto; }
+.pg-contact .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 2.6rem clamp(14px, 1.6vw, 28px); align-items: start; }
+.pg-contact .reel { aspect-ratio: 1; background: var(--ink); }
+.pg-contact .type { position: relative; background: var(--paper); border: solid var(--ink); border-width: 1px 0; box-shadow: inset 1px 0 var(--ink), inset -1px 0 var(--ink); overflow: clip; }
+.pg-contact .type > .words { margin: 21px 22px; font-size: 1.0625rem; line-height: 1.42; column-fill: auto; } .pg-contact .words > * { margin-top: 0; } .pg-contact .words :is(h3, li) { break-inside: avoid; } .pg-contact .words h3 { break-after: avoid; } .pg-contact .words pre { font-size: 0.75rem; }
+.pg-contact .stop { position: absolute; top: 0; bottom: 0; width: 1px; scroll-snap-align: start; scroll-snap-stop: always; } .pg-contact .stop + .stop { background: var(--ink); }
+.pg-contact .type.frame { scroll-snap-align: none; }
+.pg-contact .bare { display: grid; place-items: center; color: var(--paper); font-size: 1.6rem; }
+.pg-contact .edge { display: flex; height: 24px; align-items: center; font: 11px/1 var(--mono); margin: 2px 0 0.3rem -4px; }
+.pg-contact .edge button { position: relative; min-width: 22px; height: 24px; text-align: center; color: var(--dim); } .pg-contact .edge.tight button { min-width: 0; flex: 1 1 0; }
+.pg-contact .edge button:hover { color: var(--red); } .pg-contact .edge [aria-current] { color: var(--ink); } .pg-contact .edge.one { visibility: hidden; }
+.pg-contact .edge [aria-current]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 25px; height: 19px; transform: translate(-50%, -50%) rotate(-9deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 38'%3E%3Cpath d='M33 4C20 0 4 7 3 19c-1 12 14 17 26 16 12-1 20-9 18-18C45 7 30 2 14 7' fill='none' stroke='%23e2001a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.pg-contact .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; } .pg-contact h2 { font-size: 1.3rem; line-height: 1.15; } .pg-contact time { font-size: var(--small); white-space: nowrap; }
+.pg-contact .cap { min-height: 1.35em; font-size: var(--small); line-height: 1.35; color: var(--dim); }
+.pg-contact article.arrived h2 { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.pg-contact footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin: 2.5rem 0 1.5rem; font-size: var(--small); }

@@ -67,6 +67,17 @@
     </nav>
   </div>
 
+  {#- The guestbook (home.md → guestbook): a framed Chatango box, black on white like the rest. Shown only once
+      a Chatango group name is filled in. -#}
+{%- if guestbook.chatango %}
+  <aside class="rb-guest" aria-label="{{ guestbook.title }}">
+    <p class="rb-guest-bar">{{ guestbook.title }}</p>
+    <div class="rb-guest-box">
+      <script id="cid0020000000000000001" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 100%;height: 100%;">{"handle":"{{ guestbook.chatango }}","arch":"js","styles":{"a":"FFFFFF","b":100,"c":"0A0A0A","d":"0A0A0A","e":"FFFFFF","g":"0A0A0A","h":"FFFFFF","j":"767676","k":"FFFFFF","l":"D4D4D4","m":"FFFFFF","n":"0A0A0A","p":"10","q":"FFFFFF","r":100,"usricon":0,"sbc":"D4D4D4","fwtickm":1}}</script>
+    </div>
+  </aside>
+{%- endif %}
+
   <footer class="rb-colophon">
     <p class="rb-contact">
 {%- for c in contact %}

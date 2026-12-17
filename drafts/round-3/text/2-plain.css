@@ -1,0 +1,21 @@
+/* TEXT 2 · PLAIN */
+.pg-plain { padding: var(--m); font: 0.9375rem/1.6 var(--mono); }
+.pg-plain > * { max-width: 64ch; margin-left: auto !important; margin-right: auto !important; }
+.pg-plain .pg-head { margin-top: 9vh; }
+.pg-plain h1 { font-size: inherit; line-height: inherit; }
+.pg-plain h1::before, .pg-plain h1::after { content: " ~ "; }
+.pg-plain h1::before { content: "~ "; }
+.pg-plain .pg-head .lede { font-size: inherit; }
+.pg-plain a { text-decoration: underline; text-underline-offset: 0.2em; }
+.pg-plain .year { margin-top: 1.6em !important; margin-bottom: 0.4em !important; }
+.pg-plain .words { display: none; margin: 0.4em 0 1.4em 6ch; }
+.pg-plain .open .words { display: block; }
+.pg-plain .words > * + * { margin-top: 0.9em; }
+.pg-plain .words :is(strong, b) { font-weight: 400; text-transform: uppercase; }
+.pg-plain .words h3::before { content: "## "; color: var(--dim); }
+.pg-plain .words ul { list-style: "* "; padding-left: 2ch; }
+.pg-plain .words ol { list-style: decimal; padding-left: 3ch; }
+.pg-plain .words blockquote::before { content: "> "; color: var(--dim); }
+.pg-plain .words blockquote > p { display: inline; }
+.pg-plain .pg-foot { font-size: inherit; }
+@media (max-width: 560px) { .pg-plain .words { margin-left: 0; } }

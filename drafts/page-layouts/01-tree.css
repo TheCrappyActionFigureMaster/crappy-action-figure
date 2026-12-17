@@ -1,0 +1,39 @@
+.pg-tree { --in: 1.9rem; padding: var(--m) var(--m) 30vh clamp(var(--m), 14vw, 16rem); font-size: 1rem; line-height: 1.25; }
+.pg-tree .root a { color: var(--ink); }
+.pg-tree ul ul { margin-left: 0.5rem; }
+.pg-tree li { position: relative; padding-left: 1.4rem; }
+.pg-tree li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: var(--ink); }
+.pg-tree li:last-child::before { height: 0.68em; }
+.pg-tree li::after { content: ""; position: absolute; left: 0; top: 0.68em; width: 1.05rem; height: 1px; background: var(--ink); }
+.pg-tree .copy li::before, .pg-tree .copy li::after { content: none; }
+.pg-tree .copy li { padding-left: 0; }
+.pg-tree .dir:not(.on) > ul { display: none; }
+.pg-tree .dir > button:hover { color: var(--red); }
+
+.pg-tree .here { padding-bottom: 1.6rem; }
+.pg-tree .here > h1 { padding: 0.5rem 0 0.35rem; }
+.pg-tree .here::after { top: calc(0.5rem + var(--big) * 0.56); }
+.pg-tree .here:last-child::before { height: calc(0.5rem + var(--big) * 0.56); }
+.pg-tree .lede { max-width: 34rem; margin-bottom: 0.5rem; font-size: var(--text); line-height: 1.4; }
+.pg-tree .here > ul { margin-left: 0.15rem; font-size: var(--text); }
+.pg-tree .here > ul > li { padding-left: 1.9rem; }
+.pg-tree .here > ul > li::after { width: 1.5rem; }
+
+.pg-tree .ch > h2 { padding: 0 0 0.3rem; }
+.pg-tree .ch button { color: var(--red); }
+.pg-tree .ch .c { margin-left: 0.8em; font-size: 0.8125rem; color: var(--dim); }
+.pg-tree .ch > .copy { display: none; }
+.pg-tree .ch.on > .copy { display: block; }
+.pg-tree .ch.on > h2 .t { color: var(--ink); }
+.pg-tree .copy { max-width: 37rem; padding: 0.35rem 0 2.2rem; line-height: 1.5; }
+.pg-tree .leafcopy::after { content: none; }
+.pg-tree .leafcopy:last-child::before { height: 100%; }
+.pg-tree .ink { position: absolute; left: -1px; top: 0; width: 3px; height: 0; background: var(--red); }
+@media (max-width: 700px) {
+  .pg-tree { padding-left: var(--m); }
+  .pg-tree li { padding-left: 1rem; } .pg-tree li::after { width: 0.75rem; }
+  .pg-tree .here, .pg-tree .shelf { position: static; margin-left: -1rem; padding-left: 0; }
+  .pg-tree .shelf > ul { margin-left: 0; } .pg-tree .shelf { padding-left: 1rem; margin-left: 0; position: relative; }
+  .pg-tree .here::before, .pg-tree .here::after { content: none; }
+  .pg-tree .here > ul { margin-left: 0; } .pg-tree .here > ul > li { padding-left: 1.1rem; } .pg-tree .here > ul > li::after { width: 0.8rem; }
+}

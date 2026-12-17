@@ -1,0 +1,34 @@
+/* PAGE 2 · WINDOW — every block an old window: a striped title bar with a close box, a hard shadow under it. */
+.pg-window { --w: min(40rem, 100%); padding: var(--m); }
+.pg-window .col, .pg-window footer { width: var(--w); margin: 0 auto; }
+.pg-window .col { margin-top: 9vh; }
+.pg-window .head { margin-bottom: 2.4rem; }
+.pg-window h1 { font-size: 2rem; line-height: 1.1; }
+.pg-window .meta { margin-top: 0.4em; font-size: var(--small); color: var(--dim); }
+.pg-window .head .lede { margin-top: 1rem; }
+.pg-window figure { margin: 0; }
+.pg-window .frame { display: grid; place-items: center; aspect-ratio: var(--frame, 4 / 3); overflow: hidden; }
+.pg-window .frame > a { display: grid; place-items: center; width: 100%; height: 100%; cursor: zoom-in; }
+.pg-window .frame :is(img, video, iframe, model-viewer) { width: 100%; height: 100%; max-height: 100%; object-fit: contain; aspect-ratio: auto !important; }
+.pg-window figcaption { font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
+.pg-window .run h2 { font-size: 1.1875rem; line-height: 1.25; }
+.pg-window .run > * + * { margin-top: 0.9em; }
+.pg-window .run h3 { font-size: 1.05em; }
+.pg-window .run ul { list-style: "– "; padding-left: 1em; } .pg-window .run ol { list-style: decimal; padding-left: 1.4em; }
+.pg-window footer { margin-top: 5rem; margin-bottom: 2rem; font-size: var(--small); }
+.pg-window footer .pg-on { margin-top: 0.4em; }
+.pg-window .col > * + * { margin-top: 26px; }
+.pg-window figure, .pg-window .run { position: relative; border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--paper); }
+.pg-window figure::before, .pg-window .run::before {
+  content: ""; display: block; height: 15px; border-bottom: 1px solid var(--ink);
+  background: linear-gradient(var(--paper), var(--paper)) 8px 2px / 11px 9px no-repeat,
+              linear-gradient(var(--ink), var(--ink)) 7px 1px / 13px 11px no-repeat,
+              repeating-linear-gradient(var(--paper) 0 2px, var(--ink) 2px 3px) 0 1px / 100% 12px no-repeat;
+}
+.pg-window .frame { margin: 14px; }
+.pg-window figcaption { padding: 0.55em 1rem 0.6em; border-top: 1px solid var(--ink); }
+.pg-window .run { padding: 0; }
+.pg-window .run > * { margin-left: 1.25rem; margin-right: 1.25rem; }
+.pg-window .run > :first-child { margin-top: 1.1rem; }
+.pg-window .run > :last-child { margin-bottom: 1.2rem; }
+@media (max-width: 560px) { .pg-window figure, .pg-window .run { box-shadow: 3px 3px 0 var(--ink); } }

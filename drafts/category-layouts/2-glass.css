@@ -1,0 +1,16 @@
+.pg-glass { padding: var(--m); }
+.pg-glass header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 2.5rem; margin: 1.1rem 0 1.6rem; }
+.pg-glass .lede { flex: 1 1 20rem; max-width: 46rem; font-size: var(--small); line-height: 1.35; } .pg-glass header .pg-pages { margin-left: auto; }
+.pg-glass .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); border-left: 1px solid var(--ink); border-top: 1px solid var(--ink); }
+.pg-glass article { display: flex; flex-direction: column; min-width: 0; padding: 14px; border: solid var(--ink); border-width: 0 1px 1px 0; }
+.pg-glass .reel { aspect-ratio: 4 / 3; } .pg-glass .reel :is(img, video) { object-position: 50% 50%; }
+.pg-glass .under { display: flex; justify-content: space-between; gap: 1rem; height: 1.9em; align-items: center; font-size: var(--small); line-height: 1.2; } .pg-glass .cap { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-glass .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0.2rem 0 0.5rem; } .pg-glass h2 { font-size: 1.3rem; line-height: 1.15; } .pg-glass time { font-size: var(--small); white-space: nowrap; }
+.pg-glass .fine { position: relative; flex: 1 0 168px; min-height: 168px; overflow: hidden; } .pg-glass .fine.needs { cursor: none; } .pg-glass .needs a { pointer-events: none; }
+.pg-glass .words { font-size: 17px; line-height: 1.42; } .pg-glass .flow { transform-origin: 0 0; column-gap: 36px; column-fill: auto; } .pg-glass .words h3 { break-after: avoid; } .pg-glass .flow > :first-child { margin-top: 0; }
+.pg-glass .lens { display: none; position: fixed; z-index: 20; height: 236px; transform: translate(-50%, -50%); box-sizing: border-box; border: 1px solid var(--ink); background: var(--paper); overflow: hidden; pointer-events: none; }
+.pg-glass .lens.on { display: block; } .pg-glass .lens.down { pointer-events: auto; border-width: 2px; touch-action: none; } .pg-glass .inner { width: max-content; }
+.pg-glass .lens::before, .pg-glass .lens::after { content: ""; position: absolute; z-index: 2; left: 0; top: 50%; width: 9px; height: 1px; background: var(--red); } .pg-glass .lens::after { left: auto; right: 0; }
+.pg-glass article.arrived { box-shadow: inset 0 0 0 2px var(--red); }
+.pg-glass footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin: 1.4rem 0 1.5rem; font-size: var(--small); }
+@media (max-width: 700px) { .pg-glass .fine { flex-basis: 210px; } }

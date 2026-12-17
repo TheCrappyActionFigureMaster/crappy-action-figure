@@ -1,0 +1,17 @@
+/* GALLERY 1 · GRID */
+.pg-grid { padding: var(--m); }
+.pg-grid .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 2.4rem clamp(12px, 1.6vw, 24px); align-items: start; }
+.pg-grid .reel { aspect-ratio: 1; }
+.pg-grid .reel :is(img, video) { object-fit: cover; cursor: zoom-in; }
+.pg-grid .ticks { display: flex; gap: 3px; height: 14px; margin-top: 2px; }
+.pg-grid .ticks button { position: relative; flex: 1 1 0; max-width: 2rem; height: 100%; }
+.pg-grid .ticks button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+.pg-grid .ticks [aria-current]::before { background: var(--ink); }
+.pg-grid h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8em; margin-top: 0.3rem; font-size: 1.0625rem; line-height: 1.25; }
+.pg-grid h2 time { flex: none; font-size: 0.8125rem; color: var(--dim); }
+.pg-grid .words { margin-top: 0.35rem; font-size: 0.9375rem; line-height: 1.45; max-height: 4.35em; overflow: hidden; }
+.pg-grid .words > * + * { margin-top: 0.5em; }
+.pg-grid .open .words { max-height: none; }
+.pg-grid .more { margin-top: 0.2rem; font-size: 0.8125rem; color: var(--link); }
+.pg-grid .more[hidden] { display: none; }
+.pg-grid article.arrived h2 span { text-decoration: underline; text-underline-offset: 0.2em; }

@@ -1,0 +1,14 @@
+/* PHOTO 3 · PROJECTOR */
+.pg-projector { padding: var(--m); }
+.pg-projector .pg-head { margin-bottom: 1.2rem; }
+.pg-projector .room { max-width: 60rem; margin: 0 auto; }
+.pg-projector .screen { position: relative; width: 100%; height: min(68svh, 75vw); cursor: e-resize; }
+.pg-projector .slot { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.pg-projector .slot.on { opacity: 1; }
+.pg-projector .slot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.pg-projector .info { display: flex; justify-content: center; gap: 1.4em; margin-top: 0.8rem; font-size: 0.9375rem; }
+.pg-projector .info time { color: var(--dim); }
+.pg-projector .info .k { font: 0.75rem/1.6 var(--mono); color: var(--dim); }
+.pg-projector .slides { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.2rem; margin-top: 1.4rem; font: 0.75rem/1.8 var(--mono); }
+.pg-projector .slides button { padding: 0 0.3em; color: var(--link); }
+.pg-projector .slides [aria-current] { color: var(--paper); background: var(--ink); }

@@ -1,0 +1,10 @@
+.pg-flap { position: fixed; inset: 0; display: flex; flex-direction: column; padding: var(--m); box-sizing: border-box; overflow: hidden; }
+.pg-flap .hall { position: relative; flex: 1; min-height: 0; margin: 1.3rem 0 0.8rem; }
+.pg-flap .board { font-family: var(--mono); font-size: calc(var(--cw) / 0.602); }
+.pg-flap .row { position: relative; height: var(--ch); line-height: var(--ch); white-space: nowrap; overflow: hidden; } .pg-flap .row::after { content: ""; position: absolute; left: 0; right: 0; top: 52%; height: 1px; background: var(--paper); pointer-events: none; }
+.pg-flap .row i { display: inline-block; width: var(--cw); height: var(--ch); vertical-align: top; text-align: center; font-style: normal; white-space: pre; overflow: hidden; } .pg-flap .row .w2 { width: calc(var(--cw) * 2); font-family: var(--cjk); font-size: 0.9em; }
+.pg-flap .row a:hover { text-decoration: none; box-shadow: inset 0 -2px var(--link); }
+.pg-flap .shots { position: absolute; left: 0; top: 0; } .pg-flap .shot { position: absolute; left: 0; } .pg-flap .shot figure, .pg-flap .shot figure > a { display: block; height: 100%; } .pg-flap .shot :is(img, video, iframe, model-viewer) { width: 100%; height: 100%; object-fit: contain; } .pg-flap .shot figcaption { display: none; }
+.pg-flap .slat { position: absolute; left: 0; width: 100%; transform-origin: 50% 0; animation: slat 0.22s ease-in both; } @keyframes slat { from { transform: perspective(400px) rotateX(-90deg); } }
+.pg-flap footer { display: flex; justify-content: space-between; gap: 2rem; font-size: var(--small); min-height: 1.9em; } .pg-flap .end { visibility: hidden; } .pg-flap .end.on { visibility: visible; }
+@media (max-width: 700px) { .pg-flap footer { margin-bottom: 1.4rem; } .pg-flap .end { text-align: right; } }

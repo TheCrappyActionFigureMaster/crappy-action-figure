@@ -1,0 +1,18 @@
+.pg-typewriter { --lh: 26px; font: 16px/var(--lh) var(--mono); }
+.pg-typewriter > .pg-path { position: fixed; z-index: 8; left: 0; right: 0; top: 0; padding: var(--m) var(--m) 0.5rem; background: var(--paper); font-size: 0.8125rem; }
+.pg-typewriter .desk { position: fixed; inset: 0; overflow: hidden; }
+.pg-typewriter .paper { position: absolute; top: 0; left: 50%; width: 62ch; margin-left: -31ch; will-change: transform; }
+.pg-typewriter .paper > * { line-height: var(--lh); margin-top: 0; margin-bottom: 0; } .pg-typewriter .paper > * + *, .pg-typewriter .copy figure { margin-top: var(--lh); margin-bottom: 0; } .pg-typewriter .paper figure + * { margin-top: var(--lh); }
+.pg-typewriter .paper p { text-wrap: wrap; }
+.pg-typewriter .paper h1 { font-size: inherit; text-transform: uppercase; text-align: center; letter-spacing: 1ch; text-wrap: wrap; }
+.pg-typewriter .paper h1 + p { text-align: center; } .pg-typewriter .paper > h2 { margin-top: calc(var(--lh) * 2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .pg-typewriter .paper .date { margin-top: 0; }
+.pg-typewriter .paper :is(figcaption, pre, code, li) { font-size: inherit; line-height: var(--lh); margin: 0; } .pg-typewriter .paper :is(code, sup, sub) { line-height: 1; vertical-align: baseline; } .pg-typewriter .paper :is(strong, b) { font-weight: 400; text-shadow: 0.6px 0 0 currentColor; }
+.pg-typewriter .paper :is(summary, .flat) :is(strong, b) { text-shadow: none; } .pg-typewriter .paper details p { margin: 0; } .pg-typewriter .paper :lang(zh) { line-height: 1; }
+.pg-typewriter .paper figure :is(img, video, iframe, model-viewer) { width: min(100%, calc(44vh * var(--ar, 1.5))); }
+.pg-typewriter .veil { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); }
+.pg-typewriter .rest { position: absolute; right: 0; background: var(--paper); }
+.pg-typewriter .bar { position: absolute; left: 50%; width: 62ch; margin-left: -31ch; height: 1px; background: var(--ink); }
+.pg-typewriter .bar::before { content: ""; position: absolute; left: 0; right: 0; top: 1px; height: 6px; background: repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 1ch); }
+.pg-typewriter .nums { position: absolute; top: 12px; left: 0; width: 100%; font-size: 16px; } .pg-typewriter .nums span { position: absolute; color: var(--dim); line-height: 1; } .pg-typewriter .nums span { transform-origin: 0 0; transform: scale(0.75); }
+.pg-typewriter .car { position: absolute; top: 2px; width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top-width: 0; border-bottom: 9px solid var(--link); z-index: 2; }
+@media (max-width: 700px) { .pg-typewriter { font-size: 13px; --lh: 22px; } .pg-typewriter .paper, .pg-typewriter .bar { width: calc(100vw - 2 * var(--m)); margin-left: calc(-50vw + var(--m)); } .pg-typewriter .paper h1 { letter-spacing: 0.4ch; } .pg-typewriter .nums { display: none; } .pg-typewriter .bar { overflow: visible; } }

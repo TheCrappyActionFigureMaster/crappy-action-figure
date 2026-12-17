@@ -1,0 +1,13 @@
+/* PAGE 1 · COLUMN */
+.pg-column { padding: var(--m); }
+.pg-column .copy { max-width: 36rem; margin: 9vh auto 0; }
+.pg-column h1 { font-size: 2rem; line-height: 1.1; }
+.pg-column .meta { margin-top: 0.4em !important; font-size: var(--small); color: var(--dim); }
+.pg-column .copy > h1 + .meta + * { margin-top: 3rem; }
+.pg-column .copy h2 { margin-top: 2.6em; font-size: 1.25rem; }
+.pg-column .copy figure { margin-left: max(-8rem, calc((36rem - 100vw) / 2 + var(--m))); margin-right: max(-8rem, calc((36rem - 100vw) / 2 + var(--m))); }
+.pg-column .copy figure img { margin: 0 auto; }
+.pg-column .copy figcaption { max-width: 36rem; margin: 0.5em auto 0; color: var(--dim); }
+.pg-column footer { max-width: 36rem; margin: 6rem auto 2rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); font-size: var(--small); }
+.pg-column footer .pg-on { margin-top: 0.4em; }
+@media (max-width: 40rem) { .pg-column .copy figure { margin-left: 0; margin-right: 0; } }

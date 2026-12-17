@@ -24,16 +24,21 @@ ledger:
   - { name: Linux ricing, url: /linux-ricing/, kind: Project, modified: "2026-02-24T14:33", bytes: 143698 }
   - { name: Eyes Wide Shut, url: /eyeswideshut/, kind: Game, modified: "2026-02-24T14:36", bytes: 141327 }
   - { name: MidJournalist, url: /midjournalist/, kind: Game, modified: "2025-09-01T09:06", bytes: 121264 }
-  - { name: crappy action figures, url: /category/crappy-action-figure/, kind: Blog, modified: "2025-01-05T11:38", bytes: 161463 }
+  - { name: crappy action figures, url: /crappy-action-figure/, kind: Blog, modified: "2025-01-05T11:38", bytes: 161463 }
+  - { name: virtual settlements, url: /virtual-settlement/, kind: Blog, modified: "2024-09-20T12:51", bytes: 163639 }
+  - { name: weird games, url: /weird-game/, kind: Blog, modified: "2025-01-05T11:08", bytes: 156268 }
   - { name: random, url: /random/, kind: Blog, locked: true, bytes: 230609 }
-  - { name: techy, url: /category/tech/, kind: Blog, modified: "2025-01-05T11:32", bytes: 159609 }
-  - { name: weird games, url: /category/weird-game/, kind: Blog, modified: "2025-01-05T11:08", bytes: 156268 }
-  - { name: virtual settlements, url: /category/virtual-settlement/, kind: Blog, modified: "2024-09-20T12:51", bytes: 163639 }
   - { name: "GazeNoter, CHI ’25", url: "https://dl.acm.org/doi/10.1145/3706598.3714294", kind: Paper, modified: "2025-04", external: true }
   - { name: "transPAF, CHI ’23", url: "https://dl.acm.org/doi/abs/10.1145/3544548.3581092", kind: Paper, modified: "2023-04", external: true }
   - { name: About, url: /about/, kind: About, modified: "2026-05-03T09:20", bytes: 149683 }
   - { name: CV (English), url: /media/2026/02/General_CV-1.pdf, kind: About, modified: "2026-02", bytes: 39561, external: true }
   - { name: 'CV (<span lang="zh-Hant">中文</span>)', url: /media/2026/02/General_CV__Chinese_-1.pdf, kind: About, modified: "2026-02", bytes: 222690, external: true }
+
+# The guestbook in the bottom-left corner: a Chatango chat box (https://chatango.com, a free "group").
+# Make a group there and put its name here; until then the box is not shown.
+guestbook:
+  title: guestbook
+  chatango: ""
 
 contact:
   - { label: Mail, url: "mailto:thecrappyactionfiguremaster@gmail.com" }

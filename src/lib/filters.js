@@ -12,30 +12,13 @@ export function isoDate(date) {
   return new Date(date).toISOString().replace(/\.\d{3}Z$/, '+00:00');
 }
 
-/** A post's listing excerpt: its `excerpt` field, otherwise the start of its text. */
-export function excerpt(post) {
-  if (post.data.excerpt) return post.data.excerpt;
-  const text = String(post.content || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-  const words = text.split(' ');
-  // CJK text has few spaces: cut by characters instead of words
-  if (/[぀-ヿ㐀-鿿]/.test(text.slice(0, 100))) return [...text].slice(0, 80).join('');
-  return words.slice(0, 10).join(' ');
-}
-
-/** True when the excerpt was shortened (so the listing adds "…"). */
-export function excerptIsCut(post) {
-  if (post.data.excerpt) return true;
-  const text = String(post.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  return excerpt(post).length < text.length;
+/** The first `n` pictures of a page's HTML, for a listing that shows no words. */
+export function pictures(html, n) {
+  return (String(html || '').match(/<img\b[^>]*>/g) || []).slice(0, n).join('\n');
 }
 
 export function absoluteUrl(url, base) {
   return new URL(url, base).href;
-}
-
-/** Category display name from content/_data/categoryInfo.json, falling back to the slug. */
-export function categoryName(slug, categories) {
-  return categories?.[slug]?.name || slug;
 }
 
 // 150846 → "147K" (the home ledger's Size column).

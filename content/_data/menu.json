@@ -42,23 +42,19 @@
     "items": [
       {
         "label": "crappy action figures",
-        "url": "/category/crappy-action-figure/"
+        "url": "/crappy-action-figure/"
+      },
+      {
+        "label": "virtual settlements",
+        "url": "/virtual-settlement/"
+      },
+      {
+        "label": "weird games",
+        "url": "/weird-game/"
       },
       {
         "label": "random",
         "url": "/random/"
-      },
-      {
-        "label": "techy",
-        "url": "/category/tech/"
-      },
-      {
-        "label": "weird games",
-        "url": "/category/weird-game/"
-      },
-      {
-        "label": "virtual settlements",
-        "url": "/category/virtual-settlement/"
       }
     ]
   },

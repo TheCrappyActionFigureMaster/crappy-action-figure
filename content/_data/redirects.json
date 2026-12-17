@@ -1,4 +1,5 @@
 [
+  { "from": "/1341-2/", "to": "/random/" },
   { "from": "/author/nknlswmy/", "to": "/about/" },
   { "from": "/author/nknlswmy/page/2/", "to": "/about/" },
   { "from": "/author/nknlswmy/page/3/", "to": "/about/" },

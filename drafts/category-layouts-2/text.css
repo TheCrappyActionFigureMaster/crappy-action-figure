@@ -1,0 +1,30 @@
+/* TEXT — a diary (text.js). Three columns: the day, the name, its length; the words open in the name's column. */
+.pg-text { --day: 4.2em; padding: var(--m); max-width: 46rem; }
+.pg-text .pg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 2rem; }
+.pg-text .pg-head .lede { flex-basis: 100%; order: 3; }
+.pg-text .all { margin-left: auto; color: var(--link); font-size: var(--small); }
+.pg-text .list { border-top: 1px solid var(--ink); }
+.pg-text .year { padding: 1.6rem 0 0.35rem; font: 0.75rem/1 var(--mono); color: var(--dim); }
+.pg-text details { border-bottom: 1px solid var(--ink); }
+.pg-text summary { display: grid; grid-template-columns: var(--day) minmax(0, 1fr) auto; align-items: baseline; gap: 0 0.8em; padding: 0.5em 0 0.45em; background: var(--paper); }
+.pg-text summary::after { content: none; }
+.pg-text details[open] > summary::after { content: none; }
+.pg-text summary time { font-size: var(--small); font-variant-numeric: tabular-nums; }
+.pg-text summary .t { color: var(--link); }
+.pg-text summary:hover .t { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.pg-text summary .len { font-size: var(--small); color: var(--dim); }
+.pg-text details[open] > summary { position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 var(--ink); }
+.pg-text details[open] > summary .t { color: var(--ink); text-decoration: none; }
+.pg-text .body { padding: 0.9em 0 1.4em calc(var(--day) + 0.8em); }
+.pg-text .words { max-width: 34em; }
+.pg-text .words > * + * { margin-top: 0.85em; }
+.pg-text .words blockquote { padding-left: 1em; border-left: 1px solid var(--ink); }
+.pg-text .words figure img { max-height: 70svh; width: auto; }
+.pg-text .close { margin-top: 1.2em; color: var(--link); font-size: var(--small); }
+.pg-text .close::before { content: "↑ "; }
+.pg-text details.arrived > summary time { box-shadow: 0 1px 0 var(--link); }
+.pg-text .none { padding: 0.6em 0; color: var(--dim); }
+@media (max-width: 560px) {
+  .pg-text { --day: 3em; }
+  .pg-text .body { padding-left: 0; }
+}

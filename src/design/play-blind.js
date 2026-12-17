@@ -38,7 +38,7 @@
 
   var REDUCED = !!RB.reduced;
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
-  var INK = '#0a0a0a', RED = '#e2001a', PAPER = '#fff';
+  var INK = '#0a0a0a', RED = '#0000ee', PAPER = '#fff';
   var LOCKED = body.classList.contains('cafo-protected');
   var CLOCK_HTML = clock ? clock.innerHTML : '';
   var CLIP = 20 * 60 + 26;                              // the clip is 20:26 long
