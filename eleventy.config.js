@@ -44,7 +44,10 @@ export default function (eleventyConfig) {
 
   // Private post sources are gitignored but must still be built.
   eleventyConfig.setUseGitIgnore(false);
-  for (const ignore of ['node_modules/**', '_site/**', 'drafts/**', 'README.md', 'DESIGN.md', '**/README.md']) eleventyConfig.ignores.add(ignore);
+  for (const ignore of ['node_modules/**', '_site/**', 'drafts/**', 'guestbook/**', 'README.md', 'DESIGN.md', '**/README.md']) eleventyConfig.ignores.add(ignore);
+
+  // The design scripts rewrite the page in the browser, so a rebuild must reload it, not patch its HTML in place.
+  eleventyConfig.setServerOptions({ domDiff: false });
 
   // ---- static files
   eleventyConfig.addPassthroughCopy({ 'content/media': 'media' });

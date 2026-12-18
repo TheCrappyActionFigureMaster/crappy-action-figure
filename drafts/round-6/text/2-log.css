@@ -1,0 +1,10 @@
+/* TEXT 2 · LOG — mono, a graph line down the left. */
+.pg-log { --col: 42rem; }
+.pg-log .log, .pg-log .log .words { font: 0.8125rem/1.6 var(--mono); }
+.pg-log .cmd { margin: 0 0 0.8em; color: var(--dim); } .pg-log details + .cmd { margin: 0.9em 0 0; }
+.pg-log summary { display: grid; grid-template-columns: 1.2em 4.9em minmax(0, 1fr); align-items: baseline; gap: 0 0.7em; padding: 0.14em 0; }
+.pg-log .id, .pg-log .meta, .pg-log .ref { color: var(--dim); }
+.pg-log summary:hover :is(.id, .t, .ref) { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.pg-log .in { margin-left: 0.28em; padding: 0.3em 0 1.1em 1.62em; border-left: 1px solid var(--ink); }
+.pg-log .meta { margin: 0 0 0.9em; white-space: pre-wrap; } .pg-log .words { padding-left: 1.4em; }
+@media (max-width: 560px) { .pg-log .log, .pg-log .log .words { font-size: 0.75rem; } .pg-log .words { padding-left: 0; } }

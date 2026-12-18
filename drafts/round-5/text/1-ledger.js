@@ -12,7 +12,7 @@ PG.layout(function (m, stage) {
     if (y !== year) { year = y; list.appendChild(el('h2', 'year', y)); }
     var d = el('details'); d.id = p.id;
     var day = p.when ? ('0' + (p.when.getUTCMonth() + 1)).slice(-2) + '.' + ('0' + p.when.getUTCDate()).slice(-2) : '';
-    var sum = el('summary', '', [el('time', '', day), el('span', 't', p.title), el('span', 'len', p.words > 120 ? Math.max(1, Math.round(p.words / 230)) + ' min' : '')]);
+    var sum = el('summary', '', [el('time', '', day), el('span', 't', p.title)]);
     var close = el('button', 'close', 'close'); close.type = 'button';
     d.appendChild(sum); d.appendChild(el('div', 'body', [el('div', 'words', p.text.concat(p.media.map(function (b) { return b.el; }))), close]));
     list.appendChild(d);

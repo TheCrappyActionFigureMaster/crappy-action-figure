@@ -7,7 +7,7 @@ PG.layout(function (m, stage) {
   stage.appendChild(PG.path(m));
   var head = el('header', 'head', [el('h1', '', m.title), el('p', 'meta', [m.words + (m.words === 1 ? ' word' : ' words'), m.figs ? m.figs + (m.figs === 1 ? ' picture' : ' pictures') : ''].filter(Boolean).join(' · '))]);
   if (m.lede) head.appendChild(m.lede);
-  col.appendChild(head);
+  stage.appendChild(head);
   PG.runs(m).forEach(function (r) {
     if (r.fig) {
       var fig = r.fig.el, fc = fig.querySelector('figcaption'), frame = el('div', 'frame');

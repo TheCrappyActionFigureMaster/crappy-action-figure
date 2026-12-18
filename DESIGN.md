@@ -1,52 +1,31 @@
-# 11 — Brutalist, one screen
+# The design
 
-The owner's pick from the first ten, combined: the look of **05 Brutalist Elastic**, a player bar at the
-bottom of every page (first the era seek bar of **04**; now four absurd players, see below), the visible
-sorting of **07 Index of**, the rubber type of 05 made louder, and the
-string letters of the old p5 home page on every headline. Plus one hard rule: **nothing scrolls.**
+White, black, greys; Times, with small mono labels; 1px lines. Strictly minimal, a bit of an old web page, the
+cleverness in the details. Nothing fades or slides by itself: changes are hard cuts.
 
-## Layout: one screen, and nothing cut in half
+Three layers, none of which knows the others:
 
-The owner first asked for no scrolling at all; long pages were split into screens and turned like a book.
-In practice that cut paragraphs and pictures in half, so inner pages now work like this:
+    src/design/home/        the home page
+    src/design/page/        every inner page
+    src/design/plain.css    the password prompt and the 404: a path home in the corner, one small framed box
 
-- **Wide screens** (≥ 900 × 540): every page is still one screen. On the left, fixed, a side column with
-  the headline (strung), the date, and the page's **chapters** (its section headings, h1-h3, listed by
-  `design/pages.js`; the one being read is marked with →). On the right, the article, which scrolls on its
-  own between the two fixed lines. Click a chapter, or use the bar's `← 2 / 5 →` (or ← →), to jump.
-  The wheel anywhere scrolls the article; Space / Page Up / Down / Home / End work without clicking in it.
-- **Phones**: an ordinary page that scrolls between the masthead and the bar; the bar's arrows jump chapters.
-- **Contact sheet:** a post that is mostly photographs (≥ 6 pictures, under 40 words per picture) shows them
-  in narrow columns (≈ 220 px; 2 on a phone), many to a screen. Click one: the site's lightbox opens it.
+Earlier rounds are in `drafts/` (not built); `drafts/round-5/theme/` is the first design whole: stretchable type, the
+four absurd players, string headlines, the side column. `drafts/round-6/` has the layouts and home toys not chosen.
 
-The home page is one screen by composition: the statement across the top, the portrait dead centre, the
-whole site as one sortable index on the right, the ways to reach him and the copyright at the bottom centre.
+## The home page
 
-## The three interactions
+One screen on a computer by composition: the statement across the top, the portrait in the middle, the whole site as a
+tree on the right, the guestbook bottom left, contact and copyright bottom centre. An ordinary column on a phone.
 
-1. **The play button is never a play button** (`design/play.js` + `design/play-*.js/.css`). The bar at
-   the bottom of every page looks like a player stopped at the end of a clip: `▶ ───● 20:26 / 20:26`. On
-   every page load one of four is picked at random (never the same twice in a row; `?play=<name>` forces one):
-   - **jumprope** — ▶ and two invisible kids swing the timeline; the dog has to jump it (Space / click / tap).
-   - **blind** — the knob is the pull cord of a roller blind: pull it up and the page rolls up over its own
-     source code; let go and it falls back down by itself (there is no catch).
-   - **ghost** — ▶ replays *you*: a ghost cursor redoes everything you did on this page, at double speed.
-   - **statues** — ▶ starts Red Light, Green Light: while your mouse is still, one to three words at a time
-     waddle a few steps towards it and stop dead; move the mouse and whoever was walking is caught.
-2. **Visible sorting** (`design/sort.js`). The home index headers (Name / Kind / Modified / Size) and
-   "Sort by Date / Title" on archives really sort, step by step: insertion, bubble, merge and quicksort,
-   with the comparisons and moves counted (in the bar on the home page, under the list on archives) and an
-   optional `[♪]`. The headers are drawn as controls: red, underlined, ⇅; black-on-red under the hand; the
-   column in charge is a black block with ↑ or ↓. On archives the date order is the order WordPress filed
-   the posts in (password-protected posts carry no date).
-3. **Rubber type, louder** (`design/theme.js` §4). Press any big word and drag: it stretches (much further
-   than in 05), rings longer on release, and every word nearby sways from the shock. Past ~80 % of the
-   screen it trembles, then **tears**: the letters fly loose, bounce off the window edges and the bar, and
-   are reeled home on springs.
-4. **Strung headlines** (`design/strings.js`). Every page headline (and "Locked 已上鎖", and 404) is drawn as
-   vertical strings, cut from the real glyphs column by column. Sweep the mouse through it: the strings are
-   picked up, carried, and slip off and twang — the old CHIU sketch, for any text in any script. A wrong
-   password and the 404 strum them by themselves.
+- **The tree sorts** (`home/tree.js`): name by insertion sort, modified by merge sort, size by quicksort, every folder
+  at once, each step shown.
+- **The snake** (`home/snake.js`). Four small arrows under the portrait; an arrow key, a tap on one or a swipe lets it
+  out, and the whole page turns into blocks: the statement in big ones, the tree and the small print in single pixels,
+  the portrait dithered. It eats whatever it runs over, part of a letter at a time (the guestbook too), and the share
+  eaten is shown. Holding the key it is going in makes it run. Biting itself, a click or Esc: Times again,
+  with the bites cut out of it (the same ones, block for block) and the links working; the next snake goes on from there, `git restore .` mends the page.
+  A bite belongs to the thing it is in, not to a place on the screen: a row of the tree keeps its bites when the tree is sorted.
+  In the tree only ink is bitten, not the white around it: a date that turns up later where the snake has been is whole.
 
 ## Inner pages
 
@@ -60,47 +39,35 @@ There are no listing pages for projects and games: the home page and the menu li
 
 `src/design/page/page.js` reads the markup into a small model and hands it to one layout of
 `src/design/page/<folder>/N-name.js` + `.css`. Where a folder still has more than one, `?v=N` picks one, kept for the
-tab; on localhost a row of numbers and the `[` `]` keys switch.
+tab; on localhost a row of numbers and the `[` `]` keys switch. At the moment every folder has one.
 
-    text/      1 ledger     chosen. One frame round the list, hairlines between, the years as bands; small type;
-                            an open post's words close inside the frame
+    text/      1 almanac    chosen. A frame a year: its days as dots, the written ones black, its notes as lines under them
     gallery/   1 polaroid   chosen. One frame round the pictures and the words; centred, four across at most
-    photo/     1 big        large squares, nothing written       } centred, four across at most;
-               2 mat        each square in a white mat in a frame } still to choose
-               3 label      framed, with number, name, day        }
-    page/      1 tag        chosen. Every block framed alike, pictures too, a caption inside its frame, and a tag
-                            on the top line: fig. 1, 2… for pictures, § 1, 2… for words
+    photo/     1 big        chosen. Large squares, two across, nothing written
+    page/      1 port       chosen. The page stands still and runs through one frame, whose right-hand line is the scrollbar.
+                            Every block has its tag (fig. 1, § 1) on the line above it
 
 A click on a picture in a gallery or photo layout opens the viewer (page.js `viewer`): white, grown out of the
 picture, walking through the post's (or the page's) pictures. The posts in `photo` and `note` whose file names start
 with `sample-` (`placeholder: true`) are stand-ins: replace them with real ones.
 
-Once chosen, delete the other layouts and trim `LAYOUTS` in `page.js`. Earlier rounds are in `drafts/`
-(`page-layouts/`, `page-layouts-2/`, `category-layouts/`, `category-layouts-2/`; not built). The older side column
-(`pages.js`, the `?read=` variants, the WordPress stylesheets) now only serves the lock screen, or nothing.
-
-The home page has a guestbook in the bottom-left corner (`guestbook` in `content/pages/home.md`): a Chatango chat box,
-as on littlewren.neocities.org. The group is `caforg`; its id and colours come from Chatango's embed code and are
-kept in `home.md` too. With no group name the box is not shown.
+The home page has a guestbook in the bottom-left corner (`guestbook` in `content/pages/home.md`). Our own
+(`home/guest.js`): the entries, newest on top, and one line under them to sign on: a name, something to say, Enter. No
+account. The entries are kept by a small Cloudflare Worker with a D1 database, in `guestbook/` (its README says how
+to put it online, and how to take an entry out); its address goes in `home.md` as `guestbook.api`. While that is
+empty the box is a Chatango chat box instead (group `caforg`; its id and colours, from Chatango's embed code, are in
+`home.md` too): once our own is online, the Chatango lines in `home.md`, `home.njk` and `home.css` can go.
 
 ## Files
 
-    content/pages/home.md               home: statement, portrait, the ledger rows, contact links (data)
+    content/pages/home.md               home: statement, portrait, the tree's entries, contact, guestbook (data)
     src/_includes/layouts/home.njk      home markup (works without JS: an ordinary page)
+    guestbook/                          the guestbook's server: a Cloudflare Worker (not part of the build)
+    src/_includes/lock-screen.html      the password prompt (read when the server starts: restart after a change)
     src/pages/404.njk
-    src/_includes/partials/design-theme.njk   the two tags that load the layer (base layout, home, 404; lock screen has its own copy)
-    src/design/theme.css    look, the two fixed lines, home, side column and reading pane, contact sheet, lock screen
-    src/design/theme.js     masthead, bar, page repairs, rubber engine (+ tearing, shock), meter; loads the rest
-    src/design/pages.js     side column + reading pane: headline, chapters, following the reader, keys and wheel
-    src/design/play.js      picks this page's player at random and loads it
-    src/design/play-*.js    the four players (jumprope, blind, ghost, statues), each with its own .css
-    src/design/strings.js   string headlines
-    src/design/sort.js      the sorting algorithms and their player
 
 ## Known limits
 
-- Without JavaScript the site is ordinary scrolling pages (restyled), by design.
-- The 3D model on About and YouTube embeds keep their own sizes, capped at one screen.
-- Headlines smaller than 34 px stay plain type: too few strings to draw a letter.
-- Reduced motion: no tearing, no shock, no strings motion; sorting jumps instead of animating; each player has a calmer version.
-- Tested in headless Chrome at 1280×800 and 390×844 (touch emulated), not on real phones, Safari or Firefox.
+- Without JavaScript the inner pages are the plain old markup, by design.
+- Reduced motion: sorting jumps instead of animating.
+- Tested in headless Chrome at desktop and phone sizes (touch emulated), not on real phones, Safari or Firefox.

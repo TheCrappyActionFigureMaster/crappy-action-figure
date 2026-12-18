@@ -39,7 +39,7 @@
   function show(html) { return whenLoaded().then(function () { document.open(); document.write(html); document.close(); }); }
 
   var err = document.getElementById("err"), btn = document.getElementById("btn");
-  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser cannot unlock the page. 此瀏覽器不支援解密。"; btn.disabled = true; return; }
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser cannot unlock the page."; btn.disabled = true; return; }
 
   var saved = getStored();
   if (saved) {
@@ -55,8 +55,8 @@
       store(toB64(raw), document.getElementById("remember").checked);
       show(html);
     } catch (x) {
-      err.textContent = "Wrong password. 密碼錯誤。";
-      btn.disabled = false; btn.textContent = "Enter 進入";
+      err.textContent = "Wrong password.";
+      btn.disabled = false; btn.textContent = "enter";
     }
   });
 })();

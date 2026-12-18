@@ -1,0 +1,16 @@
+/* PAGE · PORT — a frame that stays, the page running through it. */
+.pg-port { position: fixed; inset: 0; box-sizing: border-box; display: grid; grid-template: auto auto minmax(0, 1fr) / var(--w); justify-content: center; padding: var(--m) var(--m) calc(var(--m) * 2); }
+.pg-port .pg-path { position: absolute; top: var(--m); left: var(--m); z-index: 5; }
+.pg-port h1 { grid-row: 2; margin: 4.2rem 0 1.1rem; }
+.pg-port .port { grid-row: 3; position: relative; min-height: 0; border: var(--line); }
+.pg-port .port { padding-top: 8px; }
+.pg-port .view { position: relative; height: 100%; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; outline: 0; }
+.pg-port .view::-webkit-scrollbar { display: none; }
+.pg-port .tag { position: absolute; z-index: 2; top: 0; left: 0.9rem; max-width: 70%; overflow: hidden; text-overflow: ellipsis; transform: translateY(-50%); padding: 0 0.45em; background: var(--paper); }
+.pg-port .thumb { position: absolute; z-index: 1; right: -3px; width: 5px; min-height: 12px; background: var(--ink); cursor: ns-resize; touch-action: none; }
+.pg-port .thumb::after { content: ""; position: absolute; inset: 0 -8px; }
+.pg-port .cell { position: relative; } .pg-port .cell:first-child > .tag { visibility: hidden; }
+.pg-port .cell + .cell { border-top: var(--line); }
+.pg-port .cell .in { padding: 1.15rem 1.25rem 1.2rem; }
+.pg-port .cell .frame { margin: var(--pad); aspect-ratio: var(--frame, 1.333); }
+.pg-port .cell figcaption { padding: 0 1.25rem 0.9em; }

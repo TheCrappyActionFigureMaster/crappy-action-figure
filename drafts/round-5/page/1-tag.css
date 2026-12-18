@@ -1,8 +1,7 @@
 /* PAGE 1 · TAG — boxed, and every frame carries a tag on its top line: fig. 1, 2, 3 for the pictures, § 1, 2, 3 for the words. */
 .pg-tag { --w: min(40rem, 100%); padding: var(--m); }
-.pg-tag .col { width: var(--w); margin: 0 auto 5rem; }
-.pg-tag .col { margin-top: 9vh; }
-.pg-tag .head { margin-bottom: 2.4rem; }
+.pg-tag :is(.col, .head) { width: var(--w); margin: 0 auto 5rem; }
+.pg-tag .head { margin-top: 9vh; margin-bottom: 2.4rem; }
 .pg-tag h1 { font-size: 2rem; line-height: 1.1; }
 .pg-tag .meta { margin-top: 0.4em; font-size: var(--small); color: var(--dim); }
 .pg-tag .head .lede { margin-top: 1rem; }

@@ -10,22 +10,13 @@ eleventyExcludeFromCollections: true
 <meta name="robots" content="noindex">
 <title>404 – {{ site.title }}</title>
 <link rel="icon" href="/assets/images/icon-32.png" sizes="32x32">
-{% include "partials/design-theme.njk" %}
+<link rel="stylesheet" href="/design/plain.css">
 </head>
-<body class="rb-404">
-<main class="rb-lost">
-  <h1>404</h1>
-  <p class="rb-lede">Page not found. <span lang="zh-Hant">找不到這個頁面。</span><br>It may have been stretched too far.</p>
-  <p class="rb-back"><a href="/">Back to home <span lang="zh-Hant">回首頁</span></a></p>
-  <noscript>
-    <ul>
-      <li><a href="/gazenoter/">GazeNoter</a></li>
-      <li><a href="/transpaf/">transPAF</a></li>
-      <li><a href="/crappy-action-figure/">crappy action figures</a></li>
-      <li><a href="/note/">notes</a></li>
-      <li><a href="/about/">About</a></li>
-    </ul>
-  </noscript>
+<body>
+<a class="home" href="/">crappy-action-figure.org</a>
+<main class="box">
+  <p class="tag">404</p>
+  <p>There is no page here.</p>
 </main>
 </body>
 </html>

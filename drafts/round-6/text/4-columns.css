@@ -1,0 +1,10 @@
+/* TEXT 4 · COLUMNS — a framed sheet, columns of 17rem with a hairline between them. */
+.pg-columns { --col: 66rem; }
+.pg-columns .sheet { margin-top: 9vh; border: 1px solid var(--ink); }
+.pg-columns h1 { padding: 1.3rem 1rem 1.1rem; text-align: center; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1; }
+.pg-columns .ears { display: flex; justify-content: space-between; margin: 0; padding: 0.45em 1.2rem; border: 1px solid var(--ink); border-width: 1px 0; font: 0.6875rem/1.3 var(--mono); }
+.pg-columns .cols { columns: 17rem 3; column-gap: 2.4rem; column-rule: 1px solid var(--rule); padding: 1.3rem 1.2rem 1.5rem; }
+.pg-columns article + article { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--ink); }
+.pg-columns h2 { font-size: 1.0625rem; line-height: 1.25; break-after: avoid; }
+.pg-columns time { display: block; margin: 0.15rem 0 0.6rem; font: 0.6875rem/1.4 var(--mono); color: var(--dim); break-after: avoid; }
+.pg-columns .words { font-size: 0.8125rem; line-height: 1.55; hyphens: auto; } .pg-columns .words p { orphans: 2; widows: 2; }

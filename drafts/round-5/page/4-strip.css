@@ -1,0 +1,50 @@
+/* PAGE 4 · STRIP — the name across the top, the frames side by side in one long strip that the wheel moves sideways; a long block of words scrolls inside its own frame. A phone scrolls the whole page. */
+.pg-strip { --w: min(40rem, 100%); padding: var(--m); }
+.pg-strip :is(.col, .head) { width: var(--w); margin: 0 auto 5rem; }
+.pg-strip .head { margin-top: 9vh; margin-bottom: 2.4rem; }
+.pg-strip h1 { font-size: 2rem; line-height: 1.1; }
+.pg-strip .meta { margin-top: 0.4em; font-size: var(--small); color: var(--dim); }
+.pg-strip .head .lede { margin-top: 1rem; }
+.pg-strip figure { margin: 0; }
+.pg-strip .frame { position: relative; aspect-ratio: var(--frame, 4 / 3); overflow: hidden; }
+/* the picture is laid over the whole frame and shrunk into it, whole and centred: never cut, whatever its shape */
+.pg-strip .frame > a { position: absolute; inset: 0; cursor: zoom-in; }
+.pg-strip .frame :is(img, video, iframe, model-viewer) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; max-height: none;
+  object-fit: contain !important; object-position: 50% 50% !important; aspect-ratio: auto !important; }
+.pg-strip figcaption { font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
+.pg-strip .run h2 { font-size: 1.1875rem; line-height: 1.25; }
+.pg-strip .run > * + * { margin-top: 0.9em; }
+.pg-strip .run h3 { font-size: 1.05em; }
+.pg-strip .run ul { list-style: "– "; padding-left: 1em; } .pg-strip .run ol { list-style: decimal; padding-left: 1.4em; }
+.pg-strip .col { counter-reset: fig sec; }
+.pg-strip .col > * + * { margin-top: 22px; }
+.pg-strip figure, .pg-strip .run { position: relative; border: 1px solid var(--ink); }
+.pg-strip figure { counter-increment: fig; }
+.pg-strip .run { counter-increment: sec; padding: 1.2rem 1.25rem 1.2rem; }
+.pg-strip figure::before, .pg-strip .run::before {
+  position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%);
+  padding: 0 0.45em; background: var(--paper); font: 0.6875rem/1.2 var(--mono); color: var(--ink);
+}
+.pg-strip figure::before { content: "fig. " counter(fig); }
+.pg-strip .run::before { content: "\00a7\2009" counter(sec); }
+.pg-strip .frame { margin: 14px; }
+.pg-strip figcaption { padding: 0.55em 1rem 0.6em; border-top: 1px solid var(--rule); }
+@media (min-width: 900px) and (min-height: 540px) {
+  html:has(.pg-strip), html:has(.pg-strip) body { height: 100%; overflow: hidden; }
+  .pg-strip { position: fixed; inset: 0; padding: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+  .pg-strip .pg-path { padding: var(--m) var(--m) 0; }
+  .pg-strip .head { width: auto; max-width: 52rem; margin: 5vh var(--m) 3vh; }
+  .pg-strip h1 { display: inline; font-size: 1.8rem; }
+  .pg-strip .meta { display: inline; margin-left: 1em; }
+  .pg-strip .head .lede { margin-top: 0.6rem; font-size: 0.9375rem; }
+  .pg-strip .col { --sh: 60vh; display: flex; align-items: flex-start; gap: 22px; width: auto; height: 100%; margin: 0; box-sizing: border-box; padding: 12px var(--m) var(--m);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; outline: 0; }
+  .pg-strip .col > * + * { margin-top: 0; }
+  .pg-strip .col::after { content: ""; flex: 0 0 1px; }
+  .pg-strip .col > * { flex: none; max-height: 100%; box-sizing: border-box; scroll-snap-align: start; scroll-margin-left: var(--m); }
+  .pg-strip figure { width: min(calc((var(--sh) - 28px - 3.4rem) * var(--frame, 1.333) + 30px), 58vw); }
+  .pg-strip figcaption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pg-strip .run { display: flex; flex-direction: column; width: min(26rem, 80vw); padding: 0; }
+  .pg-strip .run .in { min-height: 0; padding: 1.2rem 1.25rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+  .pg-strip .run .in > * + * { margin-top: 0.9em; }
+}

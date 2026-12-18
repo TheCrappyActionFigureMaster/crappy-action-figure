@@ -1,0 +1,10 @@
+/* PAGE 2 · DECK — one card in sight, the rest as lines behind it. */
+.pg-deck { --h: min(34rem, 100svh - 11.5rem); position: fixed; inset: 0; }
+.pg-deck .pg-path { position: absolute; z-index: 5; top: var(--m); left: var(--m); }
+.pg-deck .head, .pg-deck .slot { position: absolute; left: 50%; width: var(--w); transform: translateX(-50%); }
+.pg-deck .slot { top: calc(50% - var(--h) / 2 + 0.6rem); height: var(--h); background: var(--paper); cursor: e-resize; }
+.pg-deck .head { bottom: calc(50% + var(--h) / 2 + 0.6rem); display: flex; justify-content: space-between; align-items: baseline; }
+.pg-deck .slot .card { width: 100%; height: 100%; }
+.pg-deck .card[hidden] { display: none; }
+.pg-deck .slot .copy .in { height: 100%; overflow-y: auto; scrollbar-width: none; }
+@media (max-width: 700px) { .pg-deck { --w: calc(100vw - 2 * var(--m) - 1.6rem); --h: min(32rem, 100svh - 13rem); } .pg-deck .head, .pg-deck .slot { left: var(--m); transform: none; } }

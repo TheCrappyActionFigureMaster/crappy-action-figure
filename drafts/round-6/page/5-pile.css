@@ -1,0 +1,9 @@
+/* PAGE 5 · PILE — cards that stop on each other, each leaving its top edge in sight. */
+.pg-pile { --top: 8px; padding: 0 var(--m); }
+.pg-pile .pg-path { position: fixed; z-index: 70; top: var(--m); left: var(--m); }
+.pg-pile .head { position: sticky; z-index: 60; top: 0; width: var(--w); margin: 0 auto; box-sizing: border-box; padding: 64px 0 14px; display: flex; justify-content: space-between; align-items: baseline; background: var(--paper); }
+.pg-pile .pile { width: var(--w); margin: 0 auto; padding-top: 8px; }
+.pg-pile .card { position: sticky; height: var(--h); }
+.pg-pile .card > .tag { cursor: pointer; font-size: min(0.6875rem, var(--step) * 0.82) !important; }
+.pg-pile .card .in { height: 100%; overflow-y: auto; scrollbar-width: none; }
+.pg-pile .probe .card { position: relative; height: auto; } .pg-pile .probe .in { height: auto; }

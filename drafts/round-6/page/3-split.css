@@ -1,0 +1,23 @@
+/* PAGE 3 · SPLIT — pictures left, words right, two frames of one size. */
+.pg-split { position: fixed; inset: 0; box-sizing: border-box; display: grid; grid-template: auto minmax(0, 1fr) / min(84rem, 100%); justify-content: center; padding: var(--m); padding-bottom: calc(var(--m) * 2); }
+.pg-split .pg-path { position: absolute; top: var(--m); left: var(--m); z-index: 5; }
+.pg-split h1 { margin: 4.2rem 0 1.1rem; }
+.pg-split .pair { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; min-height: 0; max-height: 46rem; }
+.pg-split .pair.alone { grid-template-columns: var(--w); justify-content: center; }
+.pg-split .half { position: relative; border: var(--line); min-height: 0; }
+.pg-split .half > .tag { position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%); padding: 0 0.45em; background: var(--paper); }
+.pg-split .pics .frame { position: absolute; inset: var(--pad); }
+.pg-split .pics .frame[hidden] { display: none; }
+.pg-split .text { padding-top: 8px; }
+.pg-split .view { position: relative; height: 100%; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; outline: 0; }
+.pg-split .view::-webkit-scrollbar { display: none; }
+.pg-split .copy .in { padding: 1.15rem 1.25rem 1.2rem; }
+.pg-split .mark { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); align-items: baseline; padding: 0.5em 1.25rem 0.55em; border-top: var(--line); border-bottom: var(--line); cursor: pointer; }
+.pg-split .mark + .mark { border-top: 0; } .pg-split .mark:last-child { border-bottom: 0; }
+.pg-split .mark > :not(.tag) { grid-column: 2; } .pg-split .mark h2 { font-size: 1.0625rem; line-height: 1.35; }
+.pg-split .mark.on, .pg-split .mark.on :is(.tag, figcaption, a, summary) { background: var(--ink); color: var(--paper) !important; }
+@media (max-width: 800px) {
+  .pg-split h1 { margin: 2.6rem 0 1rem; }
+  .pg-split .pair { grid-template: minmax(0, 2fr) minmax(0, 3fr) / minmax(0, 1fr); gap: 1rem; max-height: none; }
+  .pg-split .pair.alone { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+}

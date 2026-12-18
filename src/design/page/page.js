@@ -3,8 +3,8 @@
  *   1. MODEL   a page (project, about): { title, folder, sections: [{ title, blocks }] } out of the old WordPress markup.
  *              A listing (src/pages/category.njk): { kind, title, posts: [{ title, date, media, text }], pages }.
  *   2. PARTS   what layouts share: the path (the home page's tree, as one line), figures, the reel of pictures, the way out
- *   3. LAYOUT  four folders, three layouts each, under review: page/ (a project, about), and a blog collection's
- *              type: gallery/, photo/, text/. ?v=1…3 picks one (kept for this tab, for each folder); N-name.js + .css
+ *   3. LAYOUT  four folders: page/ (a project, about), and a blog collection's type: gallery/, photo/, text/.
+ *              ?v=N picks a layout (kept for this tab, for each folder); N-name.js + .css
  *   4. SWITCH  the row of numbers that compares them, on localhost only
  *
  * A layout calls PG.layout(function (m, stage) { … }) and builds into `stage`.
@@ -14,10 +14,10 @@
   var doc = document, root = doc.documentElement;
   var CAT = doc.querySelector('main.cat'), LISTING = !!CAT, KEY = 'v', DIR = LISTING ? CAT.getAttribute('data-kind') : 'page';
   var LAYOUTS = {
-    page: ['tag'],
+    page: ['port'],
     gallery: ['polaroid'],
-    photo: ['big', 'mat', 'label'],
-    text: ['ledger']
+    photo: ['big'],
+    text: ['almanac']
   }[DIR] || ['polaroid'];
   var WPM = 230;
 
@@ -386,6 +386,42 @@
     });
     return out.filter(function (r) { return r.fig || r.title || r.els.length; });
   }
+  // The same, as the blocks a project page is made of: { el, fig, tag, title, els }. A picture keeps its caption and
+  // stands in .frame, every frame of a page in one shape (box.style --frame: the one most of its pictures have).
+  // A chapter's name with no words of its own goes to the picture after it.
+  function blocks(m, box) {
+    var out = [], held = '', figs = 0, secs = 0, ars = [];
+    function words(title, els) { secs++; out.push({ fig: false, tag: '§ ' + secs, title: title, els: (title ? [el('h2', '', title)] : []).concat(els) }); }
+    runs(m).forEach(function (r) {
+      if (!r.fig) {
+        if (held) { words(held, []); held = ''; }
+        if (r.els.length) words(r.title, r.els); else held = r.title;
+        return;
+      }
+      var fig = r.fig.el, cap = fig.querySelector('figcaption'), frame = el('div', 'frame');
+      [].slice.call(fig.childNodes).forEach(function (c) { if (c !== cap) frame.appendChild(c); });
+      fig.insertBefore(frame, cap || null);
+      if (r.fig.ar) ars.push(r.fig.ar);
+      out.push({ fig: true, tag: 'fig. ' + (++figs), title: held, el: fig, cap: cap, frame: frame, media: r.fig.media }); held = '';
+    });
+    if (held) words(held, []);
+    // a line or so right under a picture that has no caption is its caption
+    for (var i = out.length - 1; i > 0; i--) {
+      var w = out[i], f = out[i - 1];
+      if (w.fig || w.title || !f.fig || f.cap || w.els.length > 1 || w.els[0].tagName !== 'P' || w.els[0].textContent.length > 150) continue;
+      f.cap = el('figcaption', '', w.els[0]); f.el.appendChild(f.cap); out.splice(i, 1);
+    }
+    secs = 0; out.forEach(function (b) { if (!b.fig) b.tag = '§ ' + (++secs); });
+    ars.sort(function (a, b) { return a - b; });
+    if (ars.length) box.style.setProperty('--frame', Math.max(0.8, Math.min(2, ars[Math.floor(ars.length / 2)])).toFixed(3));
+    return out;
+  }
+  function tag(b, part) { return el('p', 'tag', b.tag + (part || '') + (b.fig && b.title ? '  ' + b.title : '')); }
+  // What the notes layouts share: a day written out, a post's body, its address in the location bar.
+  function two(n) { return ('0' + n).slice(-2); }
+  function ymd(p, sep) { return p.when ? [p.when.getUTCFullYear(), two(p.when.getUTCMonth() + 1), two(p.when.getUTCDate())].join(sep || '.') : ''; }
+  function body(p) { return p.text.concat(p.media.map(function (b) { return b.el; })); }
+  function mark(id) { if (history.replaceState) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); }
   function heading(s, tag) { return s.title ? el(tag || 'h2', '', s.href ? link(s.title, s.href) : s.title) : null; }
   function fill(box, s) { s.blocks.forEach(function (b) { box.appendChild(b.el); }); return box; }
   function ready(fn) {                                      // after pictures know their size
@@ -409,7 +445,7 @@
 
   window.PG = {
     el: el, link: link, text: text, path: path, onward: onward, next: next, heading: heading, fill: fill, ready: ready, clock: clock,
-    pager: pager, reel: reel, top: top, foot: foot, viewer: viewer, runs: runs, loose: loose, wheel: wheel, arrows: arrows, words: words, reduced: reduced,
+    pager: pager, reel: reel, top: top, foot: foot, viewer: viewer, runs: runs, two: two, ymd: ymd, body: body, mark: mark, blocks: blocks, tag: tag, loose: loose, wheel: wheel, arrows: arrows, words: words, reduced: reduced,
     busy: function () { return root.classList.contains('lightbox-open'); },
     layout: function (fn) {
       var old = doc.querySelector('.wp-site-blocks'), skip = doc.querySelector('.skip-link'), stage = el('div', 'pg pg-' + DIR + ' pg-' + name);
@@ -432,7 +468,7 @@
 
   /* --------------------------------------------------------------- 4. SWITCH */
 
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  if (LAYOUTS.length > 1 && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     var row = el('nav', 'pg-switch'); row.setAttribute('aria-label', 'Layouts (localhost only)');
     row.appendChild(el('span', '', DIR + ': ' + name + ' '));
     LAYOUTS.forEach(function (l, i) { var a = link(String(i + 1), '?' + KEY + '=' + (i + 1)); a.title = l; if (i + 1 === n) a.setAttribute('aria-current', 'true'); row.appendChild(a); });

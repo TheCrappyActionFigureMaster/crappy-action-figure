@@ -1,4 +1,4 @@
-/* PHOTO · squares (all three layouts share this script; the CSS sizes and frames them): every picture the same
+/* PHOTO · squares: every picture the same
    square. A click shows it whole, with its name and day, and walks on through the page. */
 PG.layout(function (m, stage) {
   'use strict';

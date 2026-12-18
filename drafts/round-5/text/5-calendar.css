@@ -1,0 +1,28 @@
+/* TEXT 5 · CALENDAR — a year of days in a frame, the written ones black; the note under it in a second frame. */
+.pg-calendar { padding: var(--m); font-size: 0.9375rem; line-height: 1.55; }
+.pg-calendar > * { box-sizing: border-box; max-width: 40rem; margin-left: auto !important; margin-right: auto !important; }
+.pg-calendar .pg-head { margin-top: 9vh; margin-bottom: 2rem; }
+.pg-calendar h1 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
+.pg-calendar .pg-head .lede { font-size: 0.875rem; }
+.pg-calendar :is(.pg-path, .pg-foot) { font-size: 0.8125rem; }
+.pg-calendar .words { font-size: 0.875rem; line-height: 1.65; }
+.pg-calendar .words > * + * { margin-top: 0.8em; }
+.pg-calendar .words h2 { font-size: 1em; font-weight: 700; }
+.pg-calendar .words blockquote { padding-left: 0.9em; border-left: 1px solid var(--rule); }
+.pg-calendar .words figure img { max-height: 60svh; width: auto; }
+.pg-calendar .tag { position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%); margin: 0; padding: 0 0.45em; background: var(--paper); font: 0.6875rem/1.2 var(--mono); color: var(--ink); white-space: nowrap; }
+.pg-calendar .cals > * + * { margin-top: 26px; }
+.pg-calendar .cal { position: relative; padding: 1.2rem 1rem 0.9rem; border: 1px solid var(--ink); }
+.pg-calendar .row { display: grid; grid-template-columns: 2.6em repeat(31, minmax(0, 1fr)); gap: 3px; align-items: center; height: 15px; }
+.pg-calendar .row + .row { margin-top: 3px; }
+.pg-calendar .mo, .pg-calendar .head .d { font: 0.625rem/1 var(--mono); color: var(--dim); }
+.pg-calendar .head { margin-bottom: 2px; }
+.pg-calendar .c { display: block; justify-self: center; width: 3px; height: 3px; background: var(--rule); }
+.pg-calendar .c.none { visibility: hidden; }
+.pg-calendar .c.on { width: 100%; max-width: 11px; height: auto; aspect-ratio: 1; padding: 0; background: var(--ink); cursor: pointer; }
+.pg-calendar .c.on:hover { outline: 1px solid var(--ink); outline-offset: 1px; }
+.pg-calendar .c.on[aria-current] { outline: 1px solid var(--ink); outline-offset: 2px; }
+.pg-calendar .box { position: relative; margin-top: 26px; min-height: 8rem; padding: 1.5rem 1.3rem 1.4rem; border: 1px solid var(--ink); }
+.pg-calendar .box h2 { font-size: 1.125rem; line-height: 1.25; margin-bottom: 0.9rem; }
+@media (max-width: 480px) { .pg-calendar .cal { padding-left: 0.6rem; padding-right: 0.6rem; } .pg-calendar .row { gap: 2px; grid-template-columns: 2.2em repeat(31, minmax(0, 1fr)); } }
+.pg-calendar .head .d { white-space: nowrap; overflow: visible; }

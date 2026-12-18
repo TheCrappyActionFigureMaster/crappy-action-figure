@@ -23,7 +23,7 @@ src/                      ← the code: how the data is turned into pages
 ├── _includes/partials/     header, menu, footer, design tags
 ├── pages/                  generated pages: blog collections (one per category, at /<slug>/), redirects, sitemap, 404
 ├── assets/                 css/, js/, fonts/, images/, vendor/  → served at /assets/…
-├── design/                 the design layer: theme.css + theme.js and the scripts they load  → served at /design/
+├── design/                 the design: home/, page/ (inner pages), plain.css (lock screen, 404)  → served at /design/
 ├── lib/                    build helpers (filters, page encryption)
 └── static/                 CNAME, .nojekyll
 

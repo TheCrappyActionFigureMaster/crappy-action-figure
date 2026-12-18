@@ -7,23 +7,22 @@
 <meta name="robots" content="noindex, nofollow">
 <title>%TITLE%</title>
 <link rel="icon" href="/assets/images/icon-32.png" sizes="32x32">
-<link rel="stylesheet" href="/assets/css/lock-screen.css">
-<link rel="stylesheet" id="design-theme-css" href="/design/theme.css">
-<script defer id="design-theme-js" src="/design/theme.js"></script>
+<link rel="stylesheet" href="/design/plain.css">
 </head>
-<body class="cafo-protected">
-<main class="card">
-  <h1>%TITLE%</h1>
-  <p>This content is password-protected. To view it, please enter the password below.<br>此文章受密碼保護，請輸入密碼。</p>
-  <form id="f">
-    <input id="pw" type="password" autocomplete="current-password" placeholder="Password 密碼" required autofocus>
-    <label class="remember"><input id="remember" type="checkbox"> Remember on this device 在這台裝置上記住</label>
-    <button id="btn" type="submit">Enter 進入</button>
+<body>
+<a class="home" href="/">crappy-action-figure.org</a>
+<main>
+  <form id="f" class="box" aria-labelledby="lock-tag">
+    <p class="tag" id="lock-tag">locked</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="password" aria-label="Password" required autofocus>
+    <div class="row">
+      <label><input id="remember" type="checkbox"> remember me</label>
+      <button id="btn" type="submit">enter</button>
+    </div>
     <p class="err" id="err" role="alert"></p>
   </form>
-  <a class="home" href="/">← Home 回首頁</a>
+  <noscript><p>JavaScript is needed to unlock this page.</p></noscript>
 </main>
-<noscript><p style="text-align:center">JavaScript is required to unlock this page. 需要啟用 JavaScript。</p></noscript>
 <script type="application/json" id="protected-page">%PAYLOAD%</script>
 <script src="/assets/js/unlock.js"></script>
 </body>

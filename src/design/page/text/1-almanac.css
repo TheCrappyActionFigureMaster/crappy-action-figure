@@ -1,0 +1,19 @@
+/* TEXT 1 · ALMANAC — one frame a year: the days on top, the lines under them. */
+.pg-almanac .year { position: relative; border: 1px solid var(--ink); }
+.pg-almanac .year + .year { margin-top: 2rem; }
+.pg-almanac .year > .tag { position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%); padding: 0 0.45em; background: var(--paper); }
+.pg-almanac .cal { padding: 1.1rem 0.9rem 0.9rem; border-bottom: 1px solid var(--ink); }
+.pg-almanac .row { display: grid; grid-template-columns: 2.6em repeat(31, minmax(0, 1fr)); gap: 3px; align-items: center; height: 11px; margin: 0; }
+.pg-almanac .row + .row { margin-top: 3px; }
+.pg-almanac .mo, .pg-almanac .d { font: 0.625rem/1 var(--mono); color: var(--dim); white-space: nowrap; }
+.pg-almanac .c { display: block; justify-self: center; width: 2px; height: 2px; background: #b4b4b4; }
+.pg-almanac .c.none { visibility: hidden; }
+.pg-almanac .c.on { width: 9px; height: 9px; padding: 0; background: var(--ink); cursor: pointer; position: relative; }
+.pg-almanac .c.on::after { content: ""; position: absolute; inset: -4px; }
+.pg-almanac .c.on:is(.lit, :hover) { outline: 1px solid var(--ink); outline-offset: 1px; }
+.pg-almanac details + details { border-top: 1px solid var(--rule); }
+.pg-almanac summary { display: grid; grid-template-columns: 3.3em minmax(0, 1fr); align-items: baseline; gap: 0 0.7em; padding: 0.45em 0.9rem 0.4em; }
+.pg-almanac summary time { font-size: 0.75rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.pg-almanac summary:is(:hover, .lit) { background: var(--ink); color: var(--paper); } .pg-almanac summary:is(:hover, .lit) time { color: var(--paper); }
+.pg-almanac .words { padding: 0.5em 0.9rem 1.1em; }
+@media (max-width: 480px) { .pg-almanac .cal { padding-left: 0.6rem; padding-right: 0.6rem; } .pg-almanac .row { gap: 1px; } .pg-almanac .c.on { width: 8px; height: 8px; } }

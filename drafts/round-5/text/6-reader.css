@@ -1,0 +1,21 @@
+/* TEXT 6 · READER — one note at a time in one frame; newer / older under it, and the arrow keys. */
+.pg-reader { padding: var(--m); font-size: 0.9375rem; line-height: 1.55; }
+.pg-reader > * { box-sizing: border-box; max-width: 36rem; margin-left: auto !important; margin-right: auto !important; }
+.pg-reader .pg-head { margin-top: 9vh; margin-bottom: 2rem; }
+.pg-reader h1 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
+.pg-reader .pg-head .lede { font-size: 0.875rem; }
+.pg-reader :is(.pg-path, .pg-foot) { font-size: 0.8125rem; }
+.pg-reader .words { font-size: 0.875rem; line-height: 1.65; }
+.pg-reader .words > * + * { margin-top: 0.8em; }
+.pg-reader .words h2 { font-size: 1em; font-weight: 700; }
+.pg-reader .words blockquote { padding-left: 0.9em; border-left: 1px solid var(--rule); }
+.pg-reader .words figure img { max-height: 60svh; width: auto; }
+.pg-reader .tag { position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%); margin: 0; padding: 0 0.45em; background: var(--paper); font: 0.6875rem/1.2 var(--mono); color: var(--ink); white-space: nowrap; }
+.pg-reader .box { position: relative; min-height: 14rem; padding: 1.5rem 1.3rem 1.5rem; border: 1px solid var(--ink); }
+.pg-reader .tag.at { left: auto; right: 0.9rem; color: var(--dim); }
+.pg-reader .box h2 { font-size: 1.125rem; line-height: 1.25; margin-bottom: 0.9rem; }
+.pg-reader .turn { display: flex; justify-content: space-between; margin-top: 0.8rem; font-size: 0.8125rem; }
+.pg-reader .turn button { color: var(--dim); }
+.pg-reader .turn button:hover { color: var(--ink); }
+.pg-reader .turn .next { margin-left: auto; }
+.pg-reader .turn [hidden] { display: none; }

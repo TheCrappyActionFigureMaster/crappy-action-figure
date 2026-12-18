@@ -1,0 +1,2 @@
+.face canvas { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 640 / 952; image-rendering: pixelated; cursor: crosshair; touch-action: none; }
+.face canvas[hidden] { display: none; }

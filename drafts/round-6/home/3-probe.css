@@ -1,0 +1,2 @@
+::highlight(probe) { background: #0a0a0a; color: #fff; }
+.probe b { display: inline-block; width: 9px; height: 9px; vertical-align: -1px; outline: 1px solid var(--ink); }

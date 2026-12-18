@@ -1,5 +1,5 @@
 /* What every inner-page layout shares: the home page's language. White, Times, one weight, 1px lines;
-   black is a statement, red is somewhere you can go. Layouts (NN-name.css) only decide where things stand. */
+   blue is only for a link inside what was written. Layouts (NN-name.css) only decide where things stand. */
 :root {
   --ink: #0a0a0a; --paper: #fff; --link: #0000ee; --dim: #767676; --rule: #d4d4d4;
   --cjk: PMingLiU, "新細明體", MingLiU, "LiSong Pro", "Songti TC", "Noto Serif TC", "Noto Serif CJK TC";
@@ -86,3 +86,30 @@ html.lightbox-open { overflow: hidden; }
 .pg-switch a[aria-current] { background: var(--ink); color: var(--paper); }
 @media (max-width: 700px) { .pg-switch { top: auto; bottom: 0; left: 0; text-align: center; padding: 4px 0; } .pg-switch span { display: none; } }
 @media print { .pg-switch { display: none; } }
+
+/* ---- a project page's blocks (page.js blocks()): how they look in any layout */
+.tag { margin: 0; font: 0.6875rem/1.2 var(--mono) !important; color: var(--ink); white-space: pre; }
+.pg-page { --line: 1px solid var(--ink); --w: min(40rem, 100vw - 2 * var(--m)); --pad: 14px; }
+.pg-page h1 { font-size: 1.375rem; line-height: 1.2; }
+.pg-page .frame { position: relative; overflow: hidden; }
+.pg-page .frame > a { position: absolute; inset: 0; cursor: zoom-in; }
+.pg-page .frame :is(img, video, iframe, model-viewer) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; max-height: none; object-fit: contain !important; object-position: 50% 50% !important; aspect-ratio: auto !important; }
+.pg-page figcaption { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
+.pg-page .copy h2 { font-size: 1.1875rem; line-height: 1.25; }
+.pg-page .copy .in > * + * { margin-top: 0.8em; }
+.pg-page .copy { font-size: 1.0625rem; line-height: 1.5; }
+.pg-page .copy ul { list-style: "– "; padding-left: 1em; } .pg-page .copy ol { list-style: decimal; padding-left: 1.4em; }
+
+/* ---- the notes (text/): what its layouts share. --col: the one centred column */
+.pg-text { --col: 36rem; padding: var(--m); font-size: 0.9375rem; line-height: 1.55; }
+html .pg-text > .pg-path { max-width: none; }
+.pg-text > * { box-sizing: border-box; max-width: var(--col); margin-left: auto !important; margin-right: auto !important; }
+.pg-text .pg-head { margin-top: 9vh; margin-bottom: 2rem; }
+.pg-text h1 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); } .pg-text .lede { font-size: 0.875rem; }
+.pg-text :is(.pg-path, .pg-foot) { font-size: 0.8125rem; }
+.pg-text .words { font-size: 0.875rem; line-height: 1.6; }
+.pg-text .words > * + * { margin-top: 0.8em; }
+.pg-text .words :is(h2, h3) { font: inherit; font-weight: 700; break-after: avoid; }
+.pg-text .words blockquote { padding-left: 0.9em; border-left: 1px solid var(--rule); }
+.pg-text .words figure img { max-height: 60svh; width: auto; }
+.pg-text summary::after, .pg-text details[open] > summary::after { content: none; }

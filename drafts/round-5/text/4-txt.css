@@ -1,0 +1,30 @@
+/* TEXT 4 · TXT — a folder of text files: one framed listing in a typewriter face; a file opens under its line. */
+.pg-txt { padding: var(--m); font-size: 0.9375rem; line-height: 1.55; }
+.pg-txt > * { box-sizing: border-box; max-width: 40rem; margin-left: auto !important; margin-right: auto !important; }
+.pg-txt .pg-head { margin-top: 9vh; margin-bottom: 2rem; }
+.pg-txt h1 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
+.pg-txt .pg-head .lede { font-size: 0.875rem; }
+.pg-txt :is(.pg-path, .pg-foot) { font-size: 0.8125rem; }
+.pg-txt .words { font-size: 0.875rem; line-height: 1.65; }
+.pg-txt .words > * + * { margin-top: 0.8em; }
+.pg-txt .words h2 { font-size: 1em; font-weight: 700; }
+.pg-txt .words blockquote { padding-left: 0.9em; border-left: 1px solid var(--rule); }
+.pg-txt .words figure img { max-height: 60svh; width: auto; }
+.pg-txt .tag { position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%); margin: 0; padding: 0 0.45em; background: var(--paper); font: 0.6875rem/1.2 var(--mono); color: var(--ink); white-space: nowrap; }
+.pg-txt .dir { border: 1px solid var(--ink); font: 0.8125rem/1.5 var(--mono); }
+.pg-txt .bar { display: flex; justify-content: space-between; padding: 0.5em 0.9em; border-bottom: 1px solid var(--ink); color: var(--dim); }
+.pg-txt summary { display: grid; grid-template-columns: 11ch minmax(0, 1fr) auto; gap: 0 1.5ch; padding: 0.35em 0.9em; }
+.pg-txt summary::after, .pg-txt details[open] > summary::after { content: none; }
+.pg-txt summary time, .pg-txt summary .s { color: var(--dim); font-variant-numeric: tabular-nums; }
+.pg-txt summary .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-txt summary:hover .n { text-decoration: underline; text-underline-offset: 0.18em; }
+.pg-txt details[open] > summary { background: var(--ink); color: var(--paper); }
+.pg-txt details[open] > summary :is(time, .s) { color: var(--paper); opacity: 0.7; }
+.pg-txt .file { padding: 0.9em 0.9em 1.2em calc(11ch + 2.4em); border-bottom: 1px dotted var(--ink); }
+.pg-txt details:last-child .file { border-bottom: 0; }
+.pg-txt .file h2 { margin-bottom: 0.8em; }
+.pg-txt .file h2::before { content: "# "; color: var(--dim); }
+.pg-txt .file .words { font: inherit; font-size: 0.8125rem; line-height: 1.65; }
+.pg-txt .file .words h2::before { content: "## "; color: var(--dim); }
+.pg-txt .file .words h2 { font-weight: 400; }
+@media (max-width: 560px) { .pg-txt summary { grid-template-columns: minmax(0, 1fr) auto; } .pg-txt summary time { grid-column: 1 / -1; font-size: 0.6875rem; } .pg-txt .file { padding-left: 0.9em; } }

@@ -1,0 +1,17 @@
+/* TEXT 3 · OPEN — every note open, each in its own frame, the day on the frame. */
+.pg-open { padding: var(--m); font-size: 0.9375rem; line-height: 1.55; }
+.pg-open > * { box-sizing: border-box; max-width: 36rem; margin-left: auto !important; margin-right: auto !important; }
+.pg-open .pg-head { margin-top: 9vh; margin-bottom: 2rem; }
+.pg-open h1 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
+.pg-open .pg-head .lede { font-size: 0.875rem; }
+.pg-open :is(.pg-path, .pg-foot) { font-size: 0.8125rem; }
+.pg-open .words { font-size: 0.875rem; line-height: 1.65; }
+.pg-open .words > * + * { margin-top: 0.8em; }
+.pg-open .words h2 { font-size: 1em; font-weight: 700; }
+.pg-open .words blockquote { padding-left: 0.9em; border-left: 1px solid var(--rule); }
+.pg-open .words figure img { max-height: 60svh; width: auto; }
+.pg-open .tag { position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%); margin: 0; padding: 0 0.45em; background: var(--paper); font: 0.6875rem/1.2 var(--mono); color: var(--ink); white-space: nowrap; }
+.pg-open .list > * + * { margin-top: 26px; }
+.pg-open .note { position: relative; padding: 1.5rem 1.3rem 1.4rem; border: 1px solid var(--ink); }
+.pg-open .note h2 { font-size: 1.125rem; line-height: 1.25; margin-bottom: 0.9rem; }
+.pg-open .note.arrived { outline: 1px solid var(--ink); outline-offset: 3px; }

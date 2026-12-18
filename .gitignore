@@ -13,3 +13,6 @@ _site/
 content/private/*.md
 !content/private/README.md
 .env
+
+# Cloudflare's local state for the guestbook (guestbook/): a test database
+.wrangler/

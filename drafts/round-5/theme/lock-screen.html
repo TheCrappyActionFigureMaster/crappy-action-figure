@@ -1,0 +1,31 @@
+<!-- Lock screen for protected pages. %LANG%, %TITLE% and %PAYLOAD% are filled in by src/lib/protect.js. -->
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>%TITLE%</title>
+<link rel="icon" href="/assets/images/icon-32.png" sizes="32x32">
+<link rel="stylesheet" href="/assets/css/lock-screen.css">
+<link rel="stylesheet" id="design-theme-css" href="/design/theme.css">
+<script defer id="design-theme-js" src="/design/theme.js"></script>
+</head>
+<body class="cafo-protected">
+<main class="card">
+  <form id="f" class="lock" aria-labelledby="lock-tag">
+    <p class="lock-tag" id="lock-tag">locked</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="password" aria-label="Password" required autofocus>
+    <div class="lock-row">
+      <label class="remember"><input id="remember" type="checkbox"> remember me</label>
+      <button id="btn" type="submit">enter</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <a class="home" href="/">&larr; home</a>
+</main>
+<noscript><p style="text-align:center">JavaScript is needed to unlock this page.</p></noscript>
+<script type="application/json" id="protected-page">%PAYLOAD%</script>
+<script src="/assets/js/unlock.js"></script>
+</body>
+</html>

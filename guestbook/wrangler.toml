@@ -1,0 +1,14 @@
+# The guestbook's Cloudflare Worker. See README.md for the commands that put it online.
+name = "guestbook"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[vars]
+# The pages that may write in the book.
+ORIGINS = "https://crappy-action-figure.org,https://www.crappy-action-figure.org,http://localhost:8080"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "guestbook"
+database_id = "5ad60d6b-10ee-4ac9-8b7d-f8a59b3baf51"

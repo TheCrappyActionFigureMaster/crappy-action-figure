@@ -11,9 +11,9 @@
 .pg-ledger .year:first-child { border-top: 0; }
 .pg-ledger details { border-top: 1px solid var(--rule); }
 .pg-ledger .year + details { border-top-color: var(--ink); border-top-style: dotted; }
-.pg-ledger summary { display: grid; grid-template-columns: var(--day) minmax(0, 1fr) auto; align-items: baseline; gap: 0 0.7em; padding: 0.45em 0.9em 0.4em; background: var(--paper); }
+.pg-ledger summary { display: grid; grid-template-columns: var(--day) minmax(0, 1fr); align-items: baseline; gap: 0 0.7em; padding: 0.45em 0.9em 0.4em; background: var(--paper); }
 .pg-ledger summary::after, .pg-ledger details[open] > summary::after { content: none; }
-.pg-ledger summary time, .pg-ledger summary .len { font-size: 0.75rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.pg-ledger summary time { font-size: 0.75rem; color: var(--dim); font-variant-numeric: tabular-nums; }
 .pg-ledger summary:hover { background: #f6f6f6; }
 .pg-ledger summary:hover .t { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .pg-ledger details[open] > summary { position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 var(--rule); }

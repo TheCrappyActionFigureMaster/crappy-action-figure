@@ -1,0 +1,49 @@
+/* PAGE 3 · SNAP — the pane, and the frames move one at a time: each stops in the middle, the one in the middle is lit and the rest fall back. A phone scrolls the whole page. */
+.pg-snap { --w: min(40rem, 100%); padding: var(--m); }
+.pg-snap :is(.col, .head) { width: var(--w); margin: 0 auto 5rem; }
+.pg-snap .head { margin-top: 9vh; margin-bottom: 2.4rem; }
+.pg-snap h1 { font-size: 2rem; line-height: 1.1; }
+.pg-snap .meta { margin-top: 0.4em; font-size: var(--small); color: var(--dim); }
+.pg-snap .head .lede { margin-top: 1rem; }
+.pg-snap figure { margin: 0; }
+.pg-snap .frame { position: relative; aspect-ratio: var(--frame, 4 / 3); overflow: hidden; }
+/* the picture is laid over the whole frame and shrunk into it, whole and centred: never cut, whatever its shape */
+.pg-snap .frame > a { position: absolute; inset: 0; cursor: zoom-in; }
+.pg-snap .frame :is(img, video, iframe, model-viewer) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; max-height: none;
+  object-fit: contain !important; object-position: 50% 50% !important; aspect-ratio: auto !important; }
+.pg-snap figcaption { font-size: 0.875rem; line-height: 1.4; color: var(--dim); }
+.pg-snap .run h2 { font-size: 1.1875rem; line-height: 1.25; }
+.pg-snap .run > * + * { margin-top: 0.9em; }
+.pg-snap .run h3 { font-size: 1.05em; }
+.pg-snap .run ul { list-style: "– "; padding-left: 1em; } .pg-snap .run ol { list-style: decimal; padding-left: 1.4em; }
+.pg-snap .col { counter-reset: fig sec; }
+.pg-snap .col > * + * { margin-top: 22px; }
+.pg-snap figure, .pg-snap .run { position: relative; border: 1px solid var(--ink); }
+.pg-snap figure { counter-increment: fig; }
+.pg-snap .run { counter-increment: sec; padding: 1.2rem 1.25rem 1.2rem; }
+.pg-snap figure::before, .pg-snap .run::before {
+  position: absolute; z-index: 1; top: 0; left: 0.9rem; transform: translateY(-50%);
+  padding: 0 0.45em; background: var(--paper); font: 0.6875rem/1.2 var(--mono); color: var(--ink);
+}
+.pg-snap figure::before { content: "fig. " counter(fig); }
+.pg-snap .run::before { content: "\00a7\2009" counter(sec); }
+.pg-snap .frame { margin: 14px; }
+.pg-snap figcaption { padding: 0.55em 1rem 0.6em; border-top: 1px solid var(--rule); }
+@media (min-width: 900px) and (min-height: 540px) {
+  html:has(.pg-snap), html:has(.pg-snap) body { height: 100%; overflow: hidden; }
+  .pg-snap { --w: min(40rem, 100vw - 30rem); position: fixed; inset: 0; padding: 0; display: grid; grid-template-columns: minmax(13rem, 1fr) var(--w) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 2.4rem; }
+  .pg-snap .pg-path { grid-column: 1 / -1; grid-row: 1; position: relative; z-index: 2; padding: var(--m) var(--m) 0; }
+  .pg-snap .head { grid-column: 1; grid-row: 2; justify-self: end; width: auto; max-width: 18rem; margin: 9vh 0 0 var(--m); }
+  .pg-snap h1 { font-size: 1.6rem; }
+  .pg-snap .head .lede { font-size: 0.9375rem; line-height: 1.45; }
+  .pg-snap .col { grid-column: 2; grid-row: 1 / 3; width: auto; height: 100svh; margin: 0; box-sizing: border-box; padding: 9vh 4px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 7vh, #000 calc(100% - 7vh), transparent); mask-image: linear-gradient(transparent, #000 7vh, #000 calc(100% - 7vh), transparent); }
+  .pg-snap .col::-webkit-scrollbar { display: none; }
+}
+@media (min-width: 900px) and (min-height: 540px) {
+  .pg-snap .col { scroll-snap-type: y mandatory; padding: 40svh 4px; }
+  .pg-snap .col > * { scroll-snap-align: center; transition: opacity 0.35s; }
+  .pg-snap .col.lit > :not(.now) { opacity: 0.18; }
+  .pg-snap .col.lit > :not(.now) a { pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-snap .col > * { transition: none; } }

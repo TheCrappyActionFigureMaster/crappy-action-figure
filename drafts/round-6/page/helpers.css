@@ -1,0 +1,12 @@
+/* a card: a frame of one size, its tag set into the top line */
+.pg-page .card { position: relative; box-sizing: border-box; border: var(--line); background: var(--paper); }
+.pg-page .card > .tag { position: absolute; z-index: 1; top: 0; left: 0.9rem; max-width: calc(100% - 2.8rem); overflow: hidden; text-overflow: ellipsis; transform: translateY(-50%); padding: 0 0.45em; background: var(--paper); }
+.pg-page .card .in { box-sizing: border-box; padding: 1.15rem 1.25rem 1.2rem; }
+.pg-page .card.pic figure { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: var(--pad) var(--pad) 0; }
+.pg-page .card.pic .frame { flex: 1 1 0; min-height: 0; margin-bottom: var(--pad); }
+.pg-page .card.pic figcaption { flex: none; max-height: 30%; overflow-y: auto; margin: 0 calc(-1 * var(--pad)); padding: 0.5em 1.25rem 0.6em; border-top: var(--line); }
+.pg-page .probe { position: absolute; visibility: hidden; left: 0; top: 0; width: var(--w); height: auto; }
+/* the page that stands still: scrolling only counts */
+html.pg-steps { scroll-snap-type: y mandatory; scrollbar-width: none; } html.pg-steps::-webkit-scrollbar { display: none; }
+.pg-track i { display: block; height: 120px; scroll-snap-align: start; scroll-snap-stop: always; } .pg-track i:last-child { height: 100vh; height: 100lvh; }
+

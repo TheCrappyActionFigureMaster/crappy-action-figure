@@ -36,10 +36,12 @@ ledger:
   - { name: CV (English), url: /media/2026/02/General_CV-1.pdf, kind: About, modified: "2026-02", bytes: 39561, external: true }
   - { name: 'CV (<span lang="zh-Hant">中文</span>)', url: /media/2026/02/General_CV__Chinese_-1.pdf, kind: About, modified: "2026-02", bytes: 222690, external: true }
 
-# The guestbook in the bottom-left corner: a Chatango chat box (https://chatango.com, a free "group").
-# Make a group there and put its name (handle) here; until then the box is not shown.
+# The guestbook in the bottom-left corner. Our own once `api` has the address of its server (guestbook/README.md says
+# how to put it online): a name, a line, no account. While `api` is empty: a Chatango chat box (https://chatango.com,
+# a free "group") with the group name below.
 guestbook:
   title: guestbook
+  api: "https://guestbook.crappy-action-figure.workers.dev"
   chatango: caforg
   # from Chatango's embed code: the box's id, and its colours (a: title bar, c/d: title text, k/l/m/q: messages and
   # input, n: message text …). Paste a new embed's "styles" here to restyle it.

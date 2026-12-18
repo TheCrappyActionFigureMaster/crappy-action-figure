@@ -1,0 +1,25 @@
+/* PAGE 4 · SPINES — a shelf of blocks, one open. --s: a spine's width, less when there are many. */
+.pg-spines { --s: min(26px, (100vw - 2 * var(--m) - 24rem) / var(--n)); --open: min(40rem, 100vw - 2 * var(--m) - var(--s) * var(--n)); --h: min(34rem, 100svh - 11rem); position: fixed; inset: 0; display: grid; place-items: center; }
+.pg-spines .pg-path { position: absolute; z-index: 5; top: var(--m); left: var(--m); }
+.pg-spines .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.7rem; }
+.pg-spines .shelf { display: flex; height: var(--h); border: var(--line); border-right: 0; }
+.pg-spines .book { display: flex; border-right: var(--line); }
+.pg-spines .spine { box-sizing: border-box; width: calc(var(--s) - 1px); height: 100%; overflow: hidden; background: var(--paper) center / cover no-repeat; display: flex; align-items: flex-start; justify-content: center; }
+.pg-spines .spine .tag { writing-mode: vertical-rl; padding: 0.5em 0; line-height: 1; background: var(--paper); margin-top: 0.4rem; max-height: 60%; overflow: hidden; }
+.pg-spines .spine.slice .tag { padding: 0.5em 0.15em; }
+.pg-spines .spine:hover .tag, .pg-spines .on .spine .tag { background: var(--ink); color: var(--paper); }
+.pg-spines .on .spine { border-right: var(--line); cursor: default; }
+.pg-spines .card { display: none; border: 0; }
+.pg-spines .on .card { display: block; width: calc(var(--open) - 1px); height: 100%; }
+.pg-spines .card > .tag { display: none; }
+.pg-spines .card .in { height: 100%; overflow-y: auto; scrollbar-width: none; }
+.pg-spines .probe { width: var(--open); max-height: var(--h); } .pg-spines .probe .card { display: block; } .pg-spines .probe .in { height: auto; }
+@media (max-width: 800px) {
+  .pg-spines { --s: min(24px, (100svh - 25rem) / var(--n)); --open: calc(100vw - 2 * var(--m)); --h: min(26rem, 100svh - 9rem - var(--s) * var(--n)); }
+  .pg-spines .shelf { display: block; width: var(--open); height: auto; border: var(--line); border-bottom: 0; box-sizing: border-box; }
+  .pg-spines .book { display: block; border-right: 0; border-bottom: var(--line); }
+  .pg-spines .spine { display: block; width: 100%; height: calc(var(--s) - 1px); }
+  .pg-spines .spine .tag, .pg-spines .spine.slice .tag { display: block; width: max-content; max-width: 80%; max-height: none; writing-mode: horizontal-tb; margin: 0 0 0 0.6rem; padding: 0 0.4em; line-height: calc(var(--s) - 1px) !important; font-size: min(0.6875rem, var(--s) * 0.72) !important; }
+  .pg-spines .on .spine { border-right: 0; border-bottom: var(--line); }
+  .pg-spines .on .card { width: 100%; height: var(--h); }
+}

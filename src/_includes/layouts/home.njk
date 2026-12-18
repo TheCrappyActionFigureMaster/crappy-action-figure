@@ -1,10 +1,7 @@
-{#- Home: a one-screen ledger (design/11-brutalist-one-screen). Everything here comes from content/pages/home.md;
-    its look and behaviour come from /design/ (src/design/theme.css + theme.js). -#}
+{#- Home: one screen. The statement on top, the portrait in the middle, the site as a tree on the right. Everything
+    here comes from content/pages/home.md; its look and behaviour from src/design/home/. -#}
 {%- macro ext(item) %}{% if item.external %} target="_blank" rel="noopener"{% endif %}{% endmacro -%}
-{#- The index is drawn one of several ways (html[data-ix], see theme.js §0 and theme.css §3): the same ledger,
-    grouped into folders by kind. -#}
 {%- set folders = [['Project', 'project'], ['Game', 'game'], ['Blog', 'blog'], ['Paper', 'publication'], ['About', 'about']] -%}
-{%- macro dir(kind) %}{% for f in folders %}{% if f[0] == kind %}{{ f[1] }}{% endif %}{% endfor %}{% endmacro -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,70 +13,54 @@
 <link rel="icon" href="/assets/images/icon-32.png" sizes="32x32">
 <link rel="icon" href="/assets/images/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/images/icon-180.png">
-{% include "partials/design-theme.njk" %}
+<link rel="stylesheet" href="/design/home/home.css">
+<script defer src="/design/home/tree.js"></script>
+<script defer src="/design/home/snake.js"></script>
+{%- if guestbook.api %}
+<script defer src="/design/home/guest.js"></script>
+{%- endif %}
 </head>
-<body class="rb-home">
+<body>
+<main>
 
-<main class="rb-stage">
+  <h1 class="say">{{ statement | safe }}</h1>
 
-  <h1 class="rb-say" data-rubber>{{ statement | safe }}</h1>
-
-  <figure class="rb-portrait">
+  <figure class="face">
     <img src="{{ portrait.src }}" width="{{ portrait.width }}" height="{{ portrait.height }}" alt="{{ portrait.alt }}">
   </figure>
 
-  <div class="rb-main">
-    <table class="rb-ix">
-      <thead>
-        <tr><th class="n" data-col="N">Name</th><th class="k" data-col="K">Category</th><th class="m" data-col="M">Modified</th><th class="s" data-col="S">Size</th></tr>
-      </thead>
-      <tbody>
-{%- for item in ledger %}
-        <tr data-m="{{ item.modified }}" data-b="{{ item.bytes }}"><td class="n"><span class="rb-dir">{{ dir(item.kind) }}/</span><a href="{{ item.url }}"{{ ext(item) }}{% if item.locked %} title="Password-protected"{% endif %}>{{ item.name | safe }}</a>{% if item.locked %}<small>(locked)</small>{% endif %}</td><td class="k">{{ item.kind }}</td><td class="m">{% if item.modified %}<time datetime="{{ item.modified | truncate(10, true, '') }}">{{ item.modified | truncate(10, true, '') }}</time>{% else %}—{% endif %}</td><td class="s">{% if item.bytes %}{{ item.bytes | kilobytes }}{% else %}—{% endif %}</td></tr>
-{%- endfor %}
-      </tbody>
-    </table>
-
-    {#- The tree sorts too (sort.js): every folder at once, each with its own algorithm run; the folders
-        themselves by their newest page / their total size (worked out in sort.js). -#}
-    <nav class="rb-tree" aria-label="Site">
-      <p class="rb-tree-sort"><span>sort</span> <button type="button" data-col="N">name</button> <button type="button" data-col="M">modified</button> <button type="button" data-col="S">size</button></p>
-      <p class="rb-tree-root">crappy-action-figure.org/</p>
-      <ul>
+  {#- Sorted by home/tree.js: every folder at once, each with its own run of the algorithm. -#}
+  <nav class="tree" aria-label="Site">
+    <p class="sort"><span>sort</span> <button type="button" data-col="N">name</button> <button type="button" data-col="M">modified</button> <button type="button" data-col="S">size</button></p>
+    <p class="root">crappy-action-figure.org/</p>
+    <ul>
 {%- for f in folders %}
-        <li class="rb-folder"><details open><summary class="n">{{ f[1] }}/</summary><ul>
+      <li><details open><summary class="n">{{ f[1] }}/</summary><ul>
 {%- for item in ledger %}{% if item.kind == f[0] %}
-          <li data-m="{{ item.modified }}" data-b="{{ item.bytes }}"><a class="n" href="{{ item.url }}"{{ ext(item) }}>{{ item.name | safe }}</a>{% if item.locked %} <small>(locked)</small>{% endif %}<span class="rb-meta m">{% if item.modified %}{{ item.modified | truncate(10, true, '') }}{% else %}—{% endif %}</span><span class="rb-meta s">{% if item.bytes %}{{ item.bytes | kilobytes }}{% else %}—{% endif %}</span></li>
+        <li data-m="{{ item.modified }}" data-b="{{ item.bytes }}"><a class="n" href="{{ item.url }}"{{ ext(item) }}>{{ item.name | safe }}</a>{% if item.locked %} <small>(locked)</small>{% endif %}<span class="meta m">{% if item.modified %}{{ item.modified | truncate(10, true, '') }}{% else %}—{% endif %}</span><span class="meta s">{% if item.bytes %}{{ item.bytes | kilobytes }}{% else %}—{% endif %}</span></li>
 {%- endif %}{% endfor %}
-        </ul></details></li>
+      </ul></details></li>
 {%- endfor %}
-      </ul>
-    </nav>
+    </ul>
+  </nav>
 
-    <nav class="rb-cols" aria-label="Site">
-{%- for f in folders %}
-      <section><h2>{{ f[0] if f[0] != 'Paper' else 'Publication' }}</h2><ul>
-{%- for item in ledger %}{% if item.kind == f[0] %}
-        <li><a href="{{ item.url }}"{{ ext(item) }}>{{ item.name | safe }}</a>{% if item.locked %} <small>(locked)</small>{% endif %}</li>
-{%- endif %}{% endfor %}
-      </ul></section>
-{%- endfor %}
-    </nav>
-  </div>
-
-  {#- The guestbook (home.md → guestbook): a framed Chatango box, black on white like the rest. Shown only once
-      a Chatango group name is filled in. -#}
-{%- if guestbook.chatango %}
-  <aside class="rb-guest" aria-label="{{ guestbook.title }}">
-    <p class="rb-guest-bar">{{ guestbook.title }}</p>
-    <div class="rb-guest-box">
+  {#- The guestbook (home.md → guestbook). With an address in `api` it is our own (guestbook/ is its server, home/guest.js
+      fills the box in); until then a framed Chatango box, if a Chatango group name is filled in. -#}
+{%- if guestbook.api %}
+  <aside class="guest own" aria-label="{{ guestbook.title }}" data-api="{{ guestbook.api }}" hidden>
+    <p>{{ guestbook.title }}</p>
+  </aside>
+{%- elif guestbook.chatango %}
+  <aside class="guest" aria-label="{{ guestbook.title }}">
+    <p>{{ guestbook.title }}</p>
+    <div class="box">
       <script id="{{ guestbook.cid }}" data-cfasync="false" async src="//st.chatango.com/js/gz/emb.js" style="width: 100%;height: 100%;">{{ { handle: guestbook.chatango, arch: "js", styles: guestbook.styles } | dump | safe }}</script>
     </div>
   </aside>
 {%- endif %}
 
-  <footer class="rb-colophon">
-    <p class="rb-contact">
+  <footer>
+    <p>
 {%- for c in contact %}
       <a href="{{ c.url }}"{{ ext(c) }}>{{ c.label }}</a>
 {%- endfor %}
@@ -88,6 +69,5 @@
   </footer>
 
 </main>
-
 </body>
 </html>

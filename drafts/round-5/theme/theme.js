@@ -915,7 +915,7 @@
   }
 
   try {
-    if (!HOME) { buildMasthead(); if (LOCK) lockScreen(); repairPage(); }
+    if (!HOME) { buildMasthead(); if (LOCK) lockScreen(); else repairPage(); }   // the lock screen has no headline: just its frame
     buildBar();
     var targets = doc.querySelectorAll(
       '[data-rubber], .rb-mast-id a, .rb-index button, .rb-index a, h1:not(.rb-title), h2.wp-block-post-title a, ' +
