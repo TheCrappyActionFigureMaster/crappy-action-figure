@@ -31,7 +31,8 @@
   line.appendChild(score); line.appendChild(undo); face.appendChild(line); cv.setAttribute('aria-hidden', 'true'); cv.hidden = true; doc.body.appendChild(cv);
 
   var U, C, W, H, food, total, eaten, body, dir, queue, owed, meals, gone = null, near, width = 0, height = 0, parts = [], timer = 0, fast = false, state = 'idle';
-  var Q = 0, holes = new Map();                            // node -> its holes, a layer each: { w, h, a, url }, in device pixels from its top left
+  var Q = 0, holes = new Map(), blink = 0;
+  var SHUT = 'details:not([open]) > :not(summary)';         // inside a folded folder: laid out still, but not on the page                            // node -> its holes, a layer each: { w, h, a, url }, in device pixels from its top left
 
   /* ---------------------------------------------------------------- 1. blocks */
 
@@ -74,7 +75,7 @@
   function type(g, box) {                                  // every letter where it stands, CSS-made ones too
     var w = doc.createTreeWalker(box, NodeFilter.SHOW_TEXT), t, r = doc.createRange();
     while ((t = w.nextNode())) {
-      if (!t.data.trim() || t.parentNode.closest('script')) continue;
+      if (!t.data.trim() || t.parentNode.closest('script, ' + SHUT)) continue;
       var css = getComputedStyle(t.parentNode), last = null, on = t.parentNode.matches('button[aria-pressed="true"]');
       g.font = css.fontStyle + ' ' + css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily; g.textBaseline = 'alphabetic';
       var up = g.measureText('x').fontBoundingBoxAscent, i = 0;
@@ -90,7 +91,7 @@
   }
   function twigs(g) {                                      // the tree's lines, as home.css draws them
     tree.querySelectorAll('li').forEach(function (li) {
-      var b = li.getBoundingClientRect(), em = parseFloat(getComputedStyle(li).fontSize); if (!b.height) return;
+      var b = li.getBoundingClientRect(), em = parseFloat(getComputedStyle(li).fontSize); if (!b.height || li.closest(SHUT)) return;
       var x = Math.round(b.left), y = Math.round(b.top), k = Math.round(b.top + em * 0.7);
       g.fillRect(x, y, 1, (li.nextElementSibling ? Math.round(b.bottom) : k + 1) - y); g.fillRect(x, k, Math.round(em), 1);
     });
@@ -112,7 +113,7 @@
     W = Math.floor(innerWidth / C); H = Math.floor(innerHeight / C); food = new Uint32Array(W * H); total = eaten = 0; parts = [];
     width = innerWidth; height = innerHeight; cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     print(say, U, function (g) { type(g, say); }, [part(say)]);
-    print(tree, 1, function (g) { type(g, tree); twigs(g); }, Array.from(tree.querySelectorAll('.sort, .root, li, .meta'), part));
+    print(tree, 1, function (g) { type(g, tree); twigs(g); }, Array.from(tree.querySelectorAll('.sort, .root, li, .meta')).filter(function (n) { return !n.closest(SHUT); }).map(part));
     print(foot, 1, function (g) { type(g, foot); }, [part(foot)]);
     portrait(part(img));
     if (guest) {
@@ -199,7 +200,7 @@
   }
   function end(now) {
     clearTimeout(timer); state = 'over'; fast = false; var n = 0; if (now) return ruins();
-    var t = setInterval(function () { n++; body.forEach(function (c) { square(c, n % 2 === 0); }); if (n === 6) { clearInterval(t); ruins(); } }, 110);
+    blink = setInterval(function () { n++; body.forEach(function (c) { square(c, n % 2 === 0); }); if (n === 6) { clearInterval(blink); ruins(); } }, 110);
   }
   function ruins() {
     near = new Uint8Array(W * H);                          // the squares next to an eaten one: only there can a pixel lose its block
@@ -218,12 +219,16 @@
   cv.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; });
   cv.addEventListener('pointerup', function (e) {          // a swipe steers, a tap ends it
     if (!down) return; var x = e.clientX - down[0], y = e.clientY - down[1]; down = null;
-    if (Math.max(Math.abs(x), Math.abs(y)) < 18) { if (state === 'run') end(true); }
+    if (Math.max(Math.abs(x), Math.abs(y)) < 18) { if (state === 'run') { end(true); swallow(); } }
     else turn(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'ArrowRight' : 'ArrowLeft') : (y > 0 ? 'ArrowDown' : 'ArrowUp'));
   });
+  function swallow() {                                     // the canvas is gone before the tap's click: it must not open what was under it
+    var f = function (e) { e.preventDefault(); e.stopPropagation(); };
+    doc.addEventListener('click', f, true); setTimeout(function () { doc.removeEventListener('click', f, true); }, 450);
+  }
   addEventListener('resize', function () {                 // another layout: the bites would be in the wrong places
     if (!gone || (innerWidth === width && Math.abs(innerHeight - height) < (innerWidth < 900 ? 160 : 1))) return;
-    if (state !== 'idle') { clearTimeout(timer); state = 'idle'; root.classList.remove('blocks'); } restore();
+    if (state !== 'idle') { clearTimeout(timer); clearInterval(blink); state = 'idle'; root.classList.remove('blocks'); cv.hidden = true; } restore();
   });
   doc.addEventListener('visibilitychange', function () { if (state === 'run') { if (doc.hidden) clearTimeout(timer); else beat(); } });
 })();

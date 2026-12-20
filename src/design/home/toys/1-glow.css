@@ -1,0 +1,12 @@
+/* 1-glow: the lights go out, the pointer is a torch (1-glow.js). At rest: nothing at all. */
+
+/* the light out: the page turns into its exact negative (every colour of the house, inverted), and a black sheet of dots
+   goes over it, with a hole where the torch is. */
+html.toy-glow.t-glow-dark { --ink: #f5f5f5; --paper: #000; --dim: #898989; --rule: #2b2b2b; -webkit-user-select: none; user-select: none;
+  filter: grayscale(1); }   /* 1-bit has no colour: not the photo's, not the fringes of type smoothed for a colour screen */
+html.toy-glow.t-glow-dark .face img { filter: contrast(1.4); }   /* the photo stays a photo: the torch finds the boy in his white shirt */
+html.toy-glow.t-glow-dark, html.toy-glow.t-glow-dark * { touch-action: none; }   /* a finger is the torch; a tap puts the light on */
+
+.t-glow { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+.t-glow[hidden] { display: none; }
+html.blocks .t-glow { visibility: hidden; }
