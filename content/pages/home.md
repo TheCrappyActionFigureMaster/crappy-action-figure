@@ -33,8 +33,8 @@ ledger:
   - { name: "GazeNoter, CHI ’25", url: "https://dl.acm.org/doi/10.1145/3706598.3714294", kind: Paper, modified: "2025-04", external: true }
   - { name: "transPAF, CHI ’23", url: "https://dl.acm.org/doi/abs/10.1145/3544548.3581092", kind: Paper, modified: "2023-04", external: true }
   - { name: About, url: /about/, kind: About, modified: "2026-05-03T09:20", bytes: 149683 }
-  - { name: CV (English), url: /media/2026/02/General_CV-1.pdf, kind: About, modified: "2026-02", bytes: 39561, external: true }
-  - { name: 'CV (<span lang="zh-Hant">中文</span>)', url: /media/2026/02/General_CV__Chinese_-1.pdf, kind: About, modified: "2026-02", bytes: 222690, external: true }
+  - { name: CV (English), url: /media/2026/02/General_CV-1.pdf, kind: About, modified: "2026-12", bytes: 39275, external: true }
+  - { name: 'CV (<span lang="zh-Hant">中文</span>)', url: /media/2026/02/General_CV__Chinese_-1.pdf, kind: About, modified: "2026-12", bytes: 223640, external: true }
 
 # The guestbook in the bottom-left corner. Our own once `api` has the address of its server (guestbook/README.md says
 # how to put it online): a name, a line, no account. While `api` is empty: a Chatango chat box (https://chatango.com,
