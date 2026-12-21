@@ -19,10 +19,8 @@
 {%- if guestbook.api %}
 <script defer src="/design/home/guest.js"></script>
 {%- endif %}
-{#- Toys under review (DESIGN.md): only in the preview of `npm start`, never on the site. -#}
-{%- if eleventy.env.runMode == "serve" %}
+{#- One toy a visit, drawn at random, beside the snake (DESIGN.md). -#}
 <script defer src="/design/home/toys.js"></script>
-{%- endif %}
 </head>
 <body>
 <main>

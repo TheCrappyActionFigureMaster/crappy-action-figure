@@ -21,11 +21,16 @@ tree on the right, the guestbook bottom left, contact and copyright bottom centr
   at once, each step shown.
 - **The snake** (`home/snake.js`). Four small arrows under the portrait; an arrow key, a tap on one or a swipe lets it
   out, and the whole page turns into blocks: the statement in big ones, the tree and the small print in single pixels,
-  the portrait dithered. It eats whatever it runs over, part of a letter at a time (the guestbook too), and the share
-  eaten is shown. Holding the key it is going in makes it run. Biting itself, a click or Esc: Times again,
-  with the bites cut out of it (the same ones, block for block) and the links working; the next snake goes on from there, `git restore .` mends the page.
+  the portrait dithered. It eats whatever it runs over, part of a letter at a time (the guestbook too), and every bite
+  with ink in it grows it one block, wearing that bite in negative. Holding the key it is going in makes it run. Biting
+  itself, a click or Esc: Times again, with the bites cut out of it (the same ones, block for block) and the links
+  working; the next snake goes on from there, and a new visit has the page whole. Nothing is said under the portrait.
   A bite belongs to the thing it is in, not to a place on the screen: a row of the tree keeps its bites when the tree is sorted.
   In the tree only ink is bitten, not the white around it: a date that turns up later where the snake has been is whole.
+- **One toy a visit** (`home/toys.js`, `home/toys/`), drawn at random, beside the snake: **glow** (a click on bare
+  paper and the lights go out; the pointer is a torch), **balloon** (every click pumps the pointer up; the fifteenth
+  pops it), **copier** (a click on bare paper photocopies the page, and the boy writes back from 2002). Nothing shows
+  until it is clicked. When the snake starts, the toy puts the page back first. `?toy=N` fixes one (0: none).
 
 ## Inner pages
 

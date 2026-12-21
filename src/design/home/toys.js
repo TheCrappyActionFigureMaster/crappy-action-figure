@@ -1,8 +1,8 @@
-/* toys.js — small interactions and other layouts for the home page, under review, to stand beside the snake. Only
- * `npm start` loads this file (home.njk): the site itself does not. Each load draws one play at random: the snake or
- * one of the toys (with a toy on, the snake is off). ?toy=N fixes toy N (0: the snake), ?layout=N layout N (0 is none,
- * the page as it is). The rows in the bottom right corner flip through them, and so do the keys [ ] (toys) and { }
- * (layouts).
+/* toys.js — one small toy for the home page, beside the snake. Each load draws one of the toys at random; the snake
+ * is always there too (its arrows, an arrow key, a swipe). They never meet: when the snake starts, the toy puts the
+ * page back first (h.snake), and while it runs the toy keeps still (h.snaking). ?toy=N fixes toy N (0: none, the snake
+ * alone), ?layout=N layout N (0 is none, the page as it is). On localhost the rows in the bottom right corner flip
+ * through them, and so do the keys [ ] (toys) and { } (layouts).
  *
  * A layout is layouts/N-name.css + layouts/N-name.js; <html> gets the class layout-name. It moves the page's own
  * parts with CSS and never replaces them; its script may only add decoration. Where it fits one screen with nothing
@@ -96,26 +96,18 @@
   }
   window.HOME = { raster: raster };
 
-  function pick(key, list) {                                // ?key=N; without it a new draw on every load. 0: none (the snake)
-    var q = new RegExp('[?&]' + key + '=(\\d+)').exec(location.search), k = q ? +q[1] : Math.floor(Math.random() * (list.length + 1));
+  function pick(key, list) {                                // ?key=N; without it a new draw on every load, never none. 0: none
+    var q = new RegExp('[?&]' + key + '=(\\d+)').exec(location.search), k = q ? +q[1] : 1 + Math.floor(Math.random() * list.length);
     return k >= 1 && k <= list.length ? k : 0;
   }
   var n = pick('toy', TOYS), name = n ? TOYS[n - 1] : '', m = pick('layout', LAYOUTS), layout = m ? LAYOUTS[m - 1] : '';
-  // One play a visit: the snake, or one of the toys. With a toy on, the snake's four arrows are hidden (their place under
-  // the photo is kept, so nothing moves) and the arrow keys are only keys again.
-  if (n) {
-    addEventListener('keydown', function (e) { if (/^Arrow/.test(e.key)) e.stopImmediatePropagation(); }, true);   // before snake.js hears it (on document)
-    doc.head.appendChild(el('style', '', 'html.toy-on .line > button { visibility: hidden; }'));
-    root.classList.add('toy-on');
-  }
-
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {           // the rows: which is on, and the others
     var css = el('style', '', '.toy-switch { position: fixed; right: 6px; bottom: 4px; z-index: 90; font: 11px/16px "Courier New", Courier, monospace; color: #767676; white-space: pre; text-align: right; background: #fff; }' +
       ' .toy-switch a { padding: 0 3px; } .toy-switch a[aria-current] { background: #0a0a0a; color: #fff; } .blocks .toy-switch { visibility: hidden; }');
     var nav = el('nav', 'toy-switch');
     [['layout', LAYOUTS, m, layout], ['toy', TOYS, n, name]].filter(function (r) { return r[1].length; }).forEach(function (r) {
-      var row = el('div', '', r[0] + ' ' + (r[3] || (r[0] === 'toy' ? 'snake' : 'none')) + '  ');
-      [''].concat(r[1]).forEach(function (t, i) { var a = el('a', '', String(i)); a.href = '?' + r[0] + '=' + i; a.title = t || (r[0] === 'toy' ? 'the snake' : 'none: the page as it is'); if (i === r[2]) a.setAttribute('aria-current', 'true'); row.appendChild(a); });
+      var row = el('div', '', r[0] + ' ' + (r[3] || ('none')) + '  ');
+      [''].concat(r[1]).forEach(function (t, i) { var a = el('a', '', String(i)); a.href = '?' + r[0] + '=' + i; a.title = t || (r[0] === 'toy' ? 'none: the snake alone' : 'none: the page as it is'); if (i === r[2]) a.setAttribute('aria-current', 'true'); row.appendChild(a); });
       nav.appendChild(row);
     });
     doc.head.appendChild(css); doc.body.appendChild(nav);
