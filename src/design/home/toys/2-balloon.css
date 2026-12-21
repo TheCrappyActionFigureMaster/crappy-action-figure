@@ -1,0 +1,16 @@
+/* 2-balloon: the pointer, pumped up until it pops (2-balloon.js). At rest: nothing at all. */
+
+/* the balloon: 1 bit, one dot a CSS pixel, never smoothed; it follows the pointer by transform, and lets it through */
+.t-bl { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; will-change: transform; }
+.t-bl.t-bl-page { position: absolute; }   /* on a phone it stays on the page where the finger tied it */
+/* the burst and the shreds: the window, only while they fly */
+.t-bl-sky { position: fixed; left: 0; top: 0; z-index: 96; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+.t-bl[hidden], .t-bl-sky[hidden] { display: none; }
+html.blocks .t-bl, html.blocks .t-bl-sky { visibility: hidden; }
+
+/* while it is up, the real pointer is nowhere: it is the balloon */
+html.toy-balloon.t-bl-up, html.toy-balloon.t-bl-up * { cursor: none !important; }
+
+/* a finger pumping: no double-tap zoom, no selection, no callout */
+html.toy-balloon.t-bl-touch, html.toy-balloon.t-bl-touch * { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+html.toy-balloon.t-bl-touch input, html.toy-balloon.t-bl-touch textarea { -webkit-user-select: text; user-select: text; }

@@ -17,7 +17,6 @@
  *   h.reduced h.coarse     prefers-reduced-motion; a touch device
  *   h.wide()               does the page fit one screen, with nothing to scroll (the layout says)
  *   h.layout               the layout's name, '' for the page as it is
- *   h.under                an empty line of 11px mono right under the snake's arrows: where a toy puts its few characters
  *   h.snake(fn)            fn(true) just BEFORE the snake starts (put the page back: it measures it next), fn(false)
  *                          when its game is over;  h.snaking()  is it running now
  *   h.store(key[, value])  JSON in localStorage, under the toy's name
@@ -27,7 +26,7 @@
  */
 (function () {
   'use strict';
-  var TOYS = ['glow', 'loose-cursor', 'copier'],   // kept from round 3 (2026-12-20); the other 27 were dropped
+  var TOYS = ['glow', 'balloon', 'copier'],        // kept from round 3 (2026-12-20); the other 27 were dropped. 2 was the loose cursor
     LAYOUTS = [];                                         // layouts were tried in round 2 and dropped (2026-12-20)
   var doc = document, root = doc.documentElement, $ = function (s) { return doc.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(doc.querySelectorAll(s)); };
   function el(tag, cls, kids) {
@@ -151,11 +150,8 @@
     }, true);
     if (line) line.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && /^Snake/.test(b.getAttribute('aria-label') || '') && !root.classList.contains('blocks')) soon(); }, true);
     new MutationObserver(function () { tell(root.classList.contains('blocks')); }).observe(root, { attributes: true, attributeFilter: ['class'] });
-    var under = el('div', 'toy-under'); if (line) line.appendChild(under);
-    doc.head.appendChild(el('style', '', '.toy-under { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; width: max-content; max-width: 92vw; font: 0.6875rem/16px var(--mono); white-space: pre; text-align: center; }' +
-      ' .toy-under:empty { display: none; } .blocks .toy-under { visibility: hidden; }'));
     var h = {
-      name: name, el: el, $: $, $$: $$, main: $('main'), say: $('.say'), face: $('.face'), img: $('.face img'), line: line, under: under, tree: tree, foot: $('footer'), guest: $('.guest'), entries: entries,
+      name: name, el: el, $: $, $$: $$, main: $('main'), say: $('.say'), face: $('.face'), img: $('.face img'), line: line, tree: tree, foot: $('footer'), guest: $('.guest'), entries: entries,
       reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, coarse: matchMedia('(pointer: coarse)').matches,
       wide: function () { return getComputedStyle(root).getPropertyValue('--one-screen').trim() === '1'; }, layout: layout,
       snake: function (fn) { watchers.push(fn); }, snaking: function () { return root.classList.contains('blocks'); },

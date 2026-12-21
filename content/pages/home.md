@@ -12,7 +12,7 @@ portrait:
   src: /media/portrait.jpg
   width: 640
   height: 952
-  alt: "Shih Kang Chiu as a boy in 2002, standing at a blackboard that reads 自我介紹 (self-introduction)."
+  alt: "Shih Kang Chiu as a boy."
 
 # The ledger on the right. modified: date shown (blank = "—"); bytes: size shown (blank = "—").
 # external: opens in a new tab. locked: password-protected.

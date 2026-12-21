@@ -2,9 +2,14 @@
  * photocopier. A lamp sweeps down the window, and behind it the page comes out as a harsh 1-bit photocopy: the type gone
  * jagged, the boy a black and white cutout, a black edge down the side where the lid was not shut. The pointer is copied
  * too, as it was when the lamp went over it: hold still and it is a sharp arrow, move and it is a worm. Click the copy
- * (or copy it) and it is copied again, a generation worse each time. A double click, or 'original', and the page is
- * back. On a phone: tap bare paper to copy, tap the copy to copy it again, double-tap to go back; a finger on the glass
- * while the lamp passes is copied as a black fingertip (or hold a finger still on bare paper: that copies too).
+ * (or copy it) and it is copied again, a generation worse each time. A double click and the page is back. On a phone:
+ * tap bare paper to copy, tap the copy to copy it again, double-tap to go back; a finger on the glass while the lamp
+ * passes is copied as a black fingertip (or hold a finger still on bare paper: that copies too).
+ *   And the boy writes back, from 2002. On every copy he has written a short line in his child's hand, in toner, on the
+ * empty paper near his photo, to whoever is copying him in their own year, once the lamp has gone: "it is 2002 here.
+ * is it 2026 there?" The older lines are copied along, a generation worse each time. Copy after copy he turns around (copy 3), fades (6, 7), and is gone (8): the
+ * bell rang. A double click brings him back. All of it is toner on the copy (1 bit, never text on the page), and it
+ * rots when copied like the rest. The words are the one thing a toy prints: they exist only inside the copy.
  *
  *   1. the press   a click on bare paper (h.blank: no word, link, control or picture under it), held back 280 ms in
  *                  case it is the first of a double click (which then goes back to the original instead); while a
@@ -22,10 +27,24 @@
  *                  fingertip on a phone. Still, it is one sharp arrow; wiggled, a worm; carried down, a tail. The lamp
  *                  shows the page in negative, like the light seen through the glass. Under the lid the page takes no
  *                  clicks (a double click still goes back).
- *   5. the tray    the copy lies on the page (it scrolls with it). A click on it copies it again; a double click, or
- *                  'original', takes it away; a click on a link or a control takes it away and does what it would do.
- *                  While it lies there no word is selected and a double tap does not zoom. The clipboard gets the page
- *                  as text, signed with the copy's number. A new visit starts from the original.
+ *   5. the tray    the copy lies on the page (it scrolls with it). A click on it copies it again; a double click takes
+ *                  it away; a click on a link or a control takes it away and does what it would do. While it lies there
+ *                  no word is selected and a double tap does not zoom. The clipboard gets the page as text, signed with
+ *                  his newest line (or the copy's number). A new visit starts from the original.
+ *   6. the hand    the photo's board (the top rows that came out at least 85 % black; at most 30 % of the photo, at
+ *                  least 22 px) is found on the first copy of a run and followed as each copy lands 1 px down and to
+ *                  the right: the photo below it is what turns and fades. The line itself goes on empty paper: CHALK
+ *                  below, 2 dots a CSS px where there is room, else 1; the place with room (16 px of paper all round,
+ *                  nothing of the page or of older lines under it) that is nearest the photo; a little crooked,
+ *                  climbing, skipping, with dust under it; stamped after the lamp is gone (at once under reduced
+ *                  motion). No room anywhere: no line, but the story still moves on.
+ *   7. the story   one step a copy, every line his 2002 against the visitor's now: 1 the year (or the hour, if it is
+ *                  late; or, back again, that it is still 2002 here), 2 the years between (or the days since the last
+ *                  visit), 3 the photo turns round, the visitor's clock, 4 5 their world, 6 7 he fades, reading the
+ *                  page about himself, 8 he is gone, 9 how to bring him back, 10 11 goodbye; then nothing new. The
+ *                  last visit is kept in h.store('copier'): { t, n copies, g deepest }.
+ *   Review (localhost only): ?copies=N the first press makes N copies at once; ?clock=02:30 the visitor's clock;
+ *   ?last=3d or ?last=5h a last visit that long ago; ?minutes=12 time already on the page.
  */
 HOME.toy(function (h) {
   'use strict';
@@ -33,7 +52,7 @@ HOME.toy(function (h) {
   var col = function (v, d) { var s = css.getPropertyValue(v).trim() || d, m = /^#?(\w)(\w)(\w)$/.exec(s); if (m) s = m[1] + m[1] + m[2] + m[2] + m[3] + m[3]; var n = parseInt(s.replace('#', ''), 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
   var INK = col('--ink', '#0a0a0a'), PAPER = col('--paper', '#fff');
   var SPEED = 600, STEP = 4, LAMP = 14, HOLD = 700, DBL = 280, BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  var CONTROL = 'a, button, input, textarea, select, label, summary, [contenteditable], [tabindex], iframe, .toy-switch, .t-copier-tag';
+  var CONTROL = 'a, button, input, textarea, select, label, summary, [contenteditable], [tabindex], iframe, .toy-switch';
   // The pointers as a 1-bit screen draws them: # ink, . paper, the rest clear; and where the hot spot is.
   var CURSOR = {
     arrow: [0, 0, ['#', '##', '#.#', '#..#', '#...#', '#....#', '#.....#', '#......#', '#.......#', '#........#', '#.........#',
@@ -44,10 +63,49 @@ HOME.toy(function (h) {
     text: [3, 8, [' ## ## ', '   #   ', '   #   ', '   #   ', '   #   ', '   #   ', '   #   ', '   #   ', '   #   ', '   #   ', '   #   ',
       '   #   ', '   #   ', '   #   ', '   #   ', ' ## ## ']]
   };
+  // The boy's chalk: a child's hand, one dot a pixel. A cell 5 x 9: rows 0-1 ascenders, 2-6 the x-height, 7-8 below.
+  var CHALK = {
+    a: ['', '', '.##.', '...#', '.###', '#..#', '.###'],          b: ['#...', '#...', '###.', '#..#', '#..#', '#..#', '###.'],
+    c: ['', '', '.###', '#...', '#...', '#...', '.###'],          d: ['...#', '...#', '.###', '#..#', '#..#', '#..#', '.###'],
+    e: ['', '', '.##.', '#..#', '####', '#...', '.###'],          f: ['.##', '#..', '###', '#..', '#..', '#..', '#..'],
+    g: ['', '', '.###', '#..#', '#..#', '#..#', '.###', '...#', '###.'],
+    h: ['#...', '#...', '###.', '#..#', '#..#', '#..#', '#..#'],  i: ['#', '', '#', '#', '#', '#', '#'],
+    j: ['.#', '', '.#', '.#', '.#', '.#', '.#', '.#', '#.'],      k: ['#...', '#...', '#..#', '#.#.', '##..', '#.#.', '#..#'],
+    l: ['#', '#', '#', '#', '#', '#', '#'],                       m: ['', '', '##.#.', '#.#.#', '#.#.#', '#.#.#', '#.#.#'],
+    n: ['', '', '###.', '#..#', '#..#', '#..#', '#..#'],          o: ['', '', '.##.', '#..#', '#..#', '#..#', '.##.'],
+    p: ['', '', '###.', '#..#', '#..#', '#..#', '###.', '#...', '#...'],
+    q: ['', '', '.###', '#..#', '#..#', '#..#', '.###', '...#', '...#'],
+    r: ['', '', '#.##', '##..', '#...', '#...', '#...'],          s: ['', '', '.###', '#...', '.##.', '...#', '###.'],
+    t: ['', '#..', '###', '#..', '#..', '#..', '.##'],            u: ['', '', '#..#', '#..#', '#..#', '#..#', '.###'],
+    v: ['', '', '#.#', '#.#', '#.#', '#.#', '.#.'],               w: ['', '', '#...#', '#...#', '#.#.#', '#.#.#', '.#.#.'],
+    x: ['', '', '#..#', '#..#', '.##.', '#..#', '#..#'],          y: ['', '', '#..#', '#..#', '#..#', '#..#', '.###', '...#', '###.'],
+    z: ['', '', '####', '...#', '.##.', '#...', '####'],
+    0: ['.##.', '#..#', '#..#', '#..#', '#..#', '#..#', '.##.'],  1: ['.#.', '##.', '.#.', '.#.', '.#.', '.#.', '###'],
+    2: ['.##.', '#..#', '...#', '..#.', '.#..', '#...', '####'],  3: ['###.', '...#', '...#', '.##.', '...#', '...#', '###.'],
+    4: ['#..#', '#..#', '#..#', '####', '...#', '...#', '...#'],  5: ['####', '#...', '###.', '...#', '...#', '#..#', '.##.'],
+    6: ['..#.', '.#..', '#...', '###.', '#..#', '#..#', '.##.'],  7: ['####', '...#', '..#.', '..#.', '.#..', '.#..', '.#..'],
+    8: ['.##.', '#..#', '#..#', '.##.', '#..#', '#..#', '.##.'],  9: ['.##.', '#..#', '#..#', '.###', '...#', '...#', '.##.'],
+    '.': ['', '', '', '', '', '', '#'],                           ',': ['', '', '', '', '', '', '.#', '#.'],
+    '?': ['.##.', '#..#', '...#', '..#.', '.#..', '', '.#..'],    "'": ['#', '#'],
+    ':': ['', '', '', '#', '', '', '#']
+  };
 
   var DRUM = 0.12 + Math.random() * 0.76;                 // where this visit's copier has its scratch, across the window
   var gen = 0, sheet = null, run = null, raf = 0, pt = null, trail = [], pending = 0, wait = 0, last = null, hold = null, eatDown = false, eatUntil = 0, down = null, size = [innerWidth, innerHeight];
   function now() { return performance.now(); }
+  // The story: its step (it moves on only when the board was on the glass), the runs back to the original this visit and
+  // how deep the last one went, the board (fractions of the photo, found once a run), what he wrote last, the scratch.
+  var step = 0, runs = 0, lastRunMax = 0, board = null, said = '', copies = 0, deepest = 0, scr = null, loadT = now(), prev = null, burst = 0;
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function q(k) { var m = LOCAL && new RegExp('[?&]' + k + '=([^&]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
+  try { prev = h.store('copier'); if (!prev || typeof prev.t !== 'number') prev = null; } catch (e) { prev = null; }
+  (function () {                                           // the review shortcuts
+    var m = /^(\d+)([dh])$/.exec(q('last') || ''); if (m) prev = { t: Date.now() - m[1] * (m[2] === 'd' ? 864e5 : 36e5), n: 1, g: 1 };
+    if (/^\d+$/.test(q('minutes') || '')) loadT = now() - q('minutes') * 60000;
+    burst = Math.max(0, Math.min(60, parseInt(q('copies'), 10) || 0));
+  })();
+  function clock() { var d = new Date(), m = /^(\d{1,2}):(\d{2})$/.exec(q('clock') || ''); if (m) d.setHours(+m[1], +m[2]); return d; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
 
   /* ---------------------------------------------------------------- 1. the press */
 
@@ -174,7 +232,7 @@ HOME.toy(function (h) {
 
   /* ---------------------------------------------------------------- 3. the drum */
 
-  function develop(G) {
+  function develop(G, drift) {                             // drift(B): what happens to the photo on this copy, before the specks
     var W = G.W, H = G.H, d = G.d, B = new Uint8Array(W * H), cov = G.cov, pic = G.pic, lo = 0, hi = 1, x, y, i, v, t, f = toner(W, H);
     if (pic) {                                             // the photo's levels, from 2 % to 98 %, where it is not under the last copy
       var hist = new Uint32Array(256), n = 0, a = 0;
@@ -191,12 +249,14 @@ HOME.toy(function (h) {
       else { v = d[i]; t = 0.36 + f[sy * W + sx]; }
       if (v > t) B[y * W + x] = 1;
     }
+    if (drift) drift(B);
     for (i = Math.round(W * H * 0.00012); i > 0; i--) {    // toner specks, some of two or four dots
       var k = Math.floor(Math.random() * W * H), s = Math.random();
       B[k] = 1; if (s < 0.4 && k % W < W - 1) B[k + 1] = 1; if (s < 0.15 && k + W + 1 < B.length) B[k + W] = B[k + W + 1] = 1;
     }
     x = Math.round(DRUM * W); var on = Math.random() < 0.5, len = 0;   // the scratch on the drum: the same place on every copy
-    for (y = 0; y < H; y++) { if (--len < 0) { on = !on; len = on ? 10 + Math.random() * 120 : 10 + Math.random() * 160; } if (on && Math.random() < 0.6) B[y * W + x] = 1; }
+    scr = new Uint8Array(H);                               // (kept: chalk does not cover it)
+    for (y = 0; y < H; y++) { if (--len < 0) { on = !on; len = on ? 10 + Math.random() * 120 : 10 + Math.random() * 160; } if (on && Math.random() < 0.6) B[y * W + x] = scr[y] = 1; }
     var w = 6;                                             // the lid was not shut: a ragged black edge on the right
     for (y = 0; y < H; y++) {
       if (Math.random() < 0.35) w = Math.max(3, Math.min(11, w + (Math.random() < 0.5 ? -1 : 1)));
@@ -227,11 +287,16 @@ HOME.toy(function (h) {
     run = { wait: true }; lid(true); root.classList.add('t-copier-on');
     glass(function (G) {
       if (!run || !run.wait) return;                       // the snake came first, or the window changed
-      var s = make(G.W, G.H);
-      run = { G: G, B: develop(G), s: s, im: s.g.createImageData(G.W, G.H), t0: now(), done: 0, lamp: 0, k: 0 };
+      var s = make(G.W, G.H), P = plan(G), B;
+      step = P.step;
+      B = develop(G, P.on && board ? function (B) { drift(B, G.W, G.H, P); } : null);
+      if (P.on && !board) P.box = measure(B, G.W, P.ph);
+      P.write = step <= 11;
+      s.shift = P.shift;
+      run = { G: G, B: B, P: P, seen: [], s: s, im: s.g.createImageData(G.W, G.H), t0: now(), done: 0, lamp: 0, k: 0 };
       gen++; size = [innerWidth, innerHeight];
       trail = pt && !pt.out ? [Object.assign({}, pt, { t: Math.min(pt.t, run.t0), k: pt.k || (pt.touch ? null : kind(pt.n, pt.x, pt.y)) })] : [];
-      if (h.reduced) { mark(run, trail[0], null); rows(run.G.H, run.t0 + 1e9); return finish(); }
+      if (h.reduced || burst) { mark(run, trail[0], null); rows(run.G.H, run.t0 + 1e9); return finish(); }
       raf = requestAnimationFrame(frame);
     });
   }
@@ -273,33 +338,36 @@ HOME.toy(function (h) {
       var line = c[2][y - y0];
       for (i = 0; i < line.length; i++) { x = Math.round(p.x) - c[0] + i; if (x >= 0 && x < W && line[i] !== ' ') B[y * W + x] = line[i] === '#' ? 1 : 0; }
     }
+    if (R.seen) R.seen.push(p);                            // what the lamp caught, for the story (step 4)
     return Math.max(0, y0);
   }
+  // The lamp has gone: he has written on the paper, while nobody looked.
   function finish() {
     var R = run; cancelAnimationFrame(raf); run = null; trail = []; lid(false);
+    if (R.P.write) { var l = story(R); if (l && note(R.B, R.G, R.P, l)) said = l; }
     paint(R, 0, R.G.H, false); R.s.g.putImageData(R.im, 0, 0);
     if (sheet) sheet.el.remove();
-    sheet = R.s; sheet.tag.hidden = false;
+    sheet = R.s; copies++; deepest = Math.max(deepest, gen);
+    try { h.store('copier', { t: Date.now(), n: copies, g: deepest }); } catch (e) {}
+    if (burst && --burst) setTimeout(press, 0);
   }
 
   /* ---------------------------------------------------------------- 5. the tray */
 
   function make(W, H) {                                    // a sheet the size of the window, where the window is on the page
-    var cv = h.el('canvas'), back = h.el('button', '', 'original'), tag = h.el('p', 't-copier-tag', [h.el('span', '', gen ? 'copy ' + (gen + 1) + ' of copy ' + gen : 'copy 1'), back]), el = h.el('div', 't-copier', [cv, tag]);
-    cv.width = W; cv.height = H; cv.setAttribute('aria-hidden', 'true'); tag.hidden = true; back.setAttribute('aria-label', 'Back to the original');
-    back.addEventListener('click', function () { away(); });
+    var cv = h.el('canvas'), el = h.el('div', 't-copier', [cv]);
+    cv.width = W; cv.height = H; cv.setAttribute('aria-hidden', 'true');
     el.style.width = W + 'px'; el.style.height = H + 'px'; el.style.left = scrollX + 'px'; el.style.top = scrollY + 'px';
     doc.body.appendChild(el);
     var b = el.getBoundingClientRect();                    // in case the page is not where the window starts
     if (Math.abs(b.left) > 0.5 || Math.abs(b.top) > 0.5) { el.style.left = scrollX - b.left + 'px'; el.style.top = scrollY - b.top + 'px'; }
-    var sw = doc.querySelector('.toy-switch');             // the review rows on localhost sit in that corner
-    if (sw && sw.getBoundingClientRect().height) tag.style.bottom = Math.round(sw.getBoundingClientRect().height) + 12 + 'px';
-    return { el: el, cv: cv, g: cv.getContext('2d'), tag: tag };
+    return { el: el, cv: cv, g: cv.getContext('2d') };
   }
-  function away() {                                        // the original, at once
+  function away() {                                        // the original, at once: him in it, the board clean
     cancelAnimationFrame(raf); clearTimeout(wait); wait = 0; root.classList.remove('t-copier-on');
     if (run && run.s) run.s.el.remove();
-    run = null; trail = []; gen = 0;
+    if (gen >= 1) { runs++; lastRunMax = step; }
+    run = null; trail = []; gen = 0; step = 0; board = null; said = ''; burst = 0;
     if (sheet) { var f = sheet.el.contains(doc.activeElement); sheet.el.remove(); sheet = null; if (f) doc.activeElement.blur(); }
     lid(false);
   }
@@ -329,7 +397,6 @@ HOME.toy(function (h) {
       if (n === 2 && run && !(hold && hold.on)) away();
       return;
     }
-    if (e.target.closest && e.target.closest('.t-copier-tag')) return;   // its button does its own work
     if (d && (Math.abs(e.clientX - d[0]) > 8 || Math.abs(e.clientY - d[1]) > 8)) return;   // a drag, not a click
     if (n >= 2) {                                          // a double click: the copy that was coming is not made
       clearTimeout(wait); wait = 0;
@@ -362,6 +429,125 @@ HOME.toy(function (h) {
       });
     });
     var c = doc.querySelector('link[rel="canonical"]'), url = c ? c.href : location.origin + '/';
-    return out.join('\n') + '\n\n-- \ncopy ' + n + ' of ' + url + '\n';
+    return out.join('\n') + '\n\n-- \n' + (said.replace(/\u00a0/g, ' ') || 'copy ' + n + ' of ' + url) + '\n';
+  }
+
+  /* ---------------------------------------------------------------- 6. the board */
+
+  // Where the photo lies on this copy (each copy lands 1 px down and right of the one it was made from), where its board
+  // is, and whether that is whole on the glass: then this copy is the story's next step.
+  function plan(G) {
+    var P = { shift: 1, on: false, step: step + 1 };
+    if (!G.pic || !h.img) return P;
+    var b = h.img.getBoundingClientRect(), W = G.W, H = G.H;
+    if (sheet && sheet.shift && inside(G.cov, b.left + b.width / 2, b.top + b.height / 2)) P.shift = sheet.shift + 1;
+    var ph = P.ph = [Math.round(b.left) + P.shift, Math.round(b.top) + P.shift, Math.round(b.right) + P.shift, Math.round(b.bottom) + P.shift], w = ph[2] - ph[0], hh = ph[3] - ph[1];
+    var box = P.box = board ? [Math.round(ph[0] + board[0] * w), Math.round(ph[1] + board[1] * hh), Math.round(ph[0] + board[2] * w), Math.round(ph[1] + board[3] * hh)]
+      : [ph[0], ph[1], ph[2], ph[1] + Math.ceil(hh * 0.3)];   // not found yet: what must be on the glass to find it
+    P.on = w > 20 && hh > 20 && box[0] >= 0 && box[1] >= 0 && box[2] <= W && box[3] <= H;
+    return P;
+  }
+  function measure(B, W, ph) {                             // the rows from the top that came out (nearly) all black
+    var w = ph[2] - ph[0], hh = ph[3] - ph[1], cap = Math.floor(hh * 0.3), n = 0, x, y, s;
+    for (y = ph[1]; y < ph[1] + cap; y++) { for (s = 0, x = ph[0]; x < ph[2]; x++) s += B[y * W + x]; if (s < 0.85 * w) break; n++; }
+    if (n < 22) n = Math.round(hh * 0.22);
+    var box = [ph[0] + 3, ph[1] + 3, ph[2] - 3, ph[1] + n - 2];
+    board = [(box[0] - ph[0]) / w, (box[1] - ph[1]) / hh, (box[2] - ph[0]) / w, (box[3] - ph[1]) / hh];
+    return box;
+  }
+  // The photo, board and all: turned round on step 3, faded on 6 and 7, gone on 8. The drum's scratch is left alone.
+  function drift(B, W, H, P) {
+    var k = P.step, ph = P.ph, dc = Math.round(DRUM * W), y1 = Math.min(H, ph[3]), x, y, a, b, t;
+    if (k === 3) for (y = Math.max(0, ph[1]); y < y1; y++) for (a = ph[0], b = ph[2] - 1; a < b; a++, b--) {
+      if (a < 0 || b >= W || a === dc || b === dc) continue;
+      t = B[y * W + a]; B[y * W + a] = B[y * W + b]; B[y * W + b] = t;
+    }
+    var keep = { 6: 0.45, 7: 0.2, 8: 0 }[k];
+    if (keep != null) for (y = Math.max(0, ph[1]); y < y1; y++) for (x = Math.max(0, ph[0]); x < Math.min(W, ph[2]); x++) {
+      if (x !== dc && B[y * W + x] && Math.random() >= keep) B[y * W + x] = 0;
+    }
+  }
+  // The line, written in his hand in toner on the empty paper of the copy, never on the page's own things: big (2 dots a
+  // pixel) if it finds room so, else small. Room: 8 px cells of the copy with at most 1 dark dot (the drum's scratch not
+  // counted, the lid's strip never), the line with 16 px of paper all round; of all the places with room, the one nearest
+  // the photo. Crooked, climbing, skipping, dusty. False if there is no room anywhere.
+  function note(B, G, P, msg) {
+    var W = G.W, H = G.H, S = 8, cw = Math.floor(W / S), chh = Math.floor(H / S), dc = Math.round(DRUM * W), x, y, i, j;
+    var full = new Int32Array((cw + 1) * (chh + 1));         // summed table of the cells that are not empty
+    for (j = 0; j < chh; j++) for (i = 0; i < cw; i++) {
+      var dk = i * S + S > W - 14 ? 9 : 0;
+      for (y = j * S; y < j * S + S && dk <= 1; y++) for (x = i * S; x < i * S + S; x++) if (x !== dc && B[y * W + x]) dk++;
+      full[(j + 1) * (cw + 1) + i + 1] = (dk > 1 ? 1 : 0) + full[j * (cw + 1) + i + 1] + full[(j + 1) * (cw + 1) + i] - full[j * (cw + 1) + i];
+    }
+    var ph = P.ph || [W / 2, H / 2, W / 2, H / 2], cx = (ph[0] + ph[2]) / 2, cy = (ph[1] + ph[3]) / 2, narrow = W < 600;
+    var tries = narrow ? [[2, W - 48], [1, W - 48]] : [[2, 380], [2, 240], [1, 300]];
+    for (var t = 0; t < tries.length; t++) {
+      var s = tries[t][0], ind = rnd(4), L = fit(msg, tries[t][1], 1e4, s, ind); if (!L.all) continue;
+      var bw = 2 + s * L.lines.reduce(function (m, l, k) { for (var w = (k ? 0 : ind), n = 0; n < l.length; n++) w += adv(l[n]); return Math.max(m, w); }, 0);
+      var bh = 2 + L.top + (11 * (L.lines.length - 1) + 9) * s + 6, nw = Math.ceil((bw + 32) / S), nh = Math.ceil((bh + 32) / S), best = null;
+      for (j = 0; j + nh <= chh; j++) for (i = 0; i + nw <= cw; i++) {
+        var a = (j + nh) * (cw + 1), b = j * (cw + 1);
+        if (full[a + i + nw] - full[b + i + nw] - full[a + i] + full[b + i]) continue;
+        var px = i * S + (nw * S - bw) / 2, py = j * S + (nh * S - bh) / 2, d = Math.hypot(px + bw / 2 - cx, py + bh / 2 - cy) + Math.random() * 40;
+        if (!best || d < best.d) best = { d: d, x: Math.round(px), y: Math.round(py) };
+      }
+      if (best) { ink(B, W, [best.x, best.y, best.x + bw, best.y + bh], L, ind, dc); return true; }
+    }
+    return false;
+  }
+  function ink(B, W, box, L, ind, dc) {
+    var s = L.s;
+    function dot(x, y, one) {                              // one: a grain of dust; else 1 pixel in 10 skipped, as a pencil does
+      for (var j = y; j < y + (one ? 1 : s); j++) for (var i = x; i < x + (one ? 1 : s); i++)
+        if ((one || Math.random() >= 0.1) && i >= box[0] && i < box[2] && j >= box[1] && j < box[3] && i !== dc) B[j * W + i] = 1;
+    }
+    L.lines.forEach(function (l, k) {
+      var x = box[0] + 1 + (k ? 0 : ind) * s, top = box[1] + 1 + L.top + 11 * s * k, x0 = x;
+      for (var i = 0; i < l.length; i++) {
+        if (l[i] === ' ' || l[i] === '\u00a0') { x += 3 * s; continue; }
+        var g = CHALK[l[i]]; if (!g) continue;
+        var gy = top + rnd(3) - 1 - Math.floor(i / 5);      // a pixel high or low, and up a pixel every 5 letters, at any size
+        g.forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === '#') dot(x + c * s, gy + r * s); });
+        x += (wide(g) + 1) * s;
+      }
+      for (var n = 1 + rnd(3); n > 0; n--) dot(x0 + rnd(Math.max(1, x - x0)), top + 7 * s + rnd(4), true);   // dust, under the line
+    });
+  }
+  function wide(g) { return g.reduce(function (m, r) { return Math.max(m, r.length); }, 0); }
+  function adv(ch) { return ch === ' ' || ch === '\u00a0' ? 3 : CHALK[ch] ? wide(CHALK[ch]) + 1 : 0; }
+  // Words into lines, in dots of s pixels: the board's width less 1 px each side, the first line indented. Each line
+  // climbs a pixel every 5 letters and a letter may sit a pixel high or low: `top` (px) leaves room for that.
+  function fit(msg, bw, bh, s, ind) {
+    var Wd = Math.floor((bw - 2) / s), words = msg.split(' '), lines = [], cur = '', used = 0, i;
+    function len(t) { for (var w = 0, j = 0; j < t.length; j++) w += adv(t[j]); return w - 1; }
+    function top(ls) { return ls.reduce(function (m, l, k) { return Math.max(m, Math.floor((l.length - 1) / 5) + 1 - 11 * s * k); }, 1); }
+    function fits(ls) { return top(ls) + (11 * (ls.length - 1) + 9) * s + 1 <= bh - 2; }
+    for (i = 0; i < words.length; i++) {
+      var t = cur ? cur + ' ' + words[i] : words[i];
+      if (len(t) <= Wd - (lines.length ? 0 : ind)) { if (!fits(lines.concat([t]))) break; cur = t; used++; continue; }
+      if (!cur) break;                                     // a word wider than the board
+      lines.push(cur); cur = ''; i--;
+    }
+    if (cur) lines.push(cur);
+    return { lines: lines, all: used === words.length, s: s, top: top(lines) };
+  }
+
+  /* ---------------------------------------------------------------- 7. the story */
+
+  function story(R) {
+    var k = R.P.step, c = clock(), hr = c.getHours(), yr = c.getFullYear();
+    function hm(d) { var x = d.getHours(), m = d.getMinutes(); return (x % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + '\u00a0' + (x < 12 ? 'am' : 'pm'); }   // (one word: not parted at the edge)
+    var year = hr < 5 ? 'it is 2002 here. ' + (hr % 12 || 12) + ' am there. go to bed.' : 'it is 2002 here. is it ' + yr + ' there?';
+    if (k === 1) return runs ? (lastRunMax >= 8 ? 'it is 2002 again.' : 'still 2002 here.') : prev ? 'you came back. it is still 2002 here.' : year;
+    if (k === 2) {
+      if (runs) return year;
+      if (prev) { var d = Math.floor((Date.now() - prev.t) / 864e5); return d >= 1 ? d + (d === 1 ? ' day' : ' days') + ' there. not one minute here.' : 'last time it was ' + hm(new Date(prev.t)) + ' there.'; }
+      return (yr - 2002) + ' years between us.';
+    }
+    return {
+      3: hm(c) + ' there. morning here.', 4: 'is the internet still slow there?', 5: 'do you still write on blackboards there?',
+      6: 'the page says i make devices. do i?', 7: 'do i still collect toys there?', 8: 'the bell rang here. i have to go.',
+      9: (h.coarse ? 'tap' : 'click') + ' twice and it is 2002 again.', 10: 'see you in ' + yr + '.', 11: 'bye.'
+    }[k] || null;
   }
 });
