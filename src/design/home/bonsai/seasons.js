@@ -24,8 +24,8 @@
  *               come back; a bee or two ('8') zig-zags from flower to flower.
  *   summer      the fullest crown.
  *   the sky     Taipei's, day by day (b.sky, Open-Meteo), all year: a day of 1 mm or more it rains, 25 mm or a gale
- *               (40 km/h) a storm: streaks with the wind, a splash where they land, puddles '~' on the floor after a
- *               second day of it. A day under 10 °C it snows instead (more the colder), and the snow thaws in a few
+ *               (40 km/h) a storm: streaks with the wind, over the line of days and a little either side, a splash
+ *               where they land, puddles '~' on the floor after a second day of it. A day under 10 °C it snows instead (more the colder), and the snow thaws in a few
  *               days. The day's wind sets how hard the breeze blows. Today it is the last quarter hour's. In the rain
  *               and the snow no butterflies, bees or birds. Until the sky comes (or if it never does) the tree keeps
  *               a weather of its own: a summer rain about one day in three, snowfalls and thaws all winter.
@@ -318,8 +318,16 @@ BONSAI.grow(function (b) {
     for (F = FONT; F > 5; F--) { CW = F * 0.6; CH = F; if (half * 2 * CW <= w - 4 && rows * CH <= h - 2) break; }
     font = F + 'px "Courier New", Courier, monospace'; dp = cv.k;
     X0 = Math.round(b.corner() ? w - (maxX + 1) * CW : w / 2); Y0 = Math.round(h - 5 * CH);    // the middle of the soil row, the pot under it
-    lay(); land(); flakes = []; live = [];
+    lay(); land(); flakes = []; live = []; band();
   });
+  var RL, RR;                                                // where it rains (set by a fit, perhaps before this line): over the line of days, a little either side
+  function band() {
+    var c = cv.cv.getBoundingClientRect(), w = b.box.parentNode.querySelector('.when'), t = w && w.querySelector('.track'), d = w && w.querySelector('.date');
+    RL = 0; RR = cv.w; if (!t || !d || !c.width) return;
+    RL = Math.max(0, t.getBoundingClientRect().left - c.left - 3 * CW); RR = Math.min(cv.w, d.getBoundingClientRect().right - c.left + 3 * CW);
+    drops = [];
+  }
+  function inBand() { return RL + Math.random() * (RR - RL); }
 
   // ---- the wind ----------------------------------------------------------------------------------------------------
   var hist = new Float32Array(64), frame = 0, flying = [], flakes = [], live = [], off = [], lastT = 0, lastW = 0, still = b.reduced;
@@ -498,13 +506,14 @@ BONSAI.grow(function (b) {
   }
   function pour(t, wind) {                                   // rain: streaks with the wind, a splash where they land
     var want = wet === 2 ? 120 : wet ? 80 : 0, sp = CH * (wet === 2 ? 1.1 : 0.85), vx = (wind * 0.45 + (wet === 2 ? 0.35 : 0)) * CW, k, p;
-    while (drops.length < want) drops.push({ x: Math.random() * (cv.w + CW * 20) - CW * 10, y: rained ? -Math.random() * CH * 8 : Math.random() * cv.h, s: Math.random() < 0.85, c: Math.random() < 0.5 ? '`' : ',', v: 0.85 + Math.random() * 0.3 });
+    while (drops.length < want) drops.push({ x: inBand(), y: rained ? -Math.random() * CH * 8 : Math.random() * cv.h, s: Math.random() < 0.85, c: Math.random() < 0.5 ? '`' : ',', v: 0.85 + Math.random() * 0.3 });
     rained = want > 0;
     for (k = drops.length - 1; k >= 0; k--) {
       p = drops[k]; p.x += vx * p.v; p.y += sp * p.v;
+      if (p.x < RL || p.x > RR) { p.x = inBand(); p.y = -Math.random() * CH * 3; }   // out of the band: again from the top
       var gy = Y0 + floor(p.x) * CH;
       if (p.y >= gy || k >= want) {
-        if (k < want) { splash.push({ x: px(X0 + Math.round((p.x - X0) / CW) * CW), y: gy - CH * 0.15, c: ['.', ',', '`', '.'][k % 4], f: frame + 2 }); p.x = Math.random() * (cv.w + CW * 20) - CW * 10; p.y = -Math.random() * CH * 3; }
+        if (k < want) { splash.push({ x: px(X0 + Math.round((p.x - X0) / CW) * CW), y: gy - CH * 0.15, c: ['.', ',', '`', '.'][k % 4], f: frame + 2 }); p.x = inBand(); p.y = -Math.random() * CH * 3; }
         else drops.splice(k, 1);
       }
       p.g = p.s ? (Math.abs(vx) < 2.2 ? '|' : vx > 0 ? '\\' : '/') : p.c;
@@ -537,7 +546,7 @@ BONSAI.grow(function (b) {
   function stillLife(g) {                                    // reduced motion: the rain as a still texture, butterflies resting
     var i, p, L = blooms.length ? blooms : greens;
     if (wet) for (i = 0; i < (wet === 2 ? 90 : 40); i++) {
-      var x = hash(i, day) * cv.w, y = hash(i, day + 7) * (Y0 + 4 * CH);
+      var x = RL + hash(i, day) * (RR - RL), y = hash(i, day + 7) * (Y0 + 4 * CH);
       if (y < Y0 + floor(x) * CH) g.fillText(i % 3 ? '|' : '`', Math.round(x), Math.round(y));
     }
     for (i = 0; i < flies.length && L.length; i++) { p = L[Math.floor(hash(i, day + 3) * L.length)]; front(g, '}{', bx[p], by[p] - CH * 0.75); }
