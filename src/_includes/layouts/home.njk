@@ -19,8 +19,11 @@
 {%- if guestbook.api %}
 <script defer src="/design/home/guest.js"></script>
 {%- endif %}
-{#- One toy a visit, drawn at random, beside the snake (DESIGN.md). -#}
-<script defer src="/design/home/toys.js"></script>
+{#- The bonsai, under review (DESIGN.md): only in the preview of `npm start`, never on the site. -#}
+{%- if eleventy.env.runMode == "serve" %}
+<link rel="stylesheet" href="/design/home/bonsai.css">
+<script defer src="/design/home/bonsai.js"></script>
+{%- endif %}
 </head>
 <body>
 <main>
@@ -71,5 +74,14 @@
   </footer>
 
 </main>
+{%- if eleventy.env.runMode == "serve" %}
+{#- What the bonsai may know of the site: the public posts, by date (none from a protected category). -#}
+<script type="application/json" id="bonsai-posts">[
+{%- set comma = joiner(",") %}
+{%- for p in collections.all | sort(false, false, "date") %}{% if p.data.categories and not p.data.protected and not categoryInfo[p.data.categories[0]].protected %}{{ comma() }}
+{{ { title: p.data.title, date: p.date.toISOString().slice(0, 10), category: p.data.categories[0], type: categoryInfo[p.data.categories[0]].type, url: "/" + p.data.categories[0] + "/#" + p.fileSlug } | dump | safe }}
+{%- endif %}{% endfor %}
+]</script>
+{%- endif %}
 </body>
 </html>

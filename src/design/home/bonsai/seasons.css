@@ -1,0 +1,3 @@
+/* bonsai/seasons.css — the bonsai draws everything on its canvas; the box only
+   has to let the pointer through to the wind (bonsai.js listens on the window) and keep the type crisp. */
+.bonsai-seasons canvas { image-rendering: auto; pointer-events: none; }
