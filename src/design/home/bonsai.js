@@ -36,6 +36,8 @@
  *                          does (then keep a weather of your own); fn() whenever it comes or is fresher. It is asked
  *                          for the first time the bonsai is shown, and kept for the day (today's sky for 20 minutes).
  *   b.days b.today b.start its age today in days (whole), today and the day it was planted (Dates, local midnight)
+ *   b.growing()            is it growing up in two seconds (the switch): no weather then; at the end b.travel's fn
+ *                          is called once more with today
  *   b.at() b.travel(fn)    the day it is shown at (0 … b.days; b.days unless the line was dragged back), and fn(day)
  *                          whenever that changes: draw the tree as it was on that day
  *   b.date(day)            that day as a Date (local midnight); b.iso(day) as 'YYYY-MM-DD'; b.day('YYYY-MM-DD…') the
@@ -92,18 +94,23 @@
   stamp.addEventListener('click', function () { go(days); });
   // the switch: what stays on the page while the bonsai is shown (the root; the rest of the tree keeps its place,
   // unseen), and what is pressed
-  var on = false, fits = [], loops = [], keep = null, pressed = [], lapse = 0;
+  var on = false, fits = [], loops = [], keep = null, pressed = [], lapse = 0, growing = false;
   function show(b, grow) {
     on = b; root.classList.toggle('bonsai-on', b);
     pressed.forEach(function (p) { p[0].setAttribute('aria-pressed', String(p[1] === b)); });
-    cancelAnimationFrame(lapse);
+    cancelAnimationFrame(lapse); growing = false;
     if (grow) seen = true;
     if (seen) retitle(b ? 'bonsai tree' : 'balanced tree', !grow);
     if (b) { place(); ask(); if (grow && !reduced) growUp(); }
   }
   function growUp() {                                      // four years in two seconds, from the stick in the pot
     var t1 = performance.now(), T = 2200; go(0);
-    (function step() { var u = Math.min(1, (performance.now() - t1) / T); go(Math.round(days * (1 - Math.pow(1 - u, 2)))); if (u < 1) lapse = requestAnimationFrame(step); })();
+    growing = true;                                        // (no weather on the way: only the growing)
+    (function step() {
+      var u = Math.min(1, (performance.now() - t1) / T); go(Math.round(days * (1 - Math.pow(1 - u, 2))));
+      if (u < 1) lapse = requestAnimationFrame(step);
+      else lapse = requestAnimationFrame(function () { growing = false; travels.forEach(function (fn) { fn(at); }); });   // today, and its weather
+    })();
   }
   keep = tree.querySelector('.root'); keep.classList.add('seed'); keep.tabIndex = 0; keep.setAttribute('role', 'button');
   keep.title = 'a bonsai'; pressed = [[keep, true]];
@@ -234,7 +241,7 @@
     at: function () { return at; }, travel: function (fn) { travels.push(fn); }, date: dateOf, iso: iso,
     day: function (s) { var m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(s || ''); return m ? Math.round((midnight(+m[1], +m[2], +(m[3] || 1)) - start) / 864e5) : null; },
     reduced: reduced, coarse: matchMedia('(pointer: coarse)').matches, wind: wind, corner: function () { return wide.matches; },
-    gale: function (k) { gale = k; }, sky: skyOf, skied: function (fn) { skied.push(fn); },
+    gale: function (k) { gale = k; }, growing: function () { return growing; }, sky: skyOf, skied: function (fn) { skied.push(fn); },
     shown: function () { return on; }, snaking: snaking,
     fit: function (fn) { fits.push(fn); if (W) fn(W, H); },
     loop: function (fn, fps) { var l = { fn: fn, fps: fps || 12, f: -1 }; loops.push(l); if (reduced && W) fn(0, 0); },

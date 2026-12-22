@@ -246,7 +246,7 @@ BONSAI.grow(function (b) {
   var M = EX.length * 2 + 64; seasons.forEach(function (L) { M += L.length; });
   var n = 0, sx = new Int16Array(M), sh = new Int16Array(M), sk = new Uint8Array(M), sc = [], bx = new Float32Array(M), by = new Float32Array(M);
   var mv = new Uint8Array(M), bob = new Float32Array(M), hid = new Float32Array(M), occ = new Int32Array(256 * 128), gen = 0;
-  var low = [], lowXY = [], cov = 0, snowing = false, day = -1, sides = {}, blooms = [], greens = [], drys = [], trickle = 0, wet = 0;
+  var calm = false, low = [], lowXY = [], cov = 0, snowing = false, day = -1, sides = {}, blooms = [], greens = [], drys = [], trickle = 0, wet = 0;
 
   // the size: today's tree decides it, so it does not jump on another day
   var minX = -PW / 2 - 1, maxX = PW / 2 + 1, top = -1, j;
@@ -281,7 +281,8 @@ BONSAI.grow(function (b) {
         else if (l.gy >= 0 && d >= l.fall && d < l.lie) lie[l.gx + ',' + l.gy] = l;
       }
     }
-    cov = cover(d); var sk = b.sky(d);
+    calm = b.growing();                                      // growing up in two seconds: no weather, only the tree
+    cov = calm ? 0 : cover(d); var sk = calm ? null : b.sky(d);
     snowing = sk ? (sk.now ? sk.now.temp < 10 : sk.low < 10) && cov > 0 : cov > 0.05 && cov > cover(d - 1) + 0.004;
     b.gale(sk ? Math.max(0.5, Math.min(1.8, 0.55 + (sk.now ? sk.now.wind : sk.wind) / 28)) : 1);
     if (cov > 0) for (i = 0; i < wood; i++) {               // snow on the wood where nothing is above it, more on the level
@@ -289,7 +290,7 @@ BONSAI.grow(function (b) {
       if (k && occ[k] !== gen && hash(k, wy) < cov * (EC[i] === '_' || EC[i] === '~' ? 1.7 : EC[i] === '|' ? 0.6 : 1.1)) add(sx[i], sh[i] + 1, '.', 2, mv[i]);
     }
     trickle = t.getMonth() >= 8 && t.getMonth() <= 10 ? Math.min(1.2, soon / 6 / 15) : 0;   // leaves a second, coming down
-    wet = rain(d); var puddle = wet && (rain(d - 1) || wet > 1);
+    wet = calm ? 0 : rain(d); var puddle = wet && (rain(d - 1) || wet > 1);
 
     // the pot, the soil, the floor and what lies on them: dead leaves (some through the snow), snow, puddles
     low = pot.map(function (p) { return [p[0], p[1], p[2], null]; });
@@ -451,10 +452,10 @@ BONSAI.grow(function (b) {
     var t = b.date(day), md = (t.getMonth() + 1) * 100 + t.getDate();
     var nf = md >= 325 && md <= 615 ? (md < 405 || md > 605 ? (hash(day, 21) < 0.5 ? 1 : 0) : 1 + Math.floor(hash(day, 21) * 3)) : 0;   // butterflies
     var ne = blooms.length > 5 ? 1 + (hash(day, 22) < 0.5 ? 1 : 0) : md >= 405 && md <= 531 && hash(day, 23) < 0.5 ? 1 : 0;      // bees
-    if (wet || snowing) nf = ne = 0;                          // in the rain and the snow nobody comes by
+    if (wet || snowing || calm) nf = ne = 0;                          // in the rain and the snow nobody comes by
     while (flies.length > nf) flies.pop(); while (flies.length < nf) flies.push({ ph: hash(day, flies.length + 40) * 6, f: 0 });
     while (bees.length > ne) bees.pop(); while (bees.length < ne) bees.push({ ph: flies.length + bees.length, f: 0 });
-    fall = md >= 910 && md <= 1125 && !wet; if (!fall) birds = [];
+    fall = md >= 910 && md <= 1125 && !wet && !calm; if (!fall) birds = [];
     if (!wet) splash = [];
   }
   function meadow() {                                        // where the tree is, in pixels: the butterflies' meadow
