@@ -1,7 +1,7 @@
 /* bonsai.js — a second tree for the home page: a bonsai in the bottom right corner, planted four years ago, that keeps
  * the year (bonsai/seasons.js: the leaves come and go, the wood grows a little taller every summer). Over the site's
- * tree and the bonsai stand in the same place, the bottom right corner, one at a time. Under review: only `npm start`
- * loads this file (home.njk).
+ * tree and the bonsai stand in the same place, the bottom right corner, one at a time.
+ * home.njk loads this file.
  *
  * The switch: the root of the tree, "crappy-action-figure.org/" (plain, as before; it can be
  * pressed), is the seed. Click it and the bonsai grows where the tree was, four years of it in two seconds, from a stick

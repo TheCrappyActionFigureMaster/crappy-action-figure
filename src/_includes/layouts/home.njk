@@ -19,11 +19,9 @@
 {%- if guestbook.api %}
 <script defer src="/design/home/guest.js"></script>
 {%- endif %}
-{#- The bonsai, under review (DESIGN.md): only in the preview of `npm start`, never on the site. -#}
-{%- if eleventy.env.runMode == "serve" %}
+{#- The bonsai (DESIGN.md): "b-tree" above the sort. -#}
 <link rel="stylesheet" href="/design/home/bonsai.css">
 <script defer src="/design/home/bonsai.js"></script>
-{%- endif %}
 </head>
 <body>
 <main>

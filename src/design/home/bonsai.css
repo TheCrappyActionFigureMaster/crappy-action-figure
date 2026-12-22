@@ -1,5 +1,5 @@
 /* bonsai.css — the tree moved to the bottom right corner, the switch (its root, bonsai.js) and the box the bonsai
-   grows in. Under review: only `npm start` loads it (home.njk). What grows in the box is bonsai/seasons.js. */
+   grows in. home.njk loads it. What grows in the box is bonsai/seasons.js. */
 .root.seed { width: fit-content; cursor: pointer; }   /* the seed: plain, but it can be pressed */
 .root.seed:hover { background: var(--ink); color: var(--paper); }
 

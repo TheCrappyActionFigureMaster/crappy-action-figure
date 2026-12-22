@@ -27,7 +27,7 @@ tree on the right, the guestbook bottom left, contact and copyright bottom centr
   working; the next snake goes on from there, and a new visit has the page whole. Nothing is said under the portrait.
   A bite belongs to the thing it is in, not to a place on the screen: a row of the tree keeps its bites when the tree is sorted.
   In the tree only ink is bitten, not the white around it: a date that turns up later where the snake has been is whole.
-- **The bonsai** (`home/bonsai.js`, `home/bonsai/seasons.js`; under review: only `npm start` loads it). The tree
+- **The bonsai** (`home/bonsai.js`, `home/bonsai/seasons.js`). The tree
   stands in the bottom right corner; its root, "crappy-action-figure.org/" (plain), is a seed: click it and a
   bonsai typed in Courier (after bonsai.sh), planted 2022-12-21, grows in its place in two seconds. Or, above the sort, "b-tree": the site's tree is a balanced
   tree (every page at the same depth, as in a B-tree), the bonsai a bonsai tree. A click types it out to "bonsai tree",
