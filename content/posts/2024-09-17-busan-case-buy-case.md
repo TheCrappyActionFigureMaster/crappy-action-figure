@@ -1,5 +1,4 @@
 ---
-title: "CASE buy CASE, Busan"
 date: 2024-09-17T14:00:00+08:00
 categories: [photo]
 ---

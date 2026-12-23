@@ -130,8 +130,8 @@
   // A post in a listing: its pictures on one side, its words on the other. These posts are written "pictures, then a
   // line about them", so where there are several pictures that line goes with them, and changes as they pass.
   function post(art, i, project) {
-    var h = art.querySelector('h2'), a = h.querySelector('a'), time = art.querySelector('time');
-    var s = { i: i, id: art.id, title: text(h), href: a && a.getAttribute('href'), date: time ? text(time) : '', when: time && new Date(time.getAttribute('datetime')), media: [], text: [] };
+    var h = art.querySelector('h2'), a = h && h.querySelector('a'), time = art.querySelector('time');
+    var s = { i: i, id: art.id, title: h ? text(h) : '', href: a && a.getAttribute('href'), date: time ? text(time) : '', when: time && new Date(time.getAttribute('datetime')), media: [], text: [] };
     var blocks = [], run = [];
     read(art.querySelector('.entry-content'), s.title).forEach(function (sec) {
       if (sec.title && !same(sec.title, s.title)) blocks.push({ type: 'p', el: el('h3', '', sec.title) });

@@ -1,5 +1,4 @@
 ---
-title: "A golf course on film, Jakarta"
 date: 2024-11-10T12:00:00+08:00
 categories: [photo]
 ---

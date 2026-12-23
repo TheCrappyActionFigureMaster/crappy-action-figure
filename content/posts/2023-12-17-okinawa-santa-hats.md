@@ -1,5 +1,4 @@
 ---
-title: "Santa hats by the sea, Okinawa"
 date: 2023-12-17T12:00:00+08:00
 categories: [photo]
 ---

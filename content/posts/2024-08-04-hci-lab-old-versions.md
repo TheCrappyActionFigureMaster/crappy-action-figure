@@ -1,5 +1,4 @@
 ---
-title: "Old versions, HCI lab"
 date: 2024-08-04T12:00:00+08:00
 categories: [photo]
 ---

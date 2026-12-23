@@ -1,5 +1,4 @@
 ---
-title: "No smoking, Okinawa"
 date: 2023-12-17T13:00:00+08:00
 categories: [photo]
 ---

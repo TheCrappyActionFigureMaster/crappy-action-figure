@@ -1,5 +1,4 @@
 ---
-title: "A library van, Jakarta"
 date: 2024-11-10T13:00:00+08:00
 categories: [photo]
 ---

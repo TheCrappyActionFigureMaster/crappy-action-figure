@@ -18,7 +18,9 @@ headerStyle: archive
 {%- endif %}
 {%- for item in listing.items %}
 <article id="{{ item.fileSlug }}">
+{%- if item.data.title %}
 <h2>{{ item.data.title }}</h2>
+{%- endif %}
 <time datetime="{{ item.date | isoDate }}">{{ item.date | displayDate }}</time>
 <div class="entry-content">
 {{ item.content | safe }}
