@@ -1,0 +1,8 @@
+---
+title: "Euler paths"
+date: 2021-12-01T12:30:00+08:00
+categories: [note]
+placeholder: true
+---
+
+A connected graph has a path using every edge exactly once if and only if it has zero or two vertices of odd degree. That settled the Königsberg bridge puzzle: all four land masses had odd degree.

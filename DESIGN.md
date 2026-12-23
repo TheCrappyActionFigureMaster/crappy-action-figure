@@ -29,11 +29,11 @@ tree on the right, the guestbook bottom left, contact and copyright bottom centr
   In the tree only ink is bitten, not the white around it: a date that turns up later where the snake has been is whole.
 - **The bonsai** (`home/bonsai.js`, `home/bonsai/seasons.js`). The tree
   stands in the bottom right corner; its root, "crappy-action-figure.org/" (plain), is a seed: click it and a
-  bonsai typed in Courier (after bonsai.sh), planted 2022-12-21, grows in its place in two seconds. Or, above the sort, "b-tree": the site's tree is a balanced
+  bonsai typed in Courier (after bonsai.sh), planted at the start of 2018 and growing slowly, grows in its place in two seconds. Or, above the sort, "b-tree": the site's tree is a balanced
   tree (every page at the same depth, as in a B-tree), the bonsai a bonsai tree. A click types it out to "bonsai tree",
   another to "balanced tree"; "b-tree" again whenever you come back (reload, another page or tab), till the first click. It stays put, the bonsai under it. It keeps the year: blossoms, butterflies and bees in spring;
   full leaves in summer; leaves turning and coming down in autumn, birds going over; bare wood and the dead leaves on
-  the ground in winter. The weather is Taipei's, from Open-Meteo (no key; the four years from its archive, today live,
+  the ground in winter. The weather is Taipei's, from Open-Meteo (no key; the years since 2018 from its archive, today live,
   kept a day in localStorage): rain on a day of 1 mm or more, a storm at 25 mm or a 40 km/h wind, snow on a day under
   10 °C that thaws in a few days, the day's wind in the breeze; without it, a weather of its own. The wood stays and grows a little taller every summer. In the wind
   the trunk and the main branches stand still, the twigs and leaves sway, slowly. A short line of days at its foot (a
@@ -54,15 +54,21 @@ There are no listing pages for projects and games: the home page and the menu li
 `src/design/page/<folder>/N-name.js` + `.css`. Where a folder still has more than one, `?v=N` picks one, kept for the
 tab; on localhost a row of numbers and the `[` `]` keys switch. At the moment every folder has one.
 
-    text/      1 almanac    chosen. A frame a year: its days as dots, the written ones black, its notes as lines under them
-    gallery/   1 polaroid   chosen. One frame round the pictures and the words; centred, four across at most
+    text/      1 almanac    chosen. A frame a year: its days as dots, the written ones black, its notes as lines under them.
+                            A year a page: /note/ the newest, /note/<year>/ the others, the years at the foot
+    gallery/   1 polaroid   chosen. One frame round the pictures and the words; centred, four across at most. Every
+                            frame the same size: the name in two lines, three of words (whole lines), "more" opens
+                            the rest over the picture
     photo/     1 big        chosen. Large squares, two across, nothing written
     page/      1 port       chosen. The page stands still and runs through one frame, whose right-hand line is the scrollbar.
-                            Every block has its tag (fig. 1, § 1) on the line above it
+                            Every block has its tag (fig. 1, § 1) on the line above it, and every block is the same
+                            size (a picture's): longer words go on, a whole line at a time, in "§ 1 (cont.)"
 
 A click on a picture in a gallery or photo layout opens the viewer (page.js `viewer`): white, grown out of the
 picture, walking through the post's (or the page's) pictures. The posts in `photo` and `note` whose file names start
-with `sample-` (`placeholder: true`) are stand-ins: replace them with real ones.
+with `sample-` (`placeholder: true`) are stand-ins: replace them with real ones. The notes since 2018 in
+`content/posts/sample-notes/` (short tips: maths, data structures, HCI, Linux, games, graphics, nature, making) are
+stand-ins too: the folder goes as a whole.
 
 The home page has a guestbook in the bottom-left corner (`guestbook` in `content/pages/home.md`). Our own
 (`home/guest.js`): the entries, newest on top, and one line under them to sign on: a name, something to say, Enter. No

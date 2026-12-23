@@ -1,20 +1,20 @@
-/* bonsai.js — a second tree for the home page: a bonsai in the bottom right corner, planted four years ago, that keeps
+/* bonsai.js — a second tree for the home page: a bonsai in the bottom right corner, planted in 2018, that keeps
  * the year (bonsai/seasons.js: the leaves come and go, the wood grows a little taller every summer). Over the site's
  * tree and the bonsai stand in the same place, the bottom right corner, one at a time.
  * home.njk loads this file.
  *
  * The switch: the root of the tree, "crappy-action-figure.org/" (plain, as before; it can be
- * pressed), is the seed. Click it and the bonsai grows where the tree was, four years of it in two seconds, from a stick
+ * pressed), is the seed. Click it and the bonsai grows where the tree was, all its years in two seconds, from a stick
  * in the pot to today, and the rest of the tree (the root too) gives it room. Or, above the sort, "b-tree": the site's tree is a balanced tree (every page as deep as the others, as in a
  * B-tree), the bonsai a bonsai tree. Click it and it is the bonsai, and the word types itself out to "bonsai tree";
  * again and it is the site's tree, "balanced tree". "b-tree" again whenever you come back (a reload,
  * another page or another tab and back) till the first click: after that it says which tree it is. It stays where it is while the bonsai is shown, the bonsai under it.
  *
  * The days: the seed went in on START, and the tree of any day is the same for everyone (a fixed seed); a later day
- * has all the wood of an earlier one. START is four years back: four summers, four autumns.
+ * has all the wood of an earlier one. It went in at the start of 2018, and grows slowly (seasons.js: SLOW).
  *
  * Another day: under the bonsai a line, its track the days from START to today, a tick at every new year, and the date
- * it shows. Drag it back (or take it by the keys) and the bonsai is as it was that day, four times leafing out and
+ * it shows. Drag it back (or take it by the keys) and the bonsai is as it was that day, every year leafing out and
  * bare again on the way; click the date and it is today again.
  *
  * Review: ?days=N its age in days (instead of today's), ?date=YYYY-MM-DD the day it is, ?view=bonsai to open on the bonsai.
@@ -52,7 +52,7 @@
  */
 (function () {
   'use strict';
-  var START = [2022, 12, 21], SEED = 20221221;              // planted four years before 2026-12-21
+  var START = [2018, 1, 1], SEED = 20221221;                // planted at the start of 2018 (the seed: its shape)
   var doc = document, root = doc.documentElement, $ = function (s) { return doc.querySelector(s); };
   function el(tag, cls, kids) {
     var n = doc.createElement(tag); if (cls) n.className = cls; if (tag === 'button') n.type = 'button';
@@ -103,7 +103,7 @@
     if (seen) retitle(b ? 'bonsai tree' : 'balanced tree', !grow);
     if (b) { place(); ask(); if (grow && !reduced) growUp(); }
   }
-  function growUp() {                                      // four years in two seconds, from the stick in the pot
+  function growUp() {                                      // all its years in two seconds, from the stick in the pot
     var t1 = performance.now(), T = 2200; go(0);
     growing = true;                                        // (no weather on the way: only the growing)
     (function step() {

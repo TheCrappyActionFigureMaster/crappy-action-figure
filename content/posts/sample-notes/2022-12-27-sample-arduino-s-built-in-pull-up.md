@@ -1,0 +1,8 @@
+---
+title: "Arduino's built-in pull-up"
+date: 2022-12-27T10:20:00+08:00
+categories: [note]
+placeholder: true
+---
+
+`pinMode(pin, INPUT_PULLUP)` turns on an internal pull-up resistor, so a button can go straight from the pin to ground. The logic flips: the pin reads `HIGH` when released and `LOW` when pressed.

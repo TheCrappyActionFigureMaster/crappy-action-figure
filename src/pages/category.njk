@@ -28,7 +28,7 @@ headerStyle: archive
 {%- if listing.pages.length > 1 %}
 <nav class="cat-pages" aria-label="Pages">
 {%- for url in listing.pages %}
-<a href="{{ url }}"{% if loop.index == listing.pageNumber %} aria-current="page"{% endif %}>{{ loop.index }}</a>
+<a href="{{ url }}"{% if loop.index == listing.pageNumber %} aria-current="page"{% endif %}>{{ listing.pageNames[loop.index0] if listing.pageNames else loop.index }}</a>
 {%- endfor %}
 </nav>
 {%- endif %}

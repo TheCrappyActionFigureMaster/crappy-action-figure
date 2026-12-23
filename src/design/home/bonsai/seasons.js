@@ -54,7 +54,9 @@ BONSAI.grow(function (b) {
   function hash(a, c) { var s = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(c + 0x7f4a7c15, 0xc2b2ae35); s ^= s >>> 13; s = Math.imul(s, 0x27d4eb2d); return ((s ^ s >>> 15) >>> 0) / 4294967296; }
   function key(x, h) { return x < -127 || x > 127 || h < 0 || h > 127 ? 0 : h * 256 + x + 128; }   // the grid: 0 is off it
   function glyph(dx, dh, hz) { return dh > 0 ? (dx < 0 ? '\\' : dx > 0 ? '/' : '|') : dh < 0 ? (dx < 0 ? '/' : '\\') : hz; }
-  function height(s) { return s <= 0 ? 2 : Math.round(4 + (TF - 4) * (1 - Math.exp(-s / 3.2))); }   // the trunk, by its summers
+  var SLOW = 0.4;                                            // how fast it grows: a summer is 0.4 of a year of growth
+  function age(s) { return s * SLOW; }
+  function height(s) { return s <= 0 ? 2 : Math.round(4 + (TF - 4) * (1 - Math.exp(-age(s) / 3.2))); }   // the trunk, by its summers
   var S = Math.max(0, b.date(b.days).getFullYear() - Y1);   // the summers up to today's year
 
   // ---- the plan: the line of the trunk and the pads it will carry, from the seed alone -------------------------------
@@ -77,7 +79,7 @@ BONSAI.grow(function (b) {
     }
   })();
   function grownPad(p, s) {                                  // a pad in its summer s: further out and bigger every year
-    var k = 1 - Math.exp(-(s - p.open + 1) / 1.6), m = 0.4 + 0.6 * k;
+    var k = 1 - Math.exp(-age(s - p.open + 1) / 1.6), m = 0.4 + 0.6 * k;
     p.e = { cx: tx[p.oh] + p.side * p.L * m, cy: p.oh + p.dy * (0.5 + 0.5 * k), rx: p.rx * m, ry: p.ry * (0.5 + 0.5 * k), b: p.b };
   }
   function within(e, x, h, s) {                              // in the pad (an ellipse, flat underneath, a bumpy edge)
@@ -145,11 +147,11 @@ BONSAI.grow(function (b) {
   rise(); rise(); cur = [];                                  // day 0: a stick in the pot
   var seasons = [];
   for (var s = 1; s <= S; s++) {
-    var Hs = height(s), want = Math.min(6, 1 + 0.9 * s), bark = true, busy = true, guard = 0, i;
+    var Hs = height(s), want = Math.min(6, 1 + 0.9 * age(s)), bark = true, busy = true, guard = 0, i;
     pads.forEach(function (p) { if (p.open) grownPad(p, s); });
     tips = tips.filter(function (t) { return t.kind < 3; });
     tips.forEach(function (t) { if (t.kind === 1) { t.rest = 0; t.n = 0; } else if (t.kind === 2) t.left = 2 + Math.floor(r() * 3); });
-    pads.forEach(function (p) { if (p.late && s >= p.late && !p.open && H >= p.oh + 2) open(p, s); });
+    pads.forEach(function (p) { if (p.late && age(s) >= p.late && !p.open && H >= p.oh + 2) open(p, s); });
     while (busy && guard++ < 100) {                          // in rounds: everything that grows takes a step
       busy = false;
       if (H < Hs) {

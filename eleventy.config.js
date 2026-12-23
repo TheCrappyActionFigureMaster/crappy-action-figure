@@ -5,12 +5,13 @@ import fs from 'node:fs';
 import { PROTECTED_MARKER, protectPage } from './src/lib/protect.js';
 import * as filters from './src/lib/filters.js';
 
-const POST_GLOBS = ['content/posts/*.md', 'content/private/*.md'];
+const POST_GLOBS = ['content/posts/*.md', 'content/posts/sample-notes/*.md', 'content/private/*.md'];   // sample-notes: stand-ins, to go
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 /**
  * Every blog collection: a category of content/_data/categoryInfo.json, at /<slug>/ (or its `url`). Its posts have no
- * page of their own; it prints them whole, newest first, `perPage` (site.json, by type) to a page.
+ * page of their own; it prints them whole, newest first, `perPage` (site.json, by type) to a page; a `text` one a year
+ * to a page (/<slug>/ the newest year, /<slug>/<year>/ the others).
  * Its `type` (gallery, photo, text) picks the design: src/design/page/<type>/. Projects and games are plain pages
  * (content/pages), linked one by one from the home page and the menu; there is no listing of them.
  */
@@ -27,6 +28,19 @@ function listings(api, site) {
     return { ...info, kind: info.type || 'gallery', slug, label: info.label || info.name, baseUrl: info.url || `/${slug}/`, items };
   });
   return blogs.filter(list => list.items.length).flatMap((list) => {   // an empty collection gets no page
+    if (list.kind === 'text') {                                           // words only: a year a page, the newest first
+      const years = [...new Set(list.items.map(p => p.date.getFullYear()))];
+      const urls = years.map((y, n) => (n ? `${list.baseUrl}${y}/` : list.baseUrl));
+      return years.map((y, i) => ({
+        ...list,
+        count: list.items.length,
+        items: list.items.filter(p => p.date.getFullYear() === y),
+        pageNumber: i + 1,
+        pages: urls,
+        pageNames: years.map(String),
+        url: urls[i],
+      }));
+    }
     const size = site.perPage[list.kind] || 9, total = Math.max(1, Math.ceil(list.items.length / size));
     return Array.from({ length: total }, (_, i) => ({
       ...list,

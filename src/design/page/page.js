@@ -177,7 +177,7 @@
     m.posts = [].map.call(main.querySelectorAll('article'), function (a, i) { return post(a, i, m.project); });
     [].forEach.call(main.querySelectorAll('.cat-pages a'), function (a, i) {
       var on = a.hasAttribute('aria-current'); if (on) m.page = i + 1;
-      m.pages.push({ name: String(i + 1), href: a.getAttribute('href'), here: on });
+      m.pages.push({ name: a.textContent.trim() || String(i + 1), href: a.getAttribute('href'), here: on });
     });
     return m;
   }
