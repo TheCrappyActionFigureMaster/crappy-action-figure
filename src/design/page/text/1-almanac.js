@@ -3,7 +3,7 @@
 PG.layout(function (m, stage) {
   'use strict';
   var el = PG.el, years = {}, order = [], M = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-  PG.top(m, stage);
+  PG.top(m, stage).appendChild(PG.pager(m));                // the years, at the top: over the dots, not under the list
   m.posts.forEach(function (p) { var y = p.when ? String(p.when.getUTCFullYear()) : '—'; if (!years[y]) { years[y] = []; order.push(y); } years[y].push(p); });
   function fold(p) {
     var sum = el('summary', '', [el('time', '', p.when ? PG.two(p.when.getUTCMonth() + 1) + '.' + PG.two(p.when.getUTCDate()) : ''), el('span', 't', p.title)]), d = el('details', '', [sum, el('div', 'words', PG.body(p))]);
@@ -39,5 +39,4 @@ PG.layout(function (m, stage) {
     var folds = years[y].map(function (p) { return { p: p, d: fold(p) }; });
     stage.appendChild(el('section', 'year', [el('h2', 'tag', y), y === '—' ? null : dots(y, folds), el('div', 'list', folds.map(function (f) { return f.d; }))]));
   });
-  PG.foot(m, stage);
 });

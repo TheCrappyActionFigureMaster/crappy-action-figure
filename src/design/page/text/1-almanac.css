@@ -17,3 +17,4 @@
 .pg-almanac summary:is(:hover, .lit) { background: var(--ink); color: var(--paper); } .pg-almanac summary:is(:hover, .lit) time { color: var(--paper); }
 .pg-almanac .words { padding: 0.5em 0.9rem 1.1em; }
 @media (max-width: 480px) { .pg-almanac .cal { padding-left: 0.6rem; padding-right: 0.6rem; } .pg-almanac .row { gap: 1px; } .pg-almanac .c.on { width: 8px; height: 8px; } }
+.pg-text .pg-head .pg-pages { flex-wrap: wrap; margin-top: 1rem; font-size: 0.8125rem; }   /* the years, under the name */

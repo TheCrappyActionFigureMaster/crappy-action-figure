@@ -57,7 +57,7 @@ There are no listing pages for projects and games: the home page and the menu li
 tab; on localhost a row of numbers and the `[` `]` keys switch. At the moment every folder has one.
 
     text/      1 almanac    chosen. A frame a year: its days as dots, the written ones black, its notes as lines under them.
-                            A year a page: /note/ the newest, /note/<year>/ the others, the years at the foot
+                            A year a page: /note/ the newest, /note/<year>/ the others, the years at the top, under the name
     gallery/   1 polaroid   chosen. One frame round the pictures and the words; centred, four across at most. Every
                             frame the same size: the name in two lines, three of words (whole lines), "more" opens
                             the rest over the picture
