@@ -300,8 +300,8 @@
     return f;
   }
   // A picture on white, grown out of the place it was. ← → / wheel / swipe walk the list, Escape or a click puts it back.
-  // shots: [{ img, full, title, date, id }]. Returns show(k).
-  function viewer(shots) {
+  // shots: [{ img, full, title, date, id }]; bare: the picture alone, no line under it. Returns show(k).
+  function viewer(shots, bare) {
     var box = el('div', 'pg-viewer'), img = el('img'), line = el('p', 'line'), at = -1, last = -1e9, x0 = null;
     box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
     box.appendChild(img); box.appendChild(line); doc.body.appendChild(box);
@@ -315,10 +315,12 @@
       img.src = s.img.currentSrc || s.img.src;
       if (s.full && s.full !== img.src) { var big = new Image(); big.onload = function () { if (at === k) img.src = s.full; }; big.src = s.full; }
       img.alt = s.img.alt || s.title || '';
-      line.textContent = '';
-      if (s.title) line.appendChild(el('span', '', s.title));
-      if (s.date) line.appendChild(el('time', '', s.date));
-      if (shots.length > 1) line.appendChild(el('span', 'k', (k + 1) + ' / ' + shots.length));
+      line.textContent = ''; line.hidden = !!bare;
+      if (!bare) {
+        if (s.title) line.appendChild(el('span', '', s.title));
+        if (s.date) line.appendChild(el('time', '', s.date));
+        if (shots.length > 1) line.appendChild(el('span', 'k', (k + 1) + ' / ' + shots.length));
+      }
       box.hidden = false; root.classList.add('lightbox-open');
       if (first && !reduced) {
         img.style.transition = 'none'; img.style.transform = from(s); box.style.opacity = 0;
