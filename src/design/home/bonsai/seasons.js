@@ -321,7 +321,7 @@ BONSAI.grow(function (b) {
     for (F = FONT; F > 5; F--) { CW = F * 0.6; CH = F; if (half * 2 * CW <= w - 4 && rows * CH <= h - 2) break; }
     font = F + 'px "Courier New", Courier, monospace'; dp = cv.k;
     X0 = Math.round(b.corner() ? w - (maxX + 1) * CW : w / 2); Y0 = Math.round(h - 5 * CH);    // the middle of the soil row, the pot under it
-    lay(); land(); flakes = []; live = []; band();
+    lay(); land(); flakes = []; live = []; band(); ask();
   });
   var RL, RR;                                                // where it rains (set by a fit, perhaps before this line): over the line of days, a little either side
   function band() {
@@ -374,6 +374,7 @@ BONSAI.grow(function (b) {
       if (p.s) g.fillText(p.g, x - (p.g === '\\' ? CW * 0.6 : p.g === '/' ? -CW * 0.6 : 0), y - CH * 0.9);
     }
     if (still) stillLife(g); else critters(g, t);
+    visitor(g, t);
   }
   function fly(x, y, kind, wind) {                           // 1 a green leaf, 2 a pinch of snow, 3 a dry leaf
     var o = { x: x, y: y, vx: wind * CW * 0.3, vy: -0.5 - Math.random() * 1.5, s: Math.floor(Math.random() * 8), ph: Math.random() * 6, kind: kind, g: TUMBLE };
@@ -546,6 +547,34 @@ BONSAI.grow(function (b) {
     for (i = 0; i < flies.length; i++) { p = flies[i]; if (p.g && p.x != null) front(g, p.g, p.x, p.y); }
     for (i = 0; i < bees.length; i++) { p = bees[i]; if (p.x != null) front(g, '8', p.x + (p.dx || 0), p.y); }
   }
+  // ---- a note that day: a blue butterfly (the blue of a link) goes round the tree; a click opens the note -------------
+  // Not while it grows up in two seconds, nor while the line of days is being dragged: 0.3 s after it stops.
+  var notes, NOTE = '#0000ee', settled = 0;             // (notes: no value here, a fit may have asked for them already)
+  var va = -0.6, vt = 0, hover = false, wait = 0;
+  var hit = document.createElement('a'); hit.className = 'visitor'; hit.hidden = true; b.box.parentNode.appendChild(hit);   // (beside the picture, not in it: a link)
+  hit.addEventListener('pointerenter', function () { hover = true; }); hit.addEventListener('pointerleave', function () { hover = false; });
+  function ask() {                                           // the notes, once, the first time the bonsai is shown
+    if (notes) return; notes = {};
+    fetch('/design/home/bonsai/notes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) {
+      a.forEach(function (n) { (notes[n.d] = notes[n.d] || []).push(n); }); redraw();
+    }).catch(function () {});
+  }
+  function noteOf(d) { var l = notes && notes[b.iso(d)]; return l ? l[0] : null; }
+  function redraw() { if (cv.w) draw(lastT, still ? 0 : lastW); }
+  function settle() { settled = performance.now() + 300; clearTimeout(wait); wait = setTimeout(redraw, 320); }
+  function visitor(g, t) {
+    var n = noteOf(day), on = !!n && !b.growing() && performance.now() >= settled;
+    hit.hidden = !on; if (!on) { vt = t; return; }
+    if (!still && !hover) va += Math.min(0.5, Math.max(0, t - vt)) * 0.45;   // round the crown, slowly
+    vt = t;
+    var m = meadow(), cx = (m.l + m.r) / 2, cy = (m.t + m.b) / 2, rx = (m.r - m.l) / 2 + CW * 2, ry = (m.b - m.t) / 2 + CH;
+    var x = Math.round(cx + rx * Math.cos(va)), y = Math.round(cy + ry * 0.8 * Math.sin(va) + (still ? 0 : Math.sin(t * 2.3) * CH * 0.25));
+    var c = still || hover ? '}{' : FLAP[(frame >> 1) % FLAP.length], f = Math.round(F * 1.6), w = c.length * f * 0.6 + 4;
+    g.save(); g.font = f + 'px "Courier New", Courier, monospace'; g.clearRect(x - w / 2, y - f / 2, w, f);
+    g.fillStyle = NOTE; g.fillText(c, x, y); g.restore();
+    hit.href = n.u; hit.title = n.t; hit.setAttribute('aria-label', 'A note that day: ' + n.t);
+    hit.style.left = x + 'px'; hit.style.top = y + 'px';
+  }
   function stillLife(g) {                                    // reduced motion: the rain as a still texture, butterflies resting
     var i, p, L = blooms.length ? blooms : greens;
     if (wet) for (i = 0; i < (wet === 2 ? 90 : 40); i++) {
@@ -569,7 +598,7 @@ BONSAI.grow(function (b) {
   b.skied(function () { melt(); build(b.at()); if (cv.w) draw(lastT, still ? 0 : lastW); });
   build(b.at()); if (cv.w) draw(0, 0);                    // (with reduced motion the first frame came before the tree)
   b.travel(function (d) {
-    var was = day, i, s, L, l;
+    var was = day, i, s, L, l; settle();
     land(function (p) { return (Math.abs(d - was) <= 6 || p.kind === 2) && (!p.to || (d >= p.to.l.fall && d < p.to.l.lie)); });
     build(d);
     if (!still && d > was && d - was <= 6) {

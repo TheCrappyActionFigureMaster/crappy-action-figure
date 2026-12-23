@@ -1,3 +1,7 @@
 /* bonsai/seasons.css — the bonsai draws everything on its canvas; the box only
    has to let the pointer through to the wind (bonsai.js listens on the window) and keep the type crisp. */
 .bonsai-seasons canvas { image-rendering: auto; pointer-events: none; }
+/* the note of the day: the blue butterfly is a link; this is where the pointer can take it */
+.bonsai-seasons .visitor { position: absolute; z-index: 3; width: 34px; height: 30px; margin: -15px 0 0 -17px; cursor: pointer; }
+.bonsai-seasons .visitor[hidden] { display: none; }
+.bonsai-seasons .visitor:focus-visible { outline: 1px solid #0000ee; outline-offset: 2px; }

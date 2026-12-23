@@ -1,0 +1,12 @@
+---
+permalink: /design/home/bonsai/notes.json
+eleventyExcludeFromCollections: true
+---
+{#- The notes, a line each, for the bonsai (bonsai/seasons.js): its day (UTC, as the notes' own page counts them), its
+    title, and where it is (the year's page and its id). -#}
+[
+{%- set comma = joiner(",") %}
+{%- for listing in collections.listings %}{% if listing.slug == "note" %}{% for item in listing.items %}{{ comma() }}
+{{ { d: item.date.toISOString().slice(0, 10), t: item.data.title, u: listing.url + "#" + item.fileSlug } | dump | safe }}
+{%- endfor %}{% endif %}{% endfor %}
+]

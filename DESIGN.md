@@ -37,7 +37,9 @@ tree on the right, the guestbook bottom left, contact and copyright bottom centr
   kept a day in localStorage): rain on a day of 1 mm or more, a storm at 25 mm or a 40 km/h wind, snow on a day under
   10 °C that thaws in a few days, the day's wind in the breeze; without it, a weather of its own. The wood stays and grows a little taller every summer. In the wind
   the trunk and the main branches stand still, the twigs and leaves sway, slowly. A short line of days at its foot (a
-  tick at each new year) takes it back to any day since. `?days=N`, `?date=YYYY-MM-DD`, `?view=bonsai`.
+  tick at each new year) takes it back to any day since. A day with a note has a blue butterfly (a link's blue) going
+  round the tree, the note's title under the pointer; a click opens the note. It comes 0.3 s after the line of days
+  stops, never while the bonsai grows up (`/design/home/bonsai/notes.json`, src/pages/notes-json.njk). `?days=N`, `?date=YYYY-MM-DD`, `?view=bonsai`.
   The toys of round 7 (glow, balloon, copier) are in `drafts/round-7/`.
 
 ## Inner pages
