@@ -1,5 +1,5 @@
 ---
-title: "Pumpkins are berries"
+title: "bio - Pumpkins are berries"
 date: 2025-10-12T22:10:00+08:00
 categories: [note]
 placeholder: true

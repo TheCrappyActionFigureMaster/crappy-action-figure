@@ -1,5 +1,5 @@
 ---
-title: "Why geese fly in a V"
+title: "bio - Why geese fly in a V"
 date: 2024-11-23T23:10:00+08:00
 categories: [note]
 placeholder: true

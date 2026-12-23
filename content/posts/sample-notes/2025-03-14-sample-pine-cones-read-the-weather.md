@@ -1,5 +1,5 @@
 ---
-title: "Pine cones read the weather"
+title: "bio - Pine cones read the weather"
 date: 2025-03-14T10:40:00+08:00
 categories: [note]
 placeholder: true

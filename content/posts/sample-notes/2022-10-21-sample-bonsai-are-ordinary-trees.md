@@ -1,5 +1,5 @@
 ---
-title: "Bonsai are ordinary trees"
+title: "bio - Bonsai are ordinary trees"
 date: 2022-10-21T18:40:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "The mantis shrimp punch"
+title: "bio - The mantis shrimp punch"
 date: 2025-02-19T15:00:00+08:00
 categories: [note]
 placeholder: true

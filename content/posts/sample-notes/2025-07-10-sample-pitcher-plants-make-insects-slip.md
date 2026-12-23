@@ -1,5 +1,5 @@
 ---
-title: "Pitcher plants make insects slip"
+title: "bio - Pitcher plants make insects slip"
 date: 2025-07-10T10:50:00+08:00
 categories: [note]
 placeholder: true

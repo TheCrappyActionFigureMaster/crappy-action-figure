@@ -1,5 +1,5 @@
 ---
-title: "Bonsai need winter too"
+title: "bio - Bonsai need winter too"
 date: 2026-01-08T09:20:00+08:00
 categories: [note]
 placeholder: true

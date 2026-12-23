@@ -1,5 +1,5 @@
 ---
-title: "Crickets track temperature"
+title: "bio - Crickets track temperature"
 date: 2025-08-17T13:10:00+08:00
 categories: [note]
 placeholder: true

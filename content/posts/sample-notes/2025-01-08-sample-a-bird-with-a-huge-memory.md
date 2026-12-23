@@ -1,5 +1,5 @@
 ---
-title: "A bird with a huge memory"
+title: "bio - A bird with a huge memory"
 date: 2025-01-08T16:00:00+08:00
 categories: [note]
 placeholder: true

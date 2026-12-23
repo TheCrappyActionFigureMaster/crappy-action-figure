@@ -1,5 +1,5 @@
 ---
-title: "Smaller leaves on a bonsai"
+title: "bio - Smaller leaves on a bonsai"
 date: 2024-11-16T21:20:00+08:00
 categories: [note]
 placeholder: true

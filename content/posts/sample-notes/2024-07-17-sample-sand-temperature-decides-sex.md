@@ -1,5 +1,5 @@
 ---
-title: "Sand temperature decides sex"
+title: "bio - Sand temperature decides sex"
 date: 2024-07-17T15:30:00+08:00
 categories: [note]
 placeholder: true

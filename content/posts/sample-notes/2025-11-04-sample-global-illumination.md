@@ -1,8 +1,0 @@
----
-title: "Global illumination"
-date: 2025-11-04T10:00:00+08:00
-categories: [note]
-placeholder: true
----
-
-Global illumination includes light that bounces off other surfaces before reaching the eye. Without it, scenes look flat; with it, shadows fill in and colours bleed onto nearby surfaces.

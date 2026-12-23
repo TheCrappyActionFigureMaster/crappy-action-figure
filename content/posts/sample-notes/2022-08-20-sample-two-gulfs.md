@@ -1,5 +1,5 @@
 ---
-title: "Two gulfs"
+title: "hci - Two gulfs"
 date: 2022-08-20T11:30:00+08:00
 categories: [note]
 placeholder: true

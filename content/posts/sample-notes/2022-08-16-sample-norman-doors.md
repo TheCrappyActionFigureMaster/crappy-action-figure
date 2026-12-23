@@ -1,5 +1,5 @@
 ---
-title: "Norman doors"
+title: "hci - Norman doors"
 date: 2022-08-16T12:30:00+08:00
 categories: [note]
 placeholder: true

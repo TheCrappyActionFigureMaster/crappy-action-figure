@@ -1,5 +1,5 @@
 ---
-title: "Leafcutter ants grow fungus"
+title: "bio - Leafcutter ants grow fungus"
 date: 2026-08-01T23:50:00+08:00
 categories: [note]
 placeholder: true

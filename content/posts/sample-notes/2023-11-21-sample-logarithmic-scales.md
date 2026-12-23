@@ -1,5 +1,5 @@
 ---
-title: "Logarithmic scales"
+title: "math - Logarithmic scales"
 date: 2023-11-21T17:40:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "Cicadas on prime number cycles"
+title: "bio - Cicadas on prime number cycles"
 date: 2019-08-17T11:30:00+08:00
 categories: [note]
 placeholder: true

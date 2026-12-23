@@ -1,5 +1,5 @@
 ---
-title: "A two-thousand-year-old seed"
+title: "bio - A two-thousand-year-old seed"
 date: 2025-08-19T19:20:00+08:00
 categories: [note]
 placeholder: true

@@ -1,8 +1,0 @@
----
-title: "Spherical harmonics for diffuse light"
-date: 2026-06-29T09:00:00+08:00
-categories: [note]
-placeholder: true
----
-
-Diffuse lighting from an environment is very smooth, so it can be stored with a handful of numbers. Nine spherical harmonic coefficients per colour channel are enough for a close approximation.

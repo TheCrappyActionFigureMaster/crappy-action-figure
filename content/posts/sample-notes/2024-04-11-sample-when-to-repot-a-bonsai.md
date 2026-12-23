@@ -1,5 +1,5 @@
 ---
-title: "When to repot a bonsai"
+title: "bio - When to repot a bonsai"
 date: 2024-04-11T10:20:00+08:00
 categories: [note]
 placeholder: true

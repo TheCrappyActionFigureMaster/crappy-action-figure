@@ -1,5 +1,5 @@
 ---
-title: "How birds navigate at night"
+title: "bio - How birds navigate at night"
 date: 2025-10-21T23:30:00+08:00
 categories: [note]
 placeholder: true

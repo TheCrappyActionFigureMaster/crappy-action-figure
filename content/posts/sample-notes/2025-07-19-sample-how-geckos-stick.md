@@ -1,5 +1,5 @@
 ---
-title: "How geckos stick"
+title: "bio - How geckos stick"
 date: 2025-07-19T19:30:00+08:00
 categories: [note]
 placeholder: true

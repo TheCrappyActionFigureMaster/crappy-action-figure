@@ -67,8 +67,8 @@ tab; on localhost a row of numbers and the `[` `]` keys switch. At the moment ev
 A click on a picture in a gallery or photo layout opens the viewer (page.js `viewer`): white, grown out of the
 picture, walking through the post's (or the page's) pictures. The posts in `photo` and `note` whose file names start
 with `sample-` (`placeholder: true`) are stand-ins: replace them with real ones. The notes since 2018 in
-`content/posts/sample-notes/` (short tips: maths, data structures, HCI, Linux, games, graphics, nature, making) are
-stand-ins too: the folder goes as a whole.
+`content/posts/sample-notes/` (short tips, each title after its tag: la, math, cs, hci, linux, gd, cg, bio, maker; a topic
+for a run of days, others in between) are stand-ins too: the folder goes as a whole.
 
 The home page has a guestbook in the bottom-left corner (`guestbook` in `content/pages/home.md`). Our own
 (`home/guest.js`): the entries, newest on top, and one line under them to sign on: a name, something to say, Enter. No

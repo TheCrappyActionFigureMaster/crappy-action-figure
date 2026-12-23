@@ -1,5 +1,5 @@
 ---
-title: "A mushroom is just the fruit"
+title: "bio - A mushroom is just the fruit"
 date: 2024-10-12T16:10:00+08:00
 categories: [note]
 placeholder: true

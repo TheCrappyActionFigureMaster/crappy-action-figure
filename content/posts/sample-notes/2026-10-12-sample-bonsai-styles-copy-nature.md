@@ -1,5 +1,5 @@
 ---
-title: "Bonsai styles copy nature"
+title: "bio - Bonsai styles copy nature"
 date: 2026-10-12T15:40:00+08:00
 categories: [note]
 placeholder: true

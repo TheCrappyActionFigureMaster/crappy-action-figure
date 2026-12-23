@@ -1,5 +1,5 @@
 ---
-title: "Fitts's law in one line"
+title: "hci - Fitts's law in one line"
 date: 2022-08-01T14:50:00+08:00
 categories: [note]
 placeholder: true

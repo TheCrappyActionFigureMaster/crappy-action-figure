@@ -1,5 +1,5 @@
 ---
-title: "How plants lean toward light"
+title: "bio - How plants lean toward light"
 date: 2019-05-03T23:40:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "The waggle dance"
+title: "bio - The waggle dance"
 date: 2025-03-29T10:10:00+08:00
 categories: [note]
 placeholder: true

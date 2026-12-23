@@ -1,5 +1,5 @@
 ---
-title: "Salmon smell their way home"
+title: "bio - Salmon smell their way home"
 date: 2022-11-10T15:00:00+08:00
 categories: [note]
 placeholder: true

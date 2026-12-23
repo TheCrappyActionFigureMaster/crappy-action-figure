@@ -1,5 +1,5 @@
 ---
-title: "Axolotls regrow body parts"
+title: "bio - Axolotls regrow body parts"
 date: 2025-01-25T19:40:00+08:00
 categories: [note]
 placeholder: true

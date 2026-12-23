@@ -1,5 +1,5 @@
 ---
-title: "How roots find down"
+title: "bio - How roots find down"
 date: 2026-05-26T17:10:00+08:00
 categories: [note]
 placeholder: true

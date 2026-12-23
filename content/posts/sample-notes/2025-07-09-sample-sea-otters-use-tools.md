@@ -1,5 +1,5 @@
 ---
-title: "Sea otters use tools"
+title: "bio - Sea otters use tools"
 date: 2025-07-09T12:50:00+08:00
 categories: [note]
 placeholder: true

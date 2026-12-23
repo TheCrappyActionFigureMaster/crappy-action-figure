@@ -1,5 +1,5 @@
 ---
-title: "Infinitely many primes"
+title: "math - Infinitely many primes"
 date: 2018-07-11T15:00:00+08:00
 categories: [note]
 placeholder: true

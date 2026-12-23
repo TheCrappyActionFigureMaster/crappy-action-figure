@@ -1,5 +1,5 @@
 ---
-title: "NP-complete in one sentence"
+title: "cs - NP-complete in one sentence"
 date: 2022-07-25T22:20:00+08:00
 categories: [note]
 placeholder: true

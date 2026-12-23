@@ -1,5 +1,5 @@
 ---
-title: "B-splines and local control"
+title: "cg - B-splines and local control"
 date: 2025-11-13T10:40:00+08:00
 categories: [note]
 placeholder: true

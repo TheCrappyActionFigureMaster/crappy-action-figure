@@ -1,5 +1,5 @@
 ---
-title: "Ants that farm aphids"
+title: "bio - Ants that farm aphids"
 date: 2024-08-03T18:40:00+08:00
 categories: [note]
 placeholder: true

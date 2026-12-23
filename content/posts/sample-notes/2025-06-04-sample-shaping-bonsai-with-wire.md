@@ -1,5 +1,5 @@
 ---
-title: "Shaping bonsai with wire"
+title: "bio - Shaping bonsai with wire"
 date: 2025-06-04T13:30:00+08:00
 categories: [note]
 placeholder: true

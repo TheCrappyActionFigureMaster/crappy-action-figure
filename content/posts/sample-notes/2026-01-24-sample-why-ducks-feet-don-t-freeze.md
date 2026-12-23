@@ -1,5 +1,5 @@
 ---
-title: "Why ducks' feet don't freeze"
+title: "bio - Why ducks' feet don't freeze"
 date: 2026-01-24T19:00:00+08:00
 categories: [note]
 placeholder: true

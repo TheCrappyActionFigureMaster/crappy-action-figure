@@ -1,5 +1,5 @@
 ---
-title: "The mystery of eel migration"
+title: "bio - The mystery of eel migration"
 date: 2026-09-15T10:30:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "Coral needs its algae"
+title: "bio - Coral needs its algae"
 date: 2025-07-22T21:00:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "Glowing waves"
+title: "bio - Glowing waves"
 date: 2026-06-27T15:10:00+08:00
 categories: [note]
 placeholder: true

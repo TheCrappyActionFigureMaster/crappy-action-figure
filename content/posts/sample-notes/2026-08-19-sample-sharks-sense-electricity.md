@@ -1,5 +1,5 @@
 ---
-title: "Sharks sense electricity"
+title: "bio - Sharks sense electricity"
 date: 2026-08-19T13:30:00+08:00
 categories: [note]
 placeholder: true

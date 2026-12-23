@@ -1,5 +1,5 @@
 ---
-title: "Slime mould networks"
+title: "bio - Slime mould networks"
 date: 2026-02-06T15:30:00+08:00
 categories: [note]
 placeholder: true

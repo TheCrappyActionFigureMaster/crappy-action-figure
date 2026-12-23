@@ -1,5 +1,5 @@
 ---
-title: "Slips versus mistakes"
+title: "hci - Slips versus mistakes"
 date: 2022-08-29T10:50:00+08:00
 categories: [note]
 placeholder: true

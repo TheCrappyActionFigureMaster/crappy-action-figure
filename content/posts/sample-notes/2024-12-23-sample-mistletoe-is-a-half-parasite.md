@@ -1,5 +1,5 @@
 ---
-title: "Mistletoe is a half parasite"
+title: "bio - Mistletoe is a half parasite"
 date: 2024-12-23T18:50:00+08:00
 categories: [note]
 placeholder: true

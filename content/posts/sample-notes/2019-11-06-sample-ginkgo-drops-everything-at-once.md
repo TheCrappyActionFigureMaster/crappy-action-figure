@@ -1,5 +1,5 @@
 ---
-title: "Ginkgo drops everything at once"
+title: "bio - Ginkgo drops everything at once"
 date: 2019-11-06T21:40:00+08:00
 categories: [note]
 placeholder: true

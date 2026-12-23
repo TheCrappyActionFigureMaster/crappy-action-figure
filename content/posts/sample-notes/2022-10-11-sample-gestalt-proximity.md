@@ -1,5 +1,5 @@
 ---
-title: "Gestalt: proximity"
+title: "hci - Gestalt: proximity"
 date: 2022-10-11T19:20:00+08:00
 categories: [note]
 placeholder: true

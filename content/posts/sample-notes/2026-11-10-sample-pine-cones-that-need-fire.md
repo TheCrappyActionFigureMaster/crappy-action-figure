@@ -1,5 +1,5 @@
 ---
-title: "Pine cones that need fire"
+title: "bio - Pine cones that need fire"
 date: 2026-11-10T12:20:00+08:00
 categories: [note]
 placeholder: true

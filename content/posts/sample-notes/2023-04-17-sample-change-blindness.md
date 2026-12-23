@@ -1,5 +1,5 @@
 ---
-title: "Change blindness"
+title: "hci - Change blindness"
 date: 2023-04-17T10:50:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "Bees see hidden patterns"
+title: "bio - Bees see hidden patterns"
 date: 2019-05-13T22:00:00+08:00
 categories: [note]
 placeholder: true

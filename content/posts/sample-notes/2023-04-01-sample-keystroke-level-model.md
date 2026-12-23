@@ -1,5 +1,5 @@
 ---
-title: "Keystroke-Level Model"
+title: "hci - Keystroke-Level Model"
 date: 2023-04-01T14:10:00+08:00
 categories: [note]
 placeholder: true

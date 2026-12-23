@@ -1,5 +1,5 @@
 ---
-title: "A tongue that wraps the skull"
+title: "bio - A tongue that wraps the skull"
 date: 2023-10-20T10:20:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "Chaining with && and ||"
+title: "linux - Chaining with && and ||"
 date: 2023-10-17T23:20:00+08:00
 categories: [note]
 placeholder: true

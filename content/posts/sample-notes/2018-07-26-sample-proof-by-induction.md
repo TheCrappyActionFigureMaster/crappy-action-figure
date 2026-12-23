@@ -1,5 +1,5 @@
 ---
-title: "Proof by induction"
+title: "math - Proof by induction"
 date: 2018-07-26T12:20:00+08:00
 categories: [note]
 placeholder: true

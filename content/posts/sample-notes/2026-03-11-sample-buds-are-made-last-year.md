@@ -1,5 +1,5 @@
 ---
-title: "Buds are made last year"
+title: "bio - Buds are made last year"
 date: 2026-03-11T13:00:00+08:00
 categories: [note]
 placeholder: true

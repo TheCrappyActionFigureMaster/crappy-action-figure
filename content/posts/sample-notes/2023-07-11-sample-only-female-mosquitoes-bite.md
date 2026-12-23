@@ -1,5 +1,5 @@
 ---
-title: "Only female mosquitoes bite"
+title: "bio - Only female mosquitoes bite"
 date: 2023-07-11T16:00:00+08:00
 categories: [note]
 placeholder: true

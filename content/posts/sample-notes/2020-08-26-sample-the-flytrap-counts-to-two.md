@@ -1,5 +1,5 @@
 ---
-title: "The flytrap counts to two"
+title: "bio - The flytrap counts to two"
 date: 2020-08-26T23:30:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "A jellyfish that turns back time"
+title: "bio - A jellyfish that turns back time"
 date: 2026-07-09T14:20:00+08:00
 categories: [note]
 placeholder: true

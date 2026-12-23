@@ -1,5 +1,5 @@
 ---
-title: "Seahorse fathers give birth"
+title: "bio - Seahorse fathers give birth"
 date: 2026-08-09T17:10:00+08:00
 categories: [note]
 placeholder: true

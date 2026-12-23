@@ -1,5 +1,5 @@
 ---
-title: "Plants and fungi trade"
+title: "bio - Plants and fungi trade"
 date: 2022-04-29T23:40:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "Mast years"
+title: "bio - Mast years"
 date: 2024-10-01T16:40:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "Figs and their wasps"
+title: "bio - Figs and their wasps"
 date: 2026-05-24T21:50:00+08:00
 categories: [note]
 placeholder: true

@@ -1,5 +1,5 @@
 ---
-title: "How starling flocks move together"
+title: "bio - How starling flocks move together"
 date: 2025-02-11T18:20:00+08:00
 categories: [note]
 placeholder: true
