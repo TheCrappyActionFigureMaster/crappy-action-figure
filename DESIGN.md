@@ -19,8 +19,8 @@ tree on the right, the guestbook bottom left, contact and copyright bottom centr
 
 - **The tree sorts** (`home/tree.js`): name by insertion sort, modified by merge sort, size by quicksort, every folder
   at once, each step shown.
-- **The snake** (`home/snake.js`). Four small arrows under the portrait; an arrow key, a tap on one or a swipe lets it
-  out, and the whole page turns into blocks: the statement in big ones, the tree and the small print in single pixels,
+- **The snake** (`home/snake.js`). An arrow key, W A S D, the space bar, or a click (a tap) on the portrait, lets it out (the four small arrows
+  under the portrait are kept but not shown), and the whole page turns into blocks: the statement in big ones, the tree and the small print in single pixels,
   the portrait dithered. It eats whatever it runs over, part of a letter at a time (the guestbook too), and every bite
   with ink in it grows it one block, wearing that bite in negative. Holding the key it is going in makes it run. Biting
   itself, a click or Esc: Times again, with the bites cut out of it (the same ones, block for block) and the links

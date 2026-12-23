@@ -1,5 +1,5 @@
-/* snake.js — an arrow key (or the four small arrows under the portrait, or a swipe) and the whole page turns into
- * blocks: the statement, the tree, the portrait, the small print. The snake eats what it runs over, a bite at a time,
+/* snake.js — an arrow key, W A S D or the space bar (or a click on the portrait; its four small arrows are kept, not shown) and the whole
+ * page turns into blocks: the statement, the tree, the portrait, the small print. The snake eats what it runs over, a bite at a time,
  * so a letter can lose its foot and keep its head. The edges of the window join up; holding the key it is going in
  * makes it run. When it bites itself, or at a click or Esc, the type is type again, with the bites still in it; the next
  * snake goes on from there. Nothing is said under the portrait: no score, no undo. A new visit has the page whole.
@@ -227,12 +227,20 @@
   }
   function restore() { if (state !== 'idle') return; gone = null; holes.forEach(function (ls, node) { mask(node, []); }); holes.clear(); Q = 0; }
 
+  var WASD = { w: 'ArrowUp', a: 'ArrowLeft', s: 'ArrowDown', d: 'ArrowRight' };   // the letters steer as the arrows do
+  function key(e) { return DIR[e.key] ? e.key : WASD[e.key.length === 1 ? e.key.toLowerCase() : ''] || null; }
   doc.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && state === 'run') return end(true);
-    if (!DIR[e.key] || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    e.preventDefault(); if (e.repeat) { fast = state === 'run' && !queue.length && DIR[e.key] === dir; return; } turn(e.key);
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === ' ') {                                   // the space bar lets it out, up into the picture (but not off a button or a link)
+      if (state === 'run') e.preventDefault();
+      else if (state === 'idle' && !e.repeat && (e.target === doc.body || e.target === root)) { e.preventDefault(); turn('ArrowUp'); }
+      return;
+    }
+    var k = key(e); if (!k) return;
+    e.preventDefault(); if (e.repeat) { fast = state === 'run' && !queue.length && DIR[k] === dir; return; } turn(k);
   });
-  doc.addEventListener('keyup', function (e) { if (DIR[e.key]) fast = false; });
+  doc.addEventListener('keyup', function (e) { if (key(e)) fast = false; });
   var down = null;
   cv.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; });
   cv.addEventListener('pointerup', function (e) {          // a swipe steers, a tap ends it
@@ -240,6 +248,7 @@
     if (Math.max(Math.abs(x), Math.abs(y)) < 18) { if (state === 'run') { end(true); swallow(); } }
     else turn(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'ArrowRight' : 'ArrowLeft') : (y > 0 ? 'ArrowDown' : 'ArrowUp'));
   });
+  face.addEventListener('click', function () { if (state === 'idle') turn('ArrowUp'); });   // a click on the portrait lets it out, up into the picture
   function swallow() {                                     // the canvas is gone before the tap's click: it must not open what was under it
     var f = function (e) { e.preventDefault(); e.stopPropagation(); };
     doc.addEventListener('click', f, true); setTimeout(function () { doc.removeEventListener('click', f, true); }, 450);
